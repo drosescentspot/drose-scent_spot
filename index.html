@@ -71,7 +71,29 @@
   .social-links a:hover { background: #6b1f2a; }
   .hours-text { font-size: 11px; margin-top: 6px; }
 
-  #backTop { position: fixed; bottom: 72px; right: 14px; background: #1a1a1a; color: #e6cfa9; border: 1px solid #c5a059; border-radius: 50%; width: 42px; height: 42px; font-size: 18px; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 20; box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
+  #backTop {
+    position: fixed;
+    bottom: 76px;
+    right: 16px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid #c5a059;
+    background: linear-gradient(135deg, #1a1a1a, #3a2a1a);
+    color: #e6cfa9;
+    font-size: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35), 0 0 10px rgba(197,160,89,0.4);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  #backTop:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 16px rgba(197,160,89,0.65);
+  }
 
   .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 100; padding: 10px; }
   .modal-overlay.active { display: flex; }
@@ -134,13 +156,11 @@
 
 <div class="grid" id="grid"></div>
 
-<!-- About Section -->
 <div class="about-box">
   <h2>ABOUT D'ROSE AURA</h2>
   <p>D'ROSE AURA is a lifestyle and luxury retail brand offering quality fragrances and stylish eyewear. We are committed to making elegance, quality and exceptional customer experiences accessible to everyone. <strong>We let your aura speak before you do.</strong></p>
 </div>
 
-<!-- Reviews Section -->
 <div class="reviews-box">
   <h2>WHAT CUSTOMERS SAY</h2>
   <div class="review-grid">
@@ -162,7 +182,6 @@
   </div>
 </div>
 
-<!-- Footer: Social + Hours -->
 <div class="social-footer">
   <div class="social-links">
     <a href="https://wa.me/2348074602821" target="_blank">💬 WhatsApp</a>
@@ -172,9 +191,8 @@
   <div style="margin-top:8px;">© D'ROSE AURA SCENTS AND OPTIQUES</div>
 </div>
 
-<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 
-<!-- Step 1: Customer Details Modal -->
 <div class="modal-overlay" id="customerModal">
   <div class="modal">
     <h2>Customer Details</h2>
@@ -190,7 +208,6 @@
   </div>
 </div>
 
-<!-- Cart Modal -->
 <div class="modal-overlay" id="cartModal">
   <div class="modal">
     <h2>🛒 Your Cart</h2>
@@ -200,7 +217,6 @@
   </div>
 </div>
 
-<!-- Wishlist Modal -->
 <div class="modal-overlay" id="wishlistModal">
   <div class="modal">
     <h2>❤️ Your Wishlist</h2>
@@ -209,7 +225,6 @@
   </div>
 </div>
 
-<!-- Step 2: Checkout / Payment Modal -->
 <div class="modal-overlay" id="checkoutModal">
   <div class="modal">
     <h2>Checkout & Payment</h2>
