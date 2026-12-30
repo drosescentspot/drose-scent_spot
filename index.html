@@ -6,7 +6,7 @@
 <title>D'ROSE AURA SCENTS AND OPTIQUES</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { max-width: 100%; overflow-x: hidden; }
+  html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
   body { 
     font-family: 'Segoe UI', Arial, sans-serif; 
     color: #1a1a1a; 
@@ -33,6 +33,7 @@
 
   .controls { padding: 12px; display: flex; flex-direction: column; gap: 8px; max-width: 1100px; margin: 0 auto; }
   .controls input, .controls select { padding: 11px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 14px; background: rgba(255, 255, 255, 0.95); width: 100%; }
+  .count-text { font-size: 12px; color: #6b1f2a; font-weight: 600; padding: 0 12px; max-width: 1100px; margin: 0 auto; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 12px; max-width: 1100px; margin: 0 auto; }
   .card { position: relative; background: rgba(255, 255, 255, 0.96); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); display: flex; flex-direction: column; border: 1px solid #efe4d6; }
   .card .img { height: 120px; background: linear-gradient(135deg, #f7ead7, #e6cfa9); display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden; }
@@ -52,8 +53,25 @@
   .cart-bar .left-btns { display: flex; gap: 6px; }
   .cart-btn, .wish-bar-btn { background: #e6cfa9; color: #1a1a1a; border: none; padding: 9px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
   .cart-bar .whatsapp-order-btn { background: #25d366; border: none; color: #fff; padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
-  footer { text-align: center; padding: 30px 12px 75px; font-size: 11px; color: #8a6d3b; }
-  .empty { text-align: center; padding: 40px 16px; color: #8a6d3b; grid-column: 1/-1; }
+
+  .about-box { max-width: 900px; margin: 20px auto 10px; padding: 16px; text-align: center; background: rgba(255, 255, 255, 0.7); border-top: 2px solid #c5a059; border-bottom: 2px solid #c5a059; border-radius: 10px; }
+  .about-box h2 { font-size: 15px; letter-spacing: 2px; color: #6b1f2a; margin-bottom: 8px; }
+  .about-box p { font-size: 12px; color: #4a3f2f; line-height: 1.6; }
+  .reviews-box { max-width: 1000px; margin: 10px auto; padding: 16px; }
+  .reviews-box h2 { font-size: 15px; letter-spacing: 1.5px; color: #6b1f2a; text-align: center; margin-bottom: 12px; }
+  .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .review-card { background: #fff; border-radius: 10px; padding: 12px; border: 1px solid #efe4d6; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  .review-card .stars { color: #d4a017; font-size: 14px; margin-bottom: 4px; }
+  .review-card p { font-size: 12px; color: #333; line-height: 1.5; margin-bottom: 6px; }
+  .review-card strong { font-size: 11px; color: #8a6d3b; }
+
+  .social-footer { text-align: center; padding: 14px 12px 80px; font-size: 12px; color: #8a6d3b; }
+  .social-links { display: flex; justify-content: center; gap: 14px; margin: 10px 0; flex-wrap: wrap; }
+  .social-links a { text-decoration: none; color: #fff; background: #1a1a1a; padding: 9px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+  .social-links a:hover { background: #6b1f2a; }
+  .hours-text { font-size: 11px; margin-top: 6px; }
+
+  #backTop { position: fixed; bottom: 72px; right: 14px; background: #1a1a1a; color: #e6cfa9; border: 1px solid #c5a059; border-radius: 50%; width: 42px; height: 42px; font-size: 18px; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 20; box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
 
   .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 100; padding: 10px; }
   .modal-overlay.active { display: flex; }
@@ -112,17 +130,49 @@
   </select>
 </div>
 
+<div class="count-text" id="productCount"></div>
+
 <div class="grid" id="grid"></div>
 
-<div class="cart-bar">
-  <div class="left-btns">
-    <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
-    <button class="wish-bar-btn" onclick="openWishlist()">❤️ (<span id="wishCount">0</span>)</button>
-  </div>
-  <button class="whatsapp-order-btn" onclick="openCustomerDetails()">Order on WhatsApp</button>
+<!-- About Section -->
+<div class="about-box">
+  <h2>ABOUT D'ROSE AURA</h2>
+  <p>D'ROSE AURA is a lifestyle and luxury retail brand offering quality fragrances and stylish eyewear. We are committed to making elegance, quality and exceptional customer experiences accessible to everyone. <strong>We let your aura speak before you do.</strong></p>
 </div>
 
-<footer>© D'ROSE AURA SCENTS AND OPTIQUES</footer>
+<!-- Reviews Section -->
+<div class="reviews-box">
+  <h2>WHAT CUSTOMERS SAY</h2>
+  <div class="review-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"The perfume smells so good and lasted all day. Delivery was fast too!"</p>
+      <strong>— Blessing, Lagos</strong>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Ordered body spray and deodorant. Original products and great customer service on WhatsApp."</p>
+      <strong>— Tunde, Ibadan</strong>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Love my new eyewear! D'ROSE AURA never disappoints. Highly recommended."</p>
+      <strong>— Amina, Abuja</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Footer: Social + Hours -->
+<div class="social-footer">
+  <div class="social-links">
+    <a href="https://wa.me/2348074602821" target="_blank">💬 WhatsApp</a>
+    <a href="https://chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT" target="_blank">👥 Join WhatsApp Group</a>
+  </div>
+  <div class="hours-text">🕒 Orders processed daily: 8:00am – 8:00pm</div>
+  <div style="margin-top:8px;">© D'ROSE AURA SCENTS AND OPTIQUES</div>
+</div>
+
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
 
 <!-- Step 1: Customer Details Modal -->
 <div class="modal-overlay" id="customerModal">
@@ -246,6 +296,7 @@ function render() {
     (cat === "all" || p.category === cat) &&
     p.name.toLowerCase().includes(q)
   );
+  document.getElementById("productCount").textContent = "Showing " + filtered.length + " product" + (filtered.length !== 1 ? "s" : "");
   if (!filtered.length) {
     grid.innerHTML = '<div class="empty">No products found.</div>';
     return;
@@ -476,6 +527,10 @@ function orderWhatsApp() {
   const phone = "2348074602821";
   window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
 }
+
+window.addEventListener("scroll", () => {
+  document.getElementById("backTop").style.display = window.scrollY > 400 ? "flex" : "none";
+});
 
 document.getElementById("search").addEventListener("input", render);
 document.getElementById("category").addEventListener("change", render);
