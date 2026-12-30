@@ -31,10 +31,6 @@
 
   .notice-bar { background: #1a1a1a; color: #e6cfa9; text-align: center; font-size: 11px; padding: 7px 10px; letter-spacing: 0.5px; }
 
-  .user-bar { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 8px auto 0; padding: 0 12px; gap: 8px; }
-  .user-bar span { font-size: 12px; color: #6b1f2a; font-weight: 600; }
-  .user-bar button { background: #1a1a1a; color: #e6cfa9; border: none; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
-
   .controls { padding: 12px; display: flex; flex-direction: column; gap: 8px; max-width: 1100px; margin: 0 auto; }
   .controls input, .controls select { padding: 11px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 14px; background: rgba(255, 255, 255, 0.95); width: 100%; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 12px; max-width: 1100px; margin: 0 auto; }
@@ -64,9 +60,8 @@
   .modal { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; padding: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.35); max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; }
   .modal h2 { font-size: 17px; color: #1a1a1a; margin-bottom: 8px; text-align: center; }
   .modal input, .modal textarea { width: 100%; padding: 10px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 13px; margin-bottom: 8px; font-family: inherit; }
-  .modal textarea { resize: vertical; min-height: 60px; }
-  .modal .auth-btn { background: #1a1a1a; color: #e6cfa9; border: none; padding: 11px; border-radius: 8px; font-weight: 700; font-size: 14px; width: 100%; cursor: pointer; margin-bottom: 8px; }
-  .modal .switch-link { text-align: center; font-size: 12px; color: #8a6d3b; cursor: pointer; text-decoration: underline; margin-bottom: 6px; }
+  .modal textarea { resize: vertical; min-height: 55px; }
+  .modal .primary-btn { background: #1a1a1a; color: #e6cfa9; border: none; padding: 11px; border-radius: 8px; font-weight: 700; font-size: 14px; width: 100%; cursor: pointer; margin-bottom: 8px; }
 
   .modal .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; gap: 6px; }
   .modal .cart-item .name { font-size: 12px; flex: 1; text-transform: capitalize; line-height: 1.3; }
@@ -105,8 +100,6 @@
 
 <div class="notice-bar">🚚 Nationwide Delivery • 🏪 Pickup Available • 💳 Pay via Transfer</div>
 
-<div class="user-bar" id="userBar"></div>
-
 <div class="controls">
   <input type="text" id="search" placeholder="Search products...">
   <select id="category">
@@ -126,23 +119,24 @@
     <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
     <button class="wish-bar-btn" onclick="openWishlist()">❤️ (<span id="wishCount">0</span>)</button>
   </div>
-  <button class="whatsapp-order-btn" onclick="openCheckout()">Order on WhatsApp</button>
+  <button class="whatsapp-order-btn" onclick="openCustomerDetails()">Order on WhatsApp</button>
 </div>
 
 <footer>© D'ROSE AURA SCENTS AND OPTIQUES</footer>
 
-<!-- Auth Modal -->
-<div class="modal-overlay" id="authModal">
+<!-- Step 1: Customer Details Modal -->
+<div class="modal-overlay" id="customerModal">
   <div class="modal">
-    <h2 id="authTitle">Sign Up</h2>
-    <input type="text" id="authName" placeholder="Full Name">
-    <input type="tel" id="authPhone" placeholder="Phone Number">
-    <input type="email" id="authEmail" placeholder="Email Address">
-    <textarea id="authAddress" placeholder="Delivery Address"></textarea>
-    <input type="password" id="authPassword" placeholder="Password">
-    <button class="auth-btn" id="authSubmit" onclick="handleAuth()">Create Account</button>
-    <p class="switch-link" id="authSwitch" onclick="toggleAuthMode()">Already have an account? Login</p>
-    <button class="close-btn" onclick="closeAuth()">Cancel</button>
+    <h2>Customer Details</h2>
+    <input type="text" id="custName" placeholder="Full Name">
+    <input type="tel" id="custPhone" placeholder="Phone Number">
+    <input type="email" id="custEmail" placeholder="Email Address">
+    <input type="tel" id="custWhatsapp" placeholder="WhatsApp Number">
+    <textarea id="custAddress" placeholder="Delivery Address"></textarea>
+    <input type="text" id="custState" placeholder="State">
+    <input type="text" id="custRegion" placeholder="Region / Area / City">
+    <button class="primary-btn" onclick="saveCustomerDetails()">Continue to Payment</button>
+    <button class="close-btn" onclick="closeCustomerDetails()">Cancel</button>
   </div>
 </div>
 
@@ -165,7 +159,7 @@
   </div>
 </div>
 
-<!-- Checkout Modal -->
+<!-- Step 2: Checkout / Payment Modal -->
 <div class="modal-overlay" id="checkoutModal">
   <div class="modal">
     <h2>Checkout & Payment</h2>
@@ -181,7 +175,7 @@
     </div>
 
     <div class="delivery-note" id="deliveryNote">
-      🛵 <strong>Delivery:</strong> Delivery fee will be discussed on WhatsApp. Please include your delivery address when you message us.
+      🛵 <strong>Delivery:</strong> Delivery fee will be discussed on WhatsApp.
     </div>
 
     <div class="bank-box">
@@ -242,79 +236,7 @@ const products = [
 
 let cart = JSON.parse(localStorage.getItem("droseCart") || "[]");
 let wishlist = JSON.parse(localStorage.getItem("droseWishlist") || "[]");
-let users = JSON.parse(localStorage.getItem("droseUsers") || "[]");
-let currentUser = JSON.parse(localStorage.getItem("droseCurrentUser") || "null");
-let authMode = "signup";
-
-function renderUserBar() {
-  const bar = document.getElementById("userBar");
-  if (currentUser) {
-    bar.innerHTML = `<span>Hi, ${currentUser.name} 👋</span><button onclick="logout()">Logout</button>`;
-  } else {
-    bar.innerHTML = `<span>Welcome to D'ROSE AURA</span><button onclick="openAuth('login')">Login / Sign Up</button>`;
-  }
-}
-
-function openAuth(mode) {
-  authMode = mode;
-  document.getElementById("authTitle").textContent = mode === "signup" ? "Sign Up" : "Login";
-  document.getElementById("authName").style.display = mode === "signup" ? "block" : "none";
-  document.getElementById("authPhone").style.display = mode === "signup" ? "block" : "none";
-  document.getElementById("authAddress").style.display = mode === "signup" ? "block" : "none";
-  document.getElementById("authSubmit").textContent = mode === "signup" ? "Create Account" : "Login";
-  document.getElementById("authSwitch").textContent = mode === "signup"
-    ? "Already have an account? Login"
-    : "Don't have an account? Sign Up";
-  document.getElementById("authModal").classList.add("active");
-}
-
-function closeAuth() {
-  document.getElementById("authModal").classList.remove("active");
-  document.getElementById("authName").value = "";
-  document.getElementById("authPhone").value = "";
-  document.getElementById("authEmail").value = "";
-  document.getElementById("authAddress").value = "";
-  document.getElementById("authPassword").value = "";
-}
-
-function toggleAuthMode() {
-  openAuth(authMode === "signup" ? "login" : "signup");
-}
-
-function handleAuth() {
-  const name = document.getElementById("authName").value.trim();
-  const phone = document.getElementById("authPhone").value.trim();
-  const email = document.getElementById("authEmail").value.trim().toLowerCase();
-  const address = document.getElementById("authAddress").value.trim();
-  const password = document.getElementById("authPassword").value.trim();
-
-  if (!email || !password) { alert("Please enter your email and password."); return; }
-
-  if (authMode === "signup") {
-    if (!name || !phone || !address) { alert("Please enter your name, phone number, and delivery address."); return; }
-    if (users.some(u => u.email === email)) { alert("This email is already registered. Please login."); return; }
-    users.push({ name, phone, email, address, password });
-    localStorage.setItem("droseUsers", JSON.stringify(users));
-    currentUser = { name, phone, email, address };
-    localStorage.setItem("droseCurrentUser", JSON.stringify(currentUser));
-    alert("Account created successfully! You are now logged in.");
-  } else {
-    const found = users.find(u => u.email === email && u.password === password);
-    if (!found) { alert("Incorrect email or password."); return; }
-    currentUser = { name: found.name, phone: found.phone, email: found.email, address: found.address };
-    localStorage.setItem("droseCurrentUser", JSON.stringify(currentUser));
-    alert("Login successful!");
-  }
-
-  closeAuth();
-  renderUserBar();
-}
-
-function logout() {
-  currentUser = null;
-  localStorage.removeItem("droseCurrentUser");
-  renderUserBar();
-}
+let customer = JSON.parse(localStorage.getItem("droseCustomer") || "null");
 
 function render() {
   const q = document.getElementById("search").value.toLowerCase();
@@ -471,15 +393,98 @@ function moveWishToCart(id) {
   renderWishlistModal();
 }
 
-function openCheckout() {
+function openCustomerDetails() {
   if (!cart.length) { alert("Your cart is empty. Add a product first."); return; }
-  if (!currentUser) {
-    alert("Please login or sign up first to place your order.");
-    openAuth("login");
+  if (customer) {
+    document.getElementById("custName").value = customer.name || "";
+    document.getElementById("custPhone").value = customer.phone || "";
+    document.getElementById("custEmail").value = customer.email || "";
+    document.getElementById("custWhatsapp").value = customer.whatsapp || "";
+    document.getElementById("custAddress").value = customer.address || "";
+    document.getElementById("custState").value = customer.state || "";
+    document.getElementById("custRegion").value = customer.region || "";
+  }
+  document.getElementById("customerModal").classList.add("active");
+}
+
+function closeCustomerDetails() {
+  document.getElementById("customerModal").classList.remove("active");
+}
+
+function saveCustomerDetails() {
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const email = document.getElementById("custEmail").value.trim();
+  const whatsapp = document.getElementById("custWhatsapp").value.trim();
+  const address = document.getElementById("custAddress").value.trim();
+  const state = document.getElementById("custState").value.trim();
+  const region = document.getElementById("custRegion").value.trim();
+
+  if (!name || !phone || !email || !whatsapp || !address || !state || !region) {
+    alert("Please fill in all customer details.");
     return;
   }
+
+  customer = { name, phone, email, whatsapp, address, state, region };
+  localStorage.setItem("droseCustomer", JSON.stringify(customer));
+  closeCustomerDetails();
+  openCheckout();
+}
+
+function openCheckout() {
+  if (!cart.length) { alert("Your cart is empty. Add a product first."); return; }
   let total = 0;
   let itemsHtml = "";
+  cart.forEach(c => {
+    const p = products.find(x => x.id === c.id);
+    if (!p) return;
+    const lineTotal = p.price * c.qty;
+    total += lineTotal;
+    itemsHtml += `<div><span>${p.name} x${c.qty}</span><span>₦${lineTotal.toLocaleString()}</span></div>`;
+  });
+  document.getElementById("modalItems").innerHTML = itemsHtml;
+  document.getElementById("modalTotal").textContent = "Total: ₦" + total.toLocaleString();
+  document.getElementById("checkoutModal").classList.add("active");
+  updateMethod();
+}
+
+function updateMethod() {
+  const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
+  const note = document.getElementById("deliveryNote");
+  if (method === "Delivery") note.classList.add("show");
+  else note.classList.remove("show");
+}
+
+function closeCheckout() { document.getElementById("checkoutModal").classList.remove("active"); }
+
+function orderWhatsApp() {
+  if (!cart.length) { alert("Your cart is empty. Add a product first."); return; }
+  const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
+  let msg = "Hello D'ROSE AURA SCENTS AND OPTIQUES, I'd like to order:%0A";
+  if (customer) {
+    msg += `Name: ${customer.name}%0APhone: ${customer.phone}%0AEmail: ${customer.email}%0AWhatsApp: ${customer.whatsapp}%0AAddress: ${customer.address}%0AState: ${customer.state}%0ARegion: ${customer.region}%0A%0A`;
+  }
+  let total = 0;
+  cart.forEach(c => {
+    const p = products.find(x => x.id === c.id);
+    if (!p) return;
+    msg += `- ${p.name} (${p.category}) x${c.qty} - ₦${(p.price * c.qty).toLocaleString()}%0A`;
+    total += p.price * c.qty;
+  });
+  msg += `%0ATotal: ₦${total.toLocaleString()}%0A`;
+  msg += `Delivery Method: ${method}%0A`;
+  if (method === "Delivery") msg += `(Delivery fee to be discussed.)%0A`;
+  msg += `%0AI have made the transfer of the EXACT amount and will send my receipt here.`;
+  const phone = "2348074602821";
+  window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
+}
+
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("category").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>let itemsHtml = "";
   cart.forEach(c => {
     const p = products.find(x => x.id === c.id);
     if (!p) return;
