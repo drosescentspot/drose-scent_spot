@@ -109,6 +109,9 @@
 <div class="install-wrap">
   <button id="installBtn" onclick="installApp()">📲 Install App</button>
 </div>
+<div id="iphoneTip" style="display:none; text-align:center; background:#fff3cd; border:1px solid #ffc107; color:#856404; font-size:12px; padding:10px; margin:8px 12px; border-radius:8px; line-height:1.5;">
+  📱 <strong>Install on iPhone:</strong> Tap the <strong>Share</strong> button (⬆️) at the bottom of Safari → <strong>Add to Home Screen</strong> → <strong>Add</strong>
+</div>
 
 <div class="controls">
   <input type="text" id="search" placeholder="Search products...">
@@ -134,7 +137,7 @@
 
 <footer>© D'ROSE AURA SCENTS AND OPTIQUES</footer>
 
-<!-- Step 1: Customer Details Modal -->
+<!-- Customer Details Modal -->
 <div class="modal-overlay" id="customerModal">
   <div class="modal">
     <h2>Customer Details</h2>
@@ -169,7 +172,7 @@
   </div>
 </div>
 
-<!-- Step 2: Checkout / Payment Modal -->
+<!-- Checkout Modal -->
 <div class="modal-overlay" id="checkoutModal">
   <div class="modal">
     <h2>Checkout & Payment</h2>
@@ -487,7 +490,12 @@ function orderWhatsApp() {
   window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
 }
 
-/* PWA Install */
+/* PWA Install + iPhone Tip */
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+if (isIOS) {
+  document.getElementById('iphoneTip').style.display = 'block';
+  document.getElementById('installBtn').style.display = 'inline-block';
+}
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
@@ -501,6 +509,8 @@ function installApp() {
       deferredPrompt = null;
       document.getElementById('installBtn').style.display = 'none';
     });
+  } else if (isIOS) {
+    alert("On iPhone: Tap the Share button (⬆️) at the bottom → 'Add to Home Screen' → 'Add'.");
   } else {
     alert("To install: tap your browser menu (⋮) → 'Add to Home screen'.");
   }
@@ -514,22 +524,7 @@ document.getElementById("category").addEventListener("change", render);
 render();
 </script>
 </body>
-</html>lo D'ROSE AURA SCENTS AND OPTIQUES, I'd like to order:%0A";
-  if (currentUser) {
-    msg += `Name: ${currentUser.name}%0APhone: ${currentUser.phone}%0AEmail: ${currentUser.email}%0ADelivery Address: ${currentUser.address}%0A%0A`;
-  }
-  let total = 0;
-  cart.forEach(c => {
-    const p = products.find(x => x.id === c.id);
-    if (!p) return;
-    msg += `- ${p.name} (${p.category}) x${c.qty} - ₦${(p.price * c.qty).toLocaleString()}%0A`;
-    total += p.price * c.qty;
-  });
-  msg += `%0ATotal: ₦${total.toLocaleString()}%0A`;
-  msg += `Delivery Method: ${method}%0A`;
-  if (method === "Delivery") msg += `(Delivery fee to be discussed.)%0A`;
-  msg += `%0AI have made the transfer of the EXACT amount and will send my receipt here.`;
-  const phone = "2348074602821";
+</html>  const phone = "2348074602821";
   window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
 }
 
