@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>D'ROSE AURA SCENTS AND OPTIQUES</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="apple-touch-icon" href="logo8.jpg">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { max-width: 100%; overflow-x: hidden; }
@@ -30,6 +33,9 @@
   header p { font-size: 10px; color: #8a6d3b; letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
 
   .notice-bar { background: #1a1a1a; color: #e6cfa9; text-align: center; font-size: 11px; padding: 7px 10px; letter-spacing: 0.5px; }
+
+  .install-wrap { text-align: center; padding: 8px 10px 0; }
+  #installBtn { display: none; background: #1a1a1a; color: #e6cfa9; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
 
   .controls { padding: 12px; display: flex; flex-direction: column; gap: 8px; max-width: 1100px; margin: 0 auto; }
   .controls input, .controls select { padding: 11px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 14px; background: rgba(255, 255, 255, 0.95); width: 100%; }
@@ -99,6 +105,10 @@
 </header>
 
 <div class="notice-bar">🚚 Nationwide Delivery • 🏪 Pickup Available • 💳 Pay via Transfer</div>
+
+<div class="install-wrap">
+  <button id="installBtn" onclick="installApp()">📲 Install App</button>
+</div>
 
 <div class="controls">
   <input type="text" id="search" placeholder="Search products...">
@@ -407,9 +417,7 @@ function openCustomerDetails() {
   document.getElementById("customerModal").classList.add("active");
 }
 
-function closeCustomerDetails() {
-  document.getElementById("customerModal").classList.remove("active");
-}
+function closeCustomerDetails() { document.getElementById("customerModal").classList.remove("active"); }
 
 function saveCustomerDetails() {
   const name = document.getElementById("custName").value.trim();
@@ -479,38 +487,34 @@ function orderWhatsApp() {
   window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
 }
 
+/* PWA Install */
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'inline-block';
+});
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById('installBtn').style.display = 'none';
+    });
+  } else {
+    alert("To install: tap your browser menu (⋮) → 'Add to Home screen'.");
+  }
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
 document.getElementById("search").addEventListener("input", render);
 document.getElementById("category").addEventListener("change", render);
 render();
 </script>
 </body>
-</html>let itemsHtml = "";
-  cart.forEach(c => {
-    const p = products.find(x => x.id === c.id);
-    if (!p) return;
-    const lineTotal = p.price * c.qty;
-    total += lineTotal;
-    itemsHtml += `<div><span>${p.name} x${c.qty}</span><span>₦${lineTotal.toLocaleString()}</span></div>`;
-  });
-  document.getElementById("modalItems").innerHTML = itemsHtml;
-  document.getElementById("modalTotal").textContent = "Total: ₦" + total.toLocaleString();
-  document.getElementById("checkoutModal").classList.add("active");
-  updateMethod();
-}
-
-function updateMethod() {
-  const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
-  const note = document.getElementById("deliveryNote");
-  if (method === "Delivery") note.classList.add("show");
-  else note.classList.remove("show");
-}
-
-function closeCheckout() { document.getElementById("checkoutModal").classList.remove("active"); }
-
-function orderWhatsApp() {
-  if (!cart.length) { alert("Your cart is empty. Add a product first."); return; }
-  const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
-  let msg = "Hello D'ROSE AURA SCENTS AND OPTIQUES, I'd like to order:%0A";
+</html>lo D'ROSE AURA SCENTS AND OPTIQUES, I'd like to order:%0A";
   if (currentUser) {
     msg += `Name: ${currentUser.name}%0APhone: ${currentUser.phone}%0AEmail: ${currentUser.email}%0ADelivery Address: ${currentUser.address}%0A%0A`;
   }
