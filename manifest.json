@@ -1,0 +1,22 @@
+{
+  "name": "D'ROSE AURA SCENTS AND OPTIQUES",
+  "short_name": "D'ROSE AURA",
+  "description": "Luxury Perfumes, Body Sprays, Deodorants & Eyewear",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdf8f2",
+  "theme_color": "#1a1a1a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo8.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "logo8.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
