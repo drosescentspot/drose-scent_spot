@@ -6,6 +6,7 @@
 <title>D'ROSE AURA SCENTS AND OPTIQUES</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   body { 
     font-family: 'Segoe UI', Arial, sans-serif; 
     color: #1a1a1a; 
@@ -19,70 +20,84 @@
   header { 
     background: rgba(253, 248, 242, 0.92); 
     color: #1a1a1a; 
-    padding: 20px 16px 16px; 
+    padding: 16px 12px 12px; 
     text-align: center; 
     border-bottom: 2px solid #c5a059;
     backdrop-filter: blur(4px);
   }
   header img { 
-    max-width: 240px; 
-    width: 72%; 
+    max-width: 220px; 
+    width: 70%; 
     height: auto; 
     border-radius: 10px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     box-shadow: 0 4px 14px rgba(0,0,0,0.12);
   }
-  header h1 { font-size: 18px; letter-spacing: 2px; font-weight: 700; color: #111; }
-  header p { font-size: 11px; color: #8a6d3b; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
-  .controls { padding: 16px; display: flex; flex-direction: column; gap: 10px; max-width: 1100px; margin: 0 auto; }
-  .controls input, .controls select { padding: 12px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 15px; background: rgba(255, 255, 255, 0.95); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; padding: 16px; max-width: 1100px; margin: 0 auto; }
+  header h1 { font-size: 17px; letter-spacing: 2px; font-weight: 700; color: #111; }
+  header p { font-size: 10px; color: #8a6d3b; letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
+  .controls { padding: 12px; display: flex; flex-direction: column; gap: 8px; max-width: 1100px; margin: 0 auto; }
+  .controls input, .controls select { padding: 11px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 14px; background: rgba(255, 255, 255, 0.95); width: 100%; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 12px; max-width: 1100px; margin: 0 auto; }
   .card { background: rgba(255, 255, 255, 0.96); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); display: flex; flex-direction: column; border: 1px solid #efe4d6; }
-  .card .img { height: 130px; background: linear-gradient(135deg, #f7ead7, #e6cfa9); display: flex; align-items: center; justify-content: center; font-size: 34px; overflow: hidden; }
+  .card .img { height: 120px; background: linear-gradient(135deg, #f7ead7, #e6cfa9); display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden; }
   .card .img img { width: 100%; height: 100%; object-fit: cover; }
-  .card .body { padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
-  .card h3 { font-size: 14px; color: #1a1a1a; text-transform: capitalize; }
-  .card .cat { font-size: 11px; color: #a68b5b; text-transform: uppercase; letter-spacing: 1px; }
-  .card .price { font-weight: 700; color: #8a6d3b; margin-top: 4px; }
-  .card button { margin-top: 8px; padding: 9px; border: none; border-radius: 8px; background: #1a1a1a; color: #e6cfa9; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .card .body { padding: 8px; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .card h3 { font-size: 13px; color: #1a1a1a; text-transform: capitalize; line-height: 1.25; }
+  .card .cat { font-size: 10px; color: #a68b5b; text-transform: uppercase; letter-spacing: 1px; }
+  .card .price { font-weight: 700; color: #8a6d3b; margin-top: 2px; font-size: 14px; }
+  .card button { margin-top: 6px; padding: 8px; border: none; border-radius: 8px; background: #1a1a1a; color: #e6cfa9; font-size: 12px; font-weight: 600; cursor: pointer; }
   .card button:active { transform: scale(.97); }
   .card button.added { background: #2e7d32; color: #fff; }
-  .card .remove-link { text-align: center; font-size: 12px; color: #d9534f; cursor: pointer; margin-top: 4px; text-decoration: underline; }
+  .card .remove-link { text-align: center; font-size: 11px; color: #d9534f; cursor: pointer; margin-top: 3px; text-decoration: underline; }
 
-  .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; border-top: 2px solid #c5a059; z-index: 10; gap: 10px; }
-  .cart-btn { background: #e6cfa9; color: #1a1a1a; border: none; padding: 11px 14px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
-  .cart-bar .whatsapp-order-btn { background: #25d366; border: none; color: #fff; padding: 11px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-  footer { text-align: center; padding: 40px 16px 80px; font-size: 12px; color: #8a6d3b; }
-  .empty { text-align: center; padding: 40px; color: #8a6d3b; grid-column: 1/-1; }
+  .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-top: 2px solid #c5a059; z-index: 10; gap: 8px; }
+  .cart-btn { background: #e6cfa9; color: #1a1a1a; border: none; padding: 10px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .cart-bar .whatsapp-order-btn { background: #25d366; border: none; color: #fff; padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+  footer { text-align: center; padding: 30px 12px 75px; font-size: 11px; color: #8a6d3b; }
+  .empty { text-align: center; padding: 40px 16px; color: #8a6d3b; grid-column: 1/-1; }
 
-  .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+  /* Modals fitted for mobile */
+  .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 100; padding: 10px; }
   .modal-overlay.active { display: flex; }
-  .modal { background: #fff; border-radius: 16px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
-  .modal h2 { font-size: 20px; color: #1a1a1a; margin-bottom: 10px; text-align: center; }
-  .modal .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; gap: 8px; }
-  .modal .cart-item .name { font-size: 13px; flex: 1; text-transform: capitalize; }
-  .modal .cart-item .qty-controls { display: flex; align-items: center; gap: 6px; }
-  .modal .cart-item .qty-controls button { width: 28px; height: 28px; border-radius: 6px; border: none; background: #1a1a1a; color: #fff; font-size: 16px; cursor: pointer; }
-  .modal .cart-item .qty-controls span { font-weight: 600; font-size: 14px; min-width: 20px; text-align: center; }
-  .modal .cart-item .remove { background: #d9534f; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
-  .modal .clear-cart-btn { background: #f0f0f0; color: #d9534f; border: none; padding: 10px; border-radius: 8px; width: 100%; margin-top: 12px; font-weight: 600; cursor: pointer; }
-  .modal .items-list { background: #fdf8f2; border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 13px; color: #333; max-height: 120px; overflow-y: auto; text-transform: capitalize; }
-  .modal .items-list div { display: flex; justify-content: space-between; margin-bottom: 4px; }
-  .modal .total { font-size: 22px; font-weight: 700; color: #6b1f2a; text-align: center; margin-bottom: 14px; }
-  .modal .bank-box { background: #fdf8f2; border: 1px solid #e6cfa9; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
-  .modal .bank-box p { font-size: 14px; margin-bottom: 6px; color: #1a1a1a; }
-  .modal .bank-box span { font-weight: 700; color: #6b1f2a; }
-  .modal .exact-warning { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: 600; color: #856404; margin-bottom: 14px; text-align: center; }
-  .modal .method-box { margin-bottom: 14px; }
-  .modal .method-box label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; color: #1a1a1a; }
-  .modal .method-options { display: flex; gap: 10px; }
-  .modal .method-options label { flex: 1; display: flex; align-items: center; gap: 6px; padding: 10px; border: 1px solid #d9c7b2; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 14px; background: #fff; }
-  .modal .delivery-note { font-size: 13px; color: #555; margin-bottom: 14px; line-height: 1.5; background: #f9f9f9; padding: 10px; border-radius: 8px; display: none; }
+  .modal { 
+    background: #fff; 
+    border-radius: 14px; 
+    max-width: 420px; 
+    width: 100%; 
+    padding: 16px; 
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35); 
+    max-height: 92vh; 
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal h2 { font-size: 17px; color: #1a1a1a; margin-bottom: 8px; text-align: center; }
+
+  .modal .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; gap: 6px; }
+  .modal .cart-item .name { font-size: 12px; flex: 1; text-transform: capitalize; line-height: 1.3; }
+  .modal .cart-item .qty-controls { display: flex; align-items: center; gap: 4px; }
+  .modal .cart-item .qty-controls button { width: 24px; height: 24px; border-radius: 5px; border: none; background: #1a1a1a; color: #fff; font-size: 14px; cursor: pointer; }
+  .modal .cart-item .qty-controls span { font-weight: 600; font-size: 13px; min-width: 16px; text-align: center; }
+  .modal .cart-item .remove { background: #d9534f; color: #fff; border: none; border-radius: 5px; padding: 5px 8px; font-size: 11px; cursor: pointer; }
+  .modal .clear-cart-btn { background: #f0f0f0; color: #d9534f; border: none; padding: 9px; border-radius: 8px; width: 100%; margin-top: 10px; font-weight: 600; font-size: 13px; cursor: pointer; }
+
+  .modal .items-list { background: #fdf8f2; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12px; color: #333; max-height: 85px; overflow-y: auto; text-transform: capitalize; }
+  .modal .items-list div { display: flex; justify-content: space-between; margin-bottom: 3px; gap: 8px; }
+  .modal .total { font-size: 18px; font-weight: 700; color: #6b1f2a; text-align: center; margin-bottom: 8px; }
+  .modal .method-box { margin-bottom: 8px; }
+  .modal .method-box label { display: block; font-weight: 600; font-size: 12px; margin-bottom: 4px; color: #1a1a1a; }
+  .modal .method-options { display: flex; gap: 8px; }
+  .modal .method-options label { flex: 1; display: flex; align-items: center; gap: 4px; padding: 8px; border: 1px solid #d9c7b2; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 12px; background: #fff; margin: 0; }
+  .modal .delivery-note { font-size: 11px; color: #555; margin-bottom: 8px; line-height: 1.4; background: #f9f9f9; padding: 8px; border-radius: 6px; display: none; }
   .modal .delivery-note.show { display: block; }
-  .modal .instruction { font-size: 13px; color: #555; margin-bottom: 16px; line-height: 1.5; }
+  .modal .bank-box { background: #fdf8f2; border: 1px solid #e6cfa9; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+  .modal .bank-box p { font-size: 12px; margin-bottom: 4px; color: #1a1a1a; }
+  .modal .bank-box span { font-weight: 700; color: #6b1f2a; }
+  .modal .exact-warning { background: #fff3cd; border: 1px solid #ffc107; border-radius: 6px; padding: 8px; font-size: 11px; font-weight: 600; color: #856404; margin-bottom: 8px; text-align: center; }
+  .modal .instruction { font-size: 11px; color: #555; margin-bottom: 10px; line-height: 1.4; }
   .modal .instruction strong { color: #1a1a1a; }
-  .modal .whatsapp-btn { background: #25d366; color: #fff; border: none; padding: 14px; border-radius: 10px; font-weight: 700; font-size: 15px; width: 100%; cursor: pointer; margin-bottom: 10px; }
-  .modal .close-btn { background: #e0e0e0; color: #333; border: none; padding: 10px; border-radius: 10px; font-weight: 600; font-size: 14px; width: 100%; cursor: pointer; }
+  .modal .whatsapp-btn { background: #25d366; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14px; width: 100%; cursor: pointer; margin-bottom: 6px; }
+  .modal .close-btn { background: #e0e0e0; color: #333; border: none; padding: 9px; border-radius: 8px; font-weight: 600; font-size: 13px; width: 100%; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -118,7 +133,7 @@
     <h2>🛒 Your Cart</h2>
     <div id="cartItemsContainer"></div>
     <button class="clear-cart-btn" onclick="clearCart()">Clear Entire Cart</button>
-    <button class="close-btn" style="margin-top:10px;" onclick="closeCart()">Close</button>
+    <button class="close-btn" style="margin-top:8px;" onclick="closeCart()">Close</button>
   </div>
 </div>
 
@@ -174,7 +189,7 @@ const products = [
   { id: 7, name: "Karis Allday Fresh (Ethnics / Splash / Amaze / Breeze / Spark)", category: "Body Spray", price: 4200, image: "karis.jpg" },
   { id: 8, name: "Confetti London (Maya / You / Dear / Nude / Chocolate / Wish)", category: "Body Spray", price: 4000, image: "confetti.jpg" },
 
-  // PERFUMES (exact GitHub filenames with capital first letters)
+  // PERFUMES
   { id: 9, name: "Oud Touch (Franck Olivier)", category: "Perfume", price: 3500, image: "Oudtouch.jpg" },
   { id: 10, name: "Kaly (Assorted Variants)", category: "Perfume", price: 9500, image: "Kaly.jpg" },
   { id: 11, name: "Rave Now (Ravenous / Blanc / Intense / Rouge)", category: "Perfume", price: 11000, image: "Ravenow.jpg" },
@@ -191,7 +206,7 @@ const products = [
   { id: 22, name: "Mousuf X (50ml)", category: "Perfume", price: 4000, image: "XMousuf.jpg" },
   { id: 23, name: "Deal Eau De Parfum", category: "Perfume", price: 6500, image: "Deal.jpg" },
   { id: 24, name: "Rave Now Women (50ml)", category: "Perfume", price: 10000, image: "Nowwoman.jpg" },
-  { id: 25, name: "Khamrah (Dukhan / Qahwa / Original) 50ml", category: "Perfume", price: 9500, image: "Khamrah.jpg", fallbacks: ["khamrah.jpg","Kharhmah.jpg","Kharmah.jpg","kharhmah.jpg"] },
+  { id: 25, name: "Khamrah (Dukhan / Qahwa / Original) 50ml", category: "Perfume", price: 9500, image: "Khamrah.jpg", fallbacks: ["khamrah.jpg","Kharhmah.jpg","Kharmah.jpg"] },
   { id: 26, name: "Asantee Far Away (100ml)", category: "Perfume", price: 5500, image: "Asantee.jpg" },
   { id: 27, name: "Hug Perfume (50ml)", category: "Perfume", price: 5000, image: "Hug.jpg" },
   { id: 28, name: "GK Men Eau De Parfum (50ml)", category: "Perfume", price: 4000, image: "Gkmen.jpg" },
@@ -373,11 +388,6 @@ function orderWhatsApp() {
 }
 
 document.getElementById("search").addEventListener("input", render);
-document.getElementById("category").addEventListener("change", render);
-render();
-</script>
-</body>
-</html>search").addEventListener("input", render);
 document.getElementById("category").addEventListener("change", render);
 render();
 </script>
