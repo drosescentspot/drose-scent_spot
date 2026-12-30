@@ -35,50 +35,67 @@
   }
   header h1 { font-size: 17px; letter-spacing: 2px; font-weight: 700; color: #111; }
   header p { font-size: 10px; color: #8a6d3b; letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
+
+  .notice-bar {
+    background: #1a1a1a;
+    color: #e6cfa9;
+    text-align: center;
+    font-size: 11px;
+    padding: 7px 10px;
+    letter-spacing: 0.5px;
+  }
+
   .controls { padding: 12px; display: flex; flex-direction: column; gap: 8px; max-width: 1100px; margin: 0 auto; }
   .controls input, .controls select { padding: 11px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 14px; background: rgba(255, 255, 255, 0.95); width: 100%; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 12px; max-width: 1100px; margin: 0 auto; }
-  .card { background: rgba(255, 255, 255, 0.96); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); display: flex; flex-direction: column; border: 1px solid #efe4d6; }
+  .card { position: relative; background: rgba(255, 255, 255, 0.96); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); display: flex; flex-direction: column; border: 1px solid #efe4d6; }
   .card .img { height: 120px; background: linear-gradient(135deg, #f7ead7, #e6cfa9); display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden; }
   .card .img img { width: 100%; height: 100%; object-fit: cover; }
+  .card .wish-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.92);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    z-index: 2;
+  }
+  .card .wish-btn.active { background: #ffe0e6; }
   .card .body { padding: 8px; flex: 1; display: flex; flex-direction: column; gap: 3px; }
   .card h3 { font-size: 13px; color: #1a1a1a; text-transform: capitalize; line-height: 1.25; }
   .card .cat { font-size: 10px; color: #a68b5b; text-transform: uppercase; letter-spacing: 1px; }
   .card .price { font-weight: 700; color: #8a6d3b; margin-top: 2px; font-size: 14px; }
-  .card button { margin-top: 6px; padding: 8px; border: none; border-radius: 8px; background: #1a1a1a; color: #e6cfa9; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .card button:active { transform: scale(.97); }
-  .card button.added { background: #2e7d32; color: #fff; }
+  .card button.add-btn { margin-top: 6px; padding: 8px; border: none; border-radius: 8px; background: #1a1a1a; color: #e6cfa9; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .card button.add-btn:active { transform: scale(.97); }
+  .card button.add-btn.added { background: #2e7d32; color: #fff; }
   .card .remove-link { text-align: center; font-size: 11px; color: #d9534f; cursor: pointer; margin-top: 3px; text-decoration: underline; }
 
-  .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-top: 2px solid #c5a059; z-index: 10; gap: 8px; }
-  .cart-btn { background: #e6cfa9; color: #1a1a1a; border: none; padding: 10px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-top: 2px solid #c5a059; z-index: 10; gap: 6px; }
+  .cart-bar .left-btns { display: flex; gap: 6px; }
+  .cart-btn, .wish-bar-btn { background: #e6cfa9; color: #1a1a1a; border: none; padding: 9px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
   .cart-bar .whatsapp-order-btn { background: #25d366; border: none; color: #fff; padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
   footer { text-align: center; padding: 30px 12px 75px; font-size: 11px; color: #8a6d3b; }
   .empty { text-align: center; padding: 40px 16px; color: #8a6d3b; grid-column: 1/-1; }
 
-  /* Modals fitted for mobile */
   .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 100; padding: 10px; }
   .modal-overlay.active { display: flex; }
-  .modal { 
-    background: #fff; 
-    border-radius: 14px; 
-    max-width: 420px; 
-    width: 100%; 
-    padding: 16px; 
-    box-shadow: 0 10px 40px rgba(0,0,0,0.35); 
-    max-height: 92vh; 
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-  }
+  .modal { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; padding: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.35); max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; }
   .modal h2 { font-size: 17px; color: #1a1a1a; margin-bottom: 8px; text-align: center; }
-
   .modal .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; gap: 6px; }
   .modal .cart-item .name { font-size: 12px; flex: 1; text-transform: capitalize; line-height: 1.3; }
   .modal .cart-item .qty-controls { display: flex; align-items: center; gap: 4px; }
   .modal .cart-item .qty-controls button { width: 24px; height: 24px; border-radius: 5px; border: none; background: #1a1a1a; color: #fff; font-size: 14px; cursor: pointer; }
   .modal .cart-item .qty-controls span { font-weight: 600; font-size: 13px; min-width: 16px; text-align: center; }
   .modal .cart-item .remove { background: #d9534f; color: #fff; border: none; border-radius: 5px; padding: 5px 8px; font-size: 11px; cursor: pointer; }
+  .modal .cart-item .move-to-cart { background: #2e7d32; color: #fff; border: none; border-radius: 5px; padding: 5px 8px; font-size: 11px; cursor: pointer; }
   .modal .clear-cart-btn { background: #f0f0f0; color: #d9534f; border: none; padding: 9px; border-radius: 8px; width: 100%; margin-top: 10px; font-weight: 600; font-size: 13px; cursor: pointer; }
 
   .modal .items-list { background: #fdf8f2; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12px; color: #333; max-height: 85px; overflow-y: auto; text-transform: capitalize; }
@@ -107,6 +124,8 @@
   <p>SCENTS AND OPTIQUES • SEE THE AURA</p>
 </header>
 
+<div class="notice-bar">🚚 Nationwide Delivery • 🏪 Pickup Available • 💳 Pay via Transfer</div>
+
 <div class="controls">
   <input type="text" id="search" placeholder="Search products...">
   <select id="category">
@@ -122,12 +141,16 @@
 <div class="grid" id="grid"></div>
 
 <div class="cart-bar">
-  <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  <div class="left-btns">
+    <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+    <button class="wish-bar-btn" onclick="openWishlist()">❤️ (<span id="wishCount">0</span>)</button>
+  </div>
   <button class="whatsapp-order-btn" onclick="openCheckout()">Order on WhatsApp</button>
 </div>
 
 <footer>© D'ROSE AURA SCENTS AND OPTIQUES</footer>
 
+<!-- Cart Modal -->
 <div class="modal-overlay" id="cartModal">
   <div class="modal">
     <h2>🛒 Your Cart</h2>
@@ -137,6 +160,16 @@
   </div>
 </div>
 
+<!-- Wishlist Modal -->
+<div class="modal-overlay" id="wishlistModal">
+  <div class="modal">
+    <h2>❤️ Your Wishlist</h2>
+    <div id="wishItemsContainer"></div>
+    <button class="close-btn" style="margin-top:10px;" onclick="closeWishlist()">Close</button>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
 <div class="modal-overlay" id="checkoutModal">
   <div class="modal">
     <h2>Checkout & Payment</h2>
@@ -215,6 +248,7 @@ const products = [
 ];
 
 let cart = JSON.parse(localStorage.getItem("droseCart") || "[]");
+let wishlist = JSON.parse(localStorage.getItem("droseWishlist") || "[]");
 
 function render() {
   const q = document.getElementById("search").value.toLowerCase();
@@ -230,10 +264,12 @@ function render() {
   }
   grid.innerHTML = filtered.map(p => {
     const inCart = cart.find(c => c.id === p.id);
+    const isWished = wishlist.includes(p.id);
     const allImgs = p.image ? [p.image, ...(p.fallbacks || [])] : [];
     const fallbackStr = allImgs.join("|");
     return `
       <div class="card">
+        <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWishlist(${p.id})">${isWished ? '❤️' : '🤍'}</button>
         <div class="img">
           ${p.image
             ? `<img src="${p.image}" alt="${p.name}" data-imgs="${fallbackStr}" data-idx="0" onerror="imgFallback(this)">`
@@ -245,15 +281,15 @@ function render() {
           <h3>${p.name}</h3>
           <span class="price">₦${p.price.toLocaleString()}</span>
           ${inCart
-            ? `<button class="added" onclick="addToCart(${p.id})">In Cart (${inCart.qty}) ✓</button>
+            ? `<button class="add-btn added" onclick="addToCart(${p.id})">In Cart (${inCart.qty}) ✓</button>
                <span class="remove-link" onclick="removeFromCart(${p.id})">Remove</span>`
-            : `<button onclick="addToCart(${p.id})">Add to Cart</button>`
+            : `<button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>`
           }
         </div>
       </div>
     `;
   }).join("");
-  updateCartBar();
+  updateBars();
 }
 
 function imgFallback(img) {
@@ -265,6 +301,16 @@ function imgFallback(img) {
   } else {
     img.onerror = null;
   }
+}
+
+function toggleWishlist(id) {
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(x => x !== id);
+  } else {
+    wishlist.push(id);
+  }
+  localStorage.setItem("droseWishlist", JSON.stringify(wishlist));
+  render();
 }
 
 function addToCart(id) {
@@ -303,9 +349,10 @@ function clearCart() {
   }
 }
 
-function updateCartBar() {
-  const total = cart.reduce((s, c) => s + c.qty, 0);
-  document.getElementById("cartCount").textContent = total;
+function updateBars() {
+  const cartTotal = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById("cartCount").textContent = cartTotal;
+  document.getElementById("wishCount").textContent = wishlist.length;
 }
 
 function openCart() {
@@ -338,6 +385,42 @@ function renderCartModal() {
       </div>
     `;
   }).join("");
+}
+
+function openWishlist() {
+  renderWishlistModal();
+  document.getElementById("wishlistModal").classList.add("active");
+}
+
+function closeWishlist() {
+  document.getElementById("wishlistModal").classList.remove("active");
+}
+
+function renderWishlistModal() {
+  const container = document.getElementById("wishItemsContainer");
+  if (!wishlist.length) {
+    container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">Your wishlist is empty.</p>';
+    return;
+  }
+  container.innerHTML = wishlist.map(id => {
+    const p = products.find(x => x.id === id);
+    if (!p) return "";
+    return `
+      <div class="cart-item">
+        <span class="name">${p.name}<br><small>₦${p.price.toLocaleString()}</small></span>
+        <button class="move-to-cart" onclick="moveWishToCart(${p.id})">Add to Cart</button>
+        <button class="remove" onclick="toggleWishlist(${p.id}); renderWishlistModal();">Remove</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function moveWishToCart(id) {
+  addToCart(id);
+  wishlist = wishlist.filter(x => x !== id);
+  localStorage.setItem("droseWishlist", JSON.stringify(wishlist));
+  render();
+  renderWishlistModal();
 }
 
 function openCheckout() {
