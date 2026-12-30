@@ -46,10 +46,34 @@
   .card .price { font-weight: 700; color: #8a6d3b; margin-top: 4px; }
   .card button { margin-top: 8px; padding: 9px; border: none; border-radius: 8px; background: #1a1a1a; color: #e6cfa9; font-size: 13px; font-weight: 600; cursor: pointer; }
   .card button:active { transform: scale(.97); }
-  .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; border-top: 2px solid #c5a059; }
+  .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; border-top: 2px solid #c5a059; z-index: 10; }
   .cart-bar button { background: #25d366; border: none; color: #fff; padding: 11px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
   footer { text-align: center; padding: 40px 16px 80px; font-size: 12px; color: #8a6d3b; }
   .empty { text-align: center; padding: 40px; color: #8a6d3b; grid-column: 1/-1; }
+
+  /* Checkout Modal Styles */
+  .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+  .modal-overlay.active { display: flex; }
+  .modal { background: #fff; border-radius: 16px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
+  .modal h2 { font-size: 20px; color: #1a1a1a; margin-bottom: 10px; text-align: center; }
+  .modal .items-list { background: #fdf8f2; border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 13px; color: #333; max-height: 120px; overflow-y: auto; }
+  .modal .items-list div { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .modal .total { font-size: 22px; font-weight: 700; color: #6b1f2a; text-align: center; margin-bottom: 14px; }
+  .modal .bank-box { background: #fdf8f2; border: 1px solid #e6cfa9; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+  .modal .bank-box p { font-size: 14px; margin-bottom: 6px; color: #1a1a1a; }
+  .modal .bank-box span { font-weight: 700; color: #6b1f2a; }
+  .modal .exact-warning { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: 600; color: #856404; margin-bottom: 14px; text-align: center; }
+  .modal .method-box { margin-bottom: 14px; }
+  .modal .method-box label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; color: #1a1a1a; }
+  .modal .method-options { display: flex; gap: 10px; }
+  .modal .method-options label { flex: 1; display: flex; align-items: center; gap: 6px; padding: 10px; border: 1px solid #d9c7b2; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 14px; background: #fff; }
+  .modal .method-options input:checked + span { font-weight: 700; color: #6b1f2a; }
+  .modal .delivery-note { font-size: 13px; color: #555; margin-bottom: 14px; line-height: 1.5; background: #f9f9f9; padding: 10px; border-radius: 8px; display: none; }
+  .modal .delivery-note.show { display: block; }
+  .modal .instruction { font-size: 13px; color: #555; margin-bottom: 16px; line-height: 1.5; }
+  .modal .instruction strong { color: #1a1a1a; }
+  .modal .whatsapp-btn { background: #25d366; color: #fff; border: none; padding: 14px; border-radius: 10px; font-weight: 700; font-size: 15px; width: 100%; cursor: pointer; margin-bottom: 10px; }
+  .modal .close-btn { background: #e0e0e0; color: #333; border: none; padding: 10px; border-radius: 10px; font-weight: 600; font-size: 14px; width: 100%; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -75,10 +99,50 @@
 
 <div class="cart-bar">
   <span id="cartCount">Cart: 0 items</span>
-  <button onclick="orderWhatsApp()">Order on WhatsApp</button>
+  <button onclick="openCheckout()">Order on WhatsApp</button>
 </div>
 
 <footer>© D'ROSE AURA SCENTS AND OPTIQUES</footer>
+
+<!-- Checkout / Payment Modal -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <h2>Checkout & Payment</h2>
+    <div class="items-list" id="modalItems"></div>
+    <div class="total" id="modalTotal">Total: ₦0</div>
+
+    <div class="method-box">
+      <label>Choose Delivery Method:</label>
+      <div class="method-options">
+        <label><input type="radio" name="deliveryMethod" value="Pickup" checked onchange="updateMethod()"> <span>🏪 Pickup</span></label>
+        <label><input type="radio" name="deliveryMethod" value="Delivery" onchange="updateMethod()"> <span>🛵 Delivery</span></label>
+      </div>
+    </div>
+
+    <div class="delivery-note" id="deliveryNote">
+      🛵 <strong>Delivery:</strong> Delivery fee will be discussed on WhatsApp. Please include your delivery address when you message us.
+    </div>
+
+    <div class="bank-box">
+      <p>Bank Name: <span>Palmpay</span></p>
+      <p>Account Name: <span>Adesina Grace Oluwaferanmi</span></p>
+      <p>Account Number: <span>8074602821</span></p>
+    </div>
+
+    <div class="exact-warning">
+      ⚠️ Please send the EXACT amount — not more, not less.
+    </div>
+
+    <p class="instruction">
+      1. Transfer the <strong>exact total amount</strong> above to the Palmpay account.<br><br>
+      2. After payment, tap the green button below to open WhatsApp.<br><br>
+      3. Send your <strong>receipt</strong> and the <strong>items you bought</strong> to confirm your order.
+    </p>
+
+    <button class="whatsapp-btn" onclick="orderWhatsApp()">Send Receipt & Order via WhatsApp</button>
+    <button class="close-btn" onclick="closeCheckout()">Cancel</button>
+  </div>
+</div>
 
 <script>
 const categories = ["Perfume","Body Spray","Body Mist","Deodorant","Eyewear"];
@@ -147,8 +211,36 @@ function updateCartBar() {
   document.getElementById("cartCount").textContent = "Cart: " + total + " item" + (total !== 1 ? "s" : "");
 }
 
+function openCheckout() {
+  if (!cart.length) { alert("Your cart is empty. Add a product first."); return; }
+  let total = 0;
+  let itemsHtml = "";
+  cart.forEach(c => {
+    const p = products.find(x => x.id === c.id);
+    const lineTotal = p.price * c.qty;
+    total += lineTotal;
+    itemsHtml += `<div><span>${p.name} x${c.qty}</span><span>₦${lineTotal.toLocaleString()}</span></div>`;
+  });
+  document.getElementById("modalItems").innerHTML = itemsHtml;
+  document.getElementById("modalTotal").textContent = "Total: ₦" + total.toLocaleString();
+  document.getElementById("checkoutModal").classList.add("active");
+  updateMethod();
+}
+
+function updateMethod() {
+  const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
+  const note = document.getElementById("deliveryNote");
+  if (method === "Delivery") note.classList.add("show");
+  else note.classList.remove("show");
+}
+
+function closeCheckout() {
+  document.getElementById("checkoutModal").classList.remove("active");
+}
+
 function orderWhatsApp() {
   if (!cart.length) { alert("Your cart is empty. Add a product first."); return; }
+  const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
   let msg = "Hello D'ROSE AURA SCENTS AND OPTIQUES, I'd like to order:%0A";
   let total = 0;
   cart.forEach(c => {
@@ -156,7 +248,10 @@ function orderWhatsApp() {
     msg += `- ${p.name} (${p.category}) x${c.qty} - ₦${(p.price * c.qty).toLocaleString()}%0A`;
     total += p.price * c.qty;
   });
-  msg += `%0ATotal: ₦${total.toLocaleString()}`;
+  msg += `%0ATotal: ₦${total.toLocaleString()}%0A`;
+  msg += `Delivery Method: ${method}%0A`;
+  if (method === "Delivery") msg += `(Delivery fee to be discussed. My delivery address: )%0A`;
+  msg += `%0AI have made the transfer of the EXACT amount and will send my receipt here.`;
   const phone = "2348074602821";
   window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
 }
@@ -164,9 +259,6 @@ function orderWhatsApp() {
 document.getElementById("search").addEventListener("input", render);
 document.getElementById("category").addEventListener("change", render);
 render();
-</script>
-</body>
-</html>ender();
 </script>
 </body>
 </html>
