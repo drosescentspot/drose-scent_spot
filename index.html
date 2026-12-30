@@ -184,11 +184,11 @@ const products = [
   { id: 18, name: "Cocktail Intense", category: "Perfume", price: 7000, image: "cocktailintense.jpg" },
   { id: 19, name: "Imperio My Way (25ml)", category: "Perfume", price: 5000, image: "myway.jpg" },
   { id: 20, name: "My Her (Fragrance Avenue) 25ml", category: "Perfume", price: 5000, image: "myher.jpg" },
-  { id: 21, name: "Mousuf X (100ml)", category: "Perfume", price: 7000, image: "xmousuf.jpg" },
-  { id: 22, name: "Mousuf X (50ml)", category: "Perfume", price: 4000, image: "xmousuf.jpg" },
+  { id: 21, name: "Mousuf X (100ml)", category: "Perfume", price: 7000, image: "XMousuf.jpg" },
+  { id: 22, name: "Mousuf X (50ml)", category: "Perfume", price: 4000, image: "XMousuf.jpg" },
   { id: 23, name: "Deal Eau De Parfum", category: "Perfume", price: 6500, image: "deal.jpg" },
   { id: 24, name: "Rave Now Women (50ml)", category: "Perfume", price: 10000, image: "nowwoman.jpg" },
-  { id: 25, name: "Khamrah (Dukhan / Qahwa / Original) 50ml", category: "Perfume", price: 9500, image: "khamrah.jpg" },
+  { id: 25, name: "Khamrah (Dukhan / Qahwa / Original) 50ml", category: "Perfume", price: 9500, image: "khamrah.jpg", fallbackImages: ["Khamrah.jpg","Kharmah.jpg","kharhmah.jpg","Kharhmah.jpg"] },
   { id: 26, name: "Asantee Far Away (100ml)", category: "Perfume", price: 5500, image: "asantee.jpg" },
   { id: 27, name: "Hug Perfume (50ml)", category: "Perfume", price: 5000, image: "hug.jpg" },
   { id: 28, name: "GK Men Eau De Parfum (50ml)", category: "Perfume", price: 4000, image: "gkmen.jpg" },
@@ -223,12 +223,13 @@ function render() {
   }
   grid.innerHTML = filtered.map(p => {
     const inCart = cart.find(c => c.id === p.id);
-    const capImg = p.image ? p.image.charAt(0).toUpperCase() + p.image.slice(1) : "";
+    const imgList = p.image ? [p.image, ...(p.fallbackImages || [])] : [];
+    const imgData = imgList.map(src => src).join("|");
     return `
       <div class="card">
         <div class="img">
           ${p.image
-            ? `<img src="${p.image}" alt="${p.name}" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${capImg}';}else{this.onerror=null;}">`
+            ? `<img src="${p.image}" alt="${p.name}" data-fallbacks="${imgData}" onerror="tryFallback(this)">`
             : (p.category === "Eyewear" ? "🕶️" : "🌸")
           }
         </div>
@@ -246,6 +247,17 @@ function render() {
     `;
   }).join("");
   updateCartBar();
+}
+
+function tryFallback(img) {
+  const list = (img.dataset.fallbacks || "").split("|").filter(Boolean);
+  const idx = parseInt(img.dataset.idx || "0", 10) + 1;
+  if (idx < list.length) {
+    img.dataset.idx = idx;
+    img.src = list[idx];
+  } else {
+    img.onerror = null;
+  }
 }
 
 function addToCart(id) {
@@ -367,10 +379,6 @@ function orderWhatsApp() {
 
 document.getElementById("search").addEventListener("input", render);
 document.getElementById("category").addEventListener("change", render);
-render();
-</script>
-</body>
-</html>"change", render);
 render();
 </script>
 </body>
