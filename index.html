@@ -41,7 +41,7 @@
   .card .img { height: 130px; background: linear-gradient(135deg, #f7ead7, #e6cfa9); display: flex; align-items: center; justify-content: center; font-size: 34px; overflow: hidden; }
   .card .img img { width: 100%; height: 100%; object-fit: cover; }
   .card .body { padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
-  .card h3 { font-size: 14px; color: #1a1a1a; }
+  .card h3 { font-size: 14px; color: #1a1a1a; text-transform: capitalize; }
   .card .cat { font-size: 11px; color: #a68b5b; text-transform: uppercase; letter-spacing: 1px; }
   .card .price { font-weight: 700; color: #8a6d3b; margin-top: 4px; }
   .card button { margin-top: 8px; padding: 9px; border: none; border-radius: 8px; background: #1a1a1a; color: #e6cfa9; font-size: 13px; font-weight: 600; cursor: pointer; }
@@ -61,13 +61,13 @@
   .modal { background: #fff; border-radius: 16px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
   .modal h2 { font-size: 20px; color: #1a1a1a; margin-bottom: 10px; text-align: center; }
   .modal .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; gap: 8px; }
-  .modal .cart-item .name { font-size: 13px; flex: 1; }
+  .modal .cart-item .name { font-size: 13px; flex: 1; text-transform: capitalize; }
   .modal .cart-item .qty-controls { display: flex; align-items: center; gap: 6px; }
   .modal .cart-item .qty-controls button { width: 28px; height: 28px; border-radius: 6px; border: none; background: #1a1a1a; color: #fff; font-size: 16px; cursor: pointer; }
   .modal .cart-item .qty-controls span { font-weight: 600; font-size: 14px; min-width: 20px; text-align: center; }
   .modal .cart-item .remove { background: #d9534f; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
   .modal .clear-cart-btn { background: #f0f0f0; color: #d9534f; border: none; padding: 10px; border-radius: 8px; width: 100%; margin-top: 12px; font-weight: 600; cursor: pointer; }
-  .modal .items-list { background: #fdf8f2; border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 13px; color: #333; max-height: 120px; overflow-y: auto; }
+  .modal .items-list { background: #fdf8f2; border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 13px; color: #333; max-height: 120px; overflow-y: auto; text-transform: capitalize; }
   .modal .items-list div { display: flex; justify-content: space-between; margin-bottom: 4px; }
   .modal .total { font-size: 22px; font-weight: 700; color: #6b1f2a; text-align: center; margin-bottom: 14px; }
   .modal .bank-box { background: #fdf8f2; border: 1px solid #e6cfa9; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
@@ -88,7 +88,7 @@
 </head>
 <body>
 <header>
-  <img src="logo8.jpg" alt="D'ROSE AURA SCENTS AND OPTIQUES Logo">
+  <img src="logo8.jpg" alt="D'ROSE AURA SCENTS AND OPTIQUES Logo" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='Logo8.jpg';}else{this.onerror=null;}">
   <h1>D'ROSE AURA</h1>
   <p>SCENTS AND OPTIQUES • SEE THE AURA</p>
 </header>
@@ -168,16 +168,38 @@
 const categories = ["Perfume","Body Spray","Body Mist","Deodorant","Eyewear"];
 const products = [
   { id: 1, name: "Mousuf", category: "Perfume", price: 3700, image: "mousuf.jpg" },
-  { id: 2, name: "9pm (Kerebi / Black / Elixir)", category: "Body Spray", price: 3700, image: "9pm.jpg" },
+  { id: 2, name: "9PM (Kerebi / Black / Elixir)", category: "Body Spray", price: 3700, image: "9pm.jpg" },
   { id: 3, name: "Body Spray Assorted", category: "Body Spray", price: 3500, image: "bodyspray.jpg" },
   { id: 4, name: "Riggs (Icon / Hero / X / Dynamo / Echo)", category: "Body Spray", price: 4500, image: "riggs.jpg" },
   { id: 5, name: "Storm Elixir", category: "Body Spray", price: 3700, image: "storm.jpg" },
   { id: 6, name: "Karis (Storm For Men: King Kong / Bull Power / Cool Jaguar / White Horse / Dragon Fire / Wolf Trap)", category: "Body Spray", price: 4500, image: "karis-allday.jpg" },
-  { id: 7, name: "Karis AllDay Fresh (Ethnics / Splash / Amaze / Breeze / Spark)", category: "Body Spray", price: 4200, image: "karis.jpg" },
-  { id: 8, name: "Confetti London (Maya / You / Dear / Nude / Chocolate / Wish)", category: "Body Spray", price: 4000, image: "confetti.jpg" }
+  { id: 7, name: "Karis Allday Fresh (Ethnics / Splash / Amaze / Breeze / Spark)", category: "Body Spray", price: 4200, image: "karis.jpg" },
+  { id: 8, name: "Confetti London (Maya / You / Dear / Nude / Chocolate / Wish)", category: "Body Spray", price: 4000, image: "confetti.jpg" },
+  { id: 9, name: "Oud Touch (Franck Olivier)", category: "Perfume", price: 3500, image: "oudtouch.jpg" },
+  { id: 10, name: "Kaly (Assorted Variants)", category: "Perfume", price: 9500, image: "kaly.jpg" },
+  { id: 11, name: "Rave Now (Ravenous / Blanc / Intense / Rouge)", category: "Perfume", price: 11000, image: "rave.jpg" },
+  { id: 12, name: "Temptation", category: "Perfume", price: 4500, image: "temptation.jpg" },
+  { id: 13, name: "Yum Yum (Armaf)", category: "Perfume", price: 10500, image: "yumyum.jpg" },
+  { id: 14, name: "24K Eau De Parfum (100ml Big)", category: "Perfume", price: 6500, image: "24k.jpg" },
+  { id: 15, name: "24K Small (Mini)", category: "Perfume", price: 3500, image: "24k.jpg" },
+  { id: 16, name: "9PM Amazon", category: "Perfume", price: 11000, image: "9pmamazon.jpg" },
+  { id: 17, name: "Lamsat Harir (Ruby / Gold) 50ml", category: "Perfume", price: 10000, image: "lamsatharir.jpg" },
+  { id: 18, name: "Cocktail Intense", category: "Perfume", price: 7000, image: "cocktailintense.jpg" },
+  { id: 19, name: "Imperio My Way (25ml)", category: "Perfume", price: 5000, image: "myway.jpg" },
+  { id: 20, name: "My Her (Fragrance Avenue) 25ml", category: "Perfume", price: 5000, image: "myher.jpg" },
+  { id: 21, name: "Mousuf X (100ml)", category: "Perfume", price: 7000, image: "xmousuf.jpg" },
+  { id: 22, name: "Mousuf X (50ml)", category: "Perfume", price: 4000, image: "xmousuf.jpg" },
+  { id: 23, name: "Deal Eau De Parfum", category: "Perfume", price: 6500, image: "deal.jpg" },
+  { id: 24, name: "Rave Now Women (50ml)", category: "Perfume", price: 10000, image: "nowwoman.jpg" },
+  { id: 25, name: "Khamrah (Dukhan / Qahwa / Original) 50ml", category: "Perfume", price: 9500, image: "khamrah.jpg" },
+  { id: 26, name: "Asantee Far Away (100ml)", category: "Perfume", price: 5500, image: "asantee.jpg" },
+  { id: 27, name: "Hug Perfume (50ml)", category: "Perfume", price: 5000, image: "hug.jpg" },
+  { id: 28, name: "GK Men Eau De Parfum (50ml)", category: "Perfume", price: 4000, image: "gkmen.jpg" },
+  { id: 29, name: "Imperio Privé (Oud Stallion / Club Infrarouge / Tubéreuse Astrale / Cosmic / Sandia) 50ml", category: "Perfume", price: 4500, image: "imperioprive.jpg" },
+  { id: 30, name: "Baraket Genie Collection (25ml)", category: "Perfume", price: 2900, image: "baraket.jpg" }
 ];
 
-for (let i = 9; i <= 50; i++) {
+for (let i = 31; i <= 50; i++) {
   const cat = categories[(i - 1) % categories.length];
   products.push({
     id: i,
@@ -204,10 +226,14 @@ function render() {
   }
   grid.innerHTML = filtered.map(p => {
     const inCart = cart.find(c => c.id === p.id);
+    const capImg = p.image ? p.image.charAt(0).toUpperCase() + p.image.slice(1) : "";
     return `
       <div class="card">
         <div class="img">
-          ${p.image ? `<img src="${p.image}" alt="${p.name}">` : (p.category === "Eyewear" ? "🕶️" : "🌸")}
+          ${p.image
+            ? `<img src="${p.image}" alt="${p.name}" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${capImg}';}else{this.onerror=null;}">`
+            : (p.category === "Eyewear" ? "🕶️" : "🌸")
+          }
         </div>
         <div class="body">
           <span class="cat">${p.category}</span>
