@@ -87,7 +87,7 @@
 </head>
 <body>
 <header>
-  <img src="logo8.jpg" alt="D'ROSE AURA SCENTS AND OPTIQUES Logo" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='Logo8.jpg';}else{this.onerror=null;}">
+  <img src="logo8.jpg" alt="D'ROSE AURA SCENTS AND OPTIQUES Logo" onerror="this.onerror=null;this.src='Logo8.jpg';">
   <h1>D'ROSE AURA</h1>
   <p>SCENTS AND OPTIQUES • SEE THE AURA</p>
 </header>
@@ -164,7 +164,8 @@
 <script>
 const categories = ["Perfume","Body Spray","Body Mist","Deodorant","Eyewear"];
 const products = [
-  { id: 1, name: "Mousuf", category: "Perfume", price: 3700, image: "mousuf.jpg" },
+  // BODY SPRAYS
+  { id: 1, name: "Mousuf", category: "Body Spray", price: 3700, image: "mousuf.jpg" },
   { id: 2, name: "9PM (Kerebi / Black / Elixir)", category: "Body Spray", price: 3700, image: "9pm.jpg" },
   { id: 3, name: "Body Spray Assorted", category: "Body Spray", price: 3500, image: "bodyspray.jpg" },
   { id: 4, name: "Riggs (Icon / Hero / X / Dynamo / Echo)", category: "Body Spray", price: 4500, image: "riggs.jpg" },
@@ -172,40 +173,31 @@ const products = [
   { id: 6, name: "Karis (Storm For Men: King Kong / Bull Power / Cool Jaguar / White Horse / Dragon Fire / Wolf Trap)", category: "Body Spray", price: 4500, image: "karis-allday.jpg" },
   { id: 7, name: "Karis Allday Fresh (Ethnics / Splash / Amaze / Breeze / Spark)", category: "Body Spray", price: 4200, image: "karis.jpg" },
   { id: 8, name: "Confetti London (Maya / You / Dear / Nude / Chocolate / Wish)", category: "Body Spray", price: 4000, image: "confetti.jpg" },
-  { id: 9, name: "Oud Touch (Franck Olivier)", category: "Perfume", price: 3500, image: "oudtouch.jpg" },
-  { id: 10, name: "Kaly (Assorted Variants)", category: "Perfume", price: 9500, image: "kaly.jpg" },
-  { id: 11, name: "Rave Now (Ravenous / Blanc / Intense / Rouge)", category: "Perfume", price: 11000, image: "ravenow.jpg" },
-  { id: 12, name: "Temptation", category: "Perfume", price: 4500, image: "temptation.jpg" },
-  { id: 13, name: "Yum Yum (Armaf)", category: "Perfume", price: 10500, image: "yumyum.jpg" },
+
+  // PERFUMES (exact GitHub filenames with capital first letters)
+  { id: 9, name: "Oud Touch (Franck Olivier)", category: "Perfume", price: 3500, image: "Oudtouch.jpg" },
+  { id: 10, name: "Kaly (Assorted Variants)", category: "Perfume", price: 9500, image: "Kaly.jpg" },
+  { id: 11, name: "Rave Now (Ravenous / Blanc / Intense / Rouge)", category: "Perfume", price: 11000, image: "Ravenow.jpg" },
+  { id: 12, name: "Temptation", category: "Perfume", price: 4500, image: "Temptation.jpg" },
+  { id: 13, name: "Yum Yum (Armaf)", category: "Perfume", price: 10500, image: "Yumyum.jpg" },
   { id: 14, name: "24K Eau De Parfum (100ml Big)", category: "Perfume", price: 6500, image: "24kx.jpg" },
   { id: 15, name: "24K Small (Mini)", category: "Perfume", price: 3500, image: "24kx.jpg" },
   { id: 16, name: "9PM Amazon", category: "Perfume", price: 11000, image: "9pmamazon.jpg" },
-  { id: 17, name: "Lamsat Harir (Ruby / Gold) 50ml", category: "Perfume", price: 10000, image: "lamsatharir.jpg" },
-  { id: 18, name: "Cocktail Intense", category: "Perfume", price: 7000, image: "cocktailintense.jpg" },
-  { id: 19, name: "Imperio My Way (25ml)", category: "Perfume", price: 5000, image: "myway.jpg" },
-  { id: 20, name: "My Her (Fragrance Avenue) 25ml", category: "Perfume", price: 5000, image: "myher.jpg" },
+  { id: 17, name: "Lamsat Harir (Ruby / Gold) 50ml", category: "Perfume", price: 10000, image: "Lamsatharir.jpg" },
+  { id: 18, name: "Cocktail Intense", category: "Perfume", price: 7000, image: "Cocktailintense.jpg" },
+  { id: 19, name: "Imperio My Way (25ml)", category: "Perfume", price: 5000, image: "Myway.jpg" },
+  { id: 20, name: "My Her (Fragrance Avenue) 25ml", category: "Perfume", price: 5000, image: "Myher.jpg" },
   { id: 21, name: "Mousuf X (100ml)", category: "Perfume", price: 7000, image: "XMousuf.jpg" },
   { id: 22, name: "Mousuf X (50ml)", category: "Perfume", price: 4000, image: "XMousuf.jpg" },
-  { id: 23, name: "Deal Eau De Parfum", category: "Perfume", price: 6500, image: "deal.jpg" },
-  { id: 24, name: "Rave Now Women (50ml)", category: "Perfume", price: 10000, image: "nowwoman.jpg" },
-  { id: 25, name: "Khamrah (Dukhan / Qahwa / Original) 50ml", category: "Perfume", price: 9500, image: "khamrah.jpg", fallbackImages: ["Khamrah.jpg","Kharmah.jpg","kharhmah.jpg","Kharhmah.jpg"] },
-  { id: 26, name: "Asantee Far Away (100ml)", category: "Perfume", price: 5500, image: "asantee.jpg" },
-  { id: 27, name: "Hug Perfume (50ml)", category: "Perfume", price: 5000, image: "hug.jpg" },
-  { id: 28, name: "GK Men Eau De Parfum (50ml)", category: "Perfume", price: 4000, image: "gkmen.jpg" },
-  { id: 29, name: "Imperio Privé (Oud Stallion / Club Infrarouge / Tubéreuse Astrale / Cosmic / Sandia) 50ml", category: "Perfume", price: 4500, image: "imperioprive.jpg" },
-  { id: 30, name: "Baraket Genie Collection (25ml)", category: "Perfume", price: 2900, image: "baraket.jpg" }
+  { id: 23, name: "Deal Eau De Parfum", category: "Perfume", price: 6500, image: "Deal.jpg" },
+  { id: 24, name: "Rave Now Women (50ml)", category: "Perfume", price: 10000, image: "Nowwoman.jpg" },
+  { id: 25, name: "Khamrah (Dukhan / Qahwa / Original) 50ml", category: "Perfume", price: 9500, image: "Khamrah.jpg", fallbacks: ["khamrah.jpg","Kharhmah.jpg","Kharmah.jpg","kharhmah.jpg"] },
+  { id: 26, name: "Asantee Far Away (100ml)", category: "Perfume", price: 5500, image: "Asantee.jpg" },
+  { id: 27, name: "Hug Perfume (50ml)", category: "Perfume", price: 5000, image: "Hug.jpg" },
+  { id: 28, name: "GK Men Eau De Parfum (50ml)", category: "Perfume", price: 4000, image: "Gkmen.jpg" },
+  { id: 29, name: "Imperio Privé (Oud Stallion / Club Infrarouge / Tubéreuse Astrale / Cosmic / Sandia) 50ml", category: "Perfume", price: 4500, image: "Imperioprive.jpg" },
+  { id: 30, name: "Baraket Genie Collection (25ml)", category: "Perfume", price: 2900, image: "Baraket.jpg" }
 ];
-
-for (let i = 31; i <= 50; i++) {
-  const cat = categories[(i - 1) % categories.length];
-  products.push({
-    id: i,
-    name: "D'ROSE AURA No. " + i,
-    category: cat,
-    price: 5000 + ((i * 750) % 15000),
-    image: ""
-  });
-}
 
 let cart = JSON.parse(localStorage.getItem("droseCart") || "[]");
 
@@ -223,13 +215,13 @@ function render() {
   }
   grid.innerHTML = filtered.map(p => {
     const inCart = cart.find(c => c.id === p.id);
-    const imgList = p.image ? [p.image, ...(p.fallbackImages || [])] : [];
-    const imgData = imgList.map(src => src).join("|");
+    const allImgs = p.image ? [p.image, ...(p.fallbacks || [])] : [];
+    const fallbackStr = allImgs.join("|");
     return `
       <div class="card">
         <div class="img">
           ${p.image
-            ? `<img src="${p.image}" alt="${p.name}" data-fallbacks="${imgData}" onerror="tryFallback(this)">`
+            ? `<img src="${p.image}" alt="${p.name}" data-imgs="${fallbackStr}" data-idx="0" onerror="imgFallback(this)">`
             : (p.category === "Eyewear" ? "🕶️" : "🌸")
           }
         </div>
@@ -249,9 +241,9 @@ function render() {
   updateCartBar();
 }
 
-function tryFallback(img) {
-  const list = (img.dataset.fallbacks || "").split("|").filter(Boolean);
-  const idx = parseInt(img.dataset.idx || "0", 10) + 1;
+function imgFallback(img) {
+  const list = (img.dataset.imgs || "").split("|").filter(Boolean);
+  let idx = parseInt(img.dataset.idx || "0", 10) + 1;
   if (idx < list.length) {
     img.dataset.idx = idx;
     img.src = list[idx];
@@ -318,6 +310,7 @@ function renderCartModal() {
   }
   container.innerHTML = cart.map(c => {
     const p = products.find(x => x.id === c.id);
+    if (!p) return "";
     return `
       <div class="cart-item">
         <span class="name">${p.name}<br><small>₦${p.price.toLocaleString()}</small></span>
@@ -338,6 +331,7 @@ function openCheckout() {
   let itemsHtml = "";
   cart.forEach(c => {
     const p = products.find(x => x.id === c.id);
+    if (!p) return;
     const lineTotal = p.price * c.qty;
     total += lineTotal;
     itemsHtml += `<div><span>${p.name} x${c.qty}</span><span>₦${lineTotal.toLocaleString()}</span></div>`;
@@ -366,6 +360,7 @@ function orderWhatsApp() {
   let total = 0;
   cart.forEach(c => {
     const p = products.find(x => x.id === c.id);
+    if (!p) return;
     msg += `- ${p.name} (${p.category}) x${c.qty} - ₦${(p.price * c.qty).toLocaleString()}%0A`;
     total += p.price * c.qty;
   });
@@ -378,6 +373,11 @@ function orderWhatsApp() {
 }
 
 document.getElementById("search").addEventListener("input", render);
+document.getElementById("category").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>search").addEventListener("input", render);
 document.getElementById("category").addEventListener("change", render);
 render();
 </script>
