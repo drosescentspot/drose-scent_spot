@@ -55,7 +55,6 @@
   footer { text-align: center; padding: 40px 16px 80px; font-size: 12px; color: #8a6d3b; }
   .empty { text-align: center; padding: 40px; color: #8a6d3b; grid-column: 1/-1; }
 
-  /* Modals */
   .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
   .modal-overlay.active { display: flex; }
   .modal { background: #fff; border-radius: 16px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
@@ -114,7 +113,6 @@
 
 <footer>© D'ROSE AURA SCENTS AND OPTIQUES</footer>
 
-<!-- Cart Modal -->
 <div class="modal-overlay" id="cartModal">
   <div class="modal">
     <h2>🛒 Your Cart</h2>
@@ -124,7 +122,6 @@
   </div>
 </div>
 
-<!-- Checkout Modal -->
 <div class="modal-overlay" id="checkoutModal">
   <div class="modal">
     <h2>Checkout & Payment</h2>
@@ -177,11 +174,11 @@ const products = [
   { id: 8, name: "Confetti London (Maya / You / Dear / Nude / Chocolate / Wish)", category: "Body Spray", price: 4000, image: "confetti.jpg" },
   { id: 9, name: "Oud Touch (Franck Olivier)", category: "Perfume", price: 3500, image: "oudtouch.jpg" },
   { id: 10, name: "Kaly (Assorted Variants)", category: "Perfume", price: 9500, image: "kaly.jpg" },
-  { id: 11, name: "Rave Now (Ravenous / Blanc / Intense / Rouge)", category: "Perfume", price: 11000, image: "rave.jpg" },
+  { id: 11, name: "Rave Now (Ravenous / Blanc / Intense / Rouge)", category: "Perfume", price: 11000, image: "ravenow.jpg" },
   { id: 12, name: "Temptation", category: "Perfume", price: 4500, image: "temptation.jpg" },
   { id: 13, name: "Yum Yum (Armaf)", category: "Perfume", price: 10500, image: "yumyum.jpg" },
-  { id: 14, name: "24K Eau De Parfum (100ml Big)", category: "Perfume", price: 6500, image: "24k.jpg" },
-  { id: 15, name: "24K Small (Mini)", category: "Perfume", price: 3500, image: "24k.jpg" },
+  { id: 14, name: "24K Eau De Parfum (100ml Big)", category: "Perfume", price: 6500, image: "24kx.jpg" },
+  { id: 15, name: "24K Small (Mini)", category: "Perfume", price: 3500, image: "24kx.jpg" },
   { id: 16, name: "9PM Amazon", category: "Perfume", price: 11000, image: "9pmamazon.jpg" },
   { id: 17, name: "Lamsat Harir (Ruby / Gold) 50ml", category: "Perfume", price: 10000, image: "lamsatharir.jpg" },
   { id: 18, name: "Cocktail Intense", category: "Perfume", price: 7000, image: "cocktailintense.jpg" },
@@ -370,6 +367,10 @@ function orderWhatsApp() {
 
 document.getElementById("search").addEventListener("input", render);
 document.getElementById("category").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>"change", render);
 render();
 </script>
 </body>
