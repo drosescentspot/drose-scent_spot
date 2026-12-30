@@ -93,7 +93,6 @@ const products = [
   { id: 8, name: "Confetti London (Maya / You / Dear / Nude / Chocolate / Wish)", category: "Body Spray", price: 4000, image: "confetti.jpg" }
 ];
 
-// Add 42 placeholders after these
 for (let i = 9; i <= 50; i++) {
   const cat = categories[(i - 1) % categories.length];
   products.push({
@@ -159,12 +158,15 @@ function orderWhatsApp() {
   });
   msg += `%0ATotal: ₦${total.toLocaleString()}`;
   const phone = "2348074602821";
-  window.open(`https://wa.me/${phone}?text=${msg}`, "blank");
+  window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
 }
 
 document.getElementById("search").addEventListener("input", render);
 document.getElementById("category").addEventListener("change", render);
 render();
+</script>
+</body>
+</html>ender();
 </script>
 </body>
 </html>
