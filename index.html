@@ -47,15 +47,23 @@
   .card button { margin-top: 8px; padding: 9px; border: none; border-radius: 8px; background: #1a1a1a; color: #e6cfa9; font-size: 13px; font-weight: 600; cursor: pointer; }
   .card button:active { transform: scale(.97); }
   .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; border-top: 2px solid #c5a059; z-index: 10; }
+  .cart-bar .cart-count { cursor: pointer; text-decoration: underline; }
   .cart-bar button { background: #25d366; border: none; color: #fff; padding: 11px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
   footer { text-align: center; padding: 40px 16px 80px; font-size: 12px; color: #8a6d3b; }
   .empty { text-align: center; padding: 40px; color: #8a6d3b; grid-column: 1/-1; }
 
-  /* Checkout Modal Styles */
+  /* Modals */
   .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
   .modal-overlay.active { display: flex; }
   .modal { background: #fff; border-radius: 16px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
   .modal h2 { font-size: 20px; color: #1a1a1a; margin-bottom: 10px; text-align: center; }
+  .modal .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; gap: 10px; }
+  .modal .cart-item .name { font-size: 13px; flex: 1; }
+  .modal .cart-item .qty-controls { display: flex; align-items: center; gap: 8px; }
+  .modal .cart-item .qty-controls button { width: 28px; height: 28px; border-radius: 6px; border: none; background: #1a1a1a; color: #fff; font-size: 16px; cursor: pointer; }
+  .modal .cart-item .qty-controls span { font-weight: 600; font-size: 14px; min-width: 20px; text-align: center; }
+  .modal .cart-item .remove { background: #d9534f; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+  .modal .clear-cart-btn { background: #f0f0f0; color: #d9534f; border: none; padding: 10px; border-radius: 8px; width: 100%; margin-top: 12px; font-weight: 600; cursor: pointer; }
   .modal .items-list { background: #fdf8f2; border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 13px; color: #333; max-height: 120px; overflow-y: auto; }
   .modal .items-list div { display: flex; justify-content: space-between; margin-bottom: 4px; }
   .modal .total { font-size: 22px; font-weight: 700; color: #6b1f2a; text-align: center; margin-bottom: 14px; }
@@ -67,7 +75,6 @@
   .modal .method-box label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; color: #1a1a1a; }
   .modal .method-options { display: flex; gap: 10px; }
   .modal .method-options label { flex: 1; display: flex; align-items: center; gap: 6px; padding: 10px; border: 1px solid #d9c7b2; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 14px; background: #fff; }
-  .modal .method-options input:checked + span { font-weight: 700; color: #6b1f2a; }
   .modal .delivery-note { font-size: 13px; color: #555; margin-bottom: 14px; line-height: 1.5; background: #f9f9f9; padding: 10px; border-radius: 8px; display: none; }
   .modal .delivery-note.show { display: block; }
   .modal .instruction { font-size: 13px; color: #555; margin-bottom: 16px; line-height: 1.5; }
@@ -98,13 +105,23 @@
 <div class="grid" id="grid"></div>
 
 <div class="cart-bar">
-  <span id="cartCount">Cart: 0 items</span>
+  <span class="cart-count" id="cartCount" onclick="openCart()">Cart: 0 items</span>
   <button onclick="openCheckout()">Order on WhatsApp</button>
 </div>
 
 <footer>© D'ROSE AURA SCENTS AND OPTIQUES</footer>
 
-<!-- Checkout / Payment Modal -->
+<!-- Cart Modal -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal">
+    <h2>Your Cart</h2>
+    <div id="cartItemsContainer"></div>
+    <button class="clear-cart-btn" onclick="clearCart()">Clear Entire Cart</button>
+    <button class="close-btn" style="margin-top:10px;" onclick="closeCart()">Close</button>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
 <div class="modal-overlay" id="checkoutModal">
   <div class="modal">
     <h2>Checkout & Payment</h2>
@@ -206,9 +223,68 @@ function addToCart(id) {
   updateCartBar();
 }
 
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  localStorage.setItem("droseCart", JSON.stringify(cart));
+  updateCartBar();
+  renderCartModal();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter(c => c.id !== id);
+  }
+  localStorage.setItem("droseCart", JSON.stringify(cart));
+  updateCartBar();
+  renderCartModal();
+}
+
+function clearCart() {
+  if (confirm("Clear all items from your cart?")) {
+    cart = [];
+    localStorage.setItem("droseCart", JSON.stringify(cart));
+    updateCartBar();
+    renderCartModal();
+  }
+}
+
 function updateCartBar() {
   const total = cart.reduce((s, c) => s + c.qty, 0);
   document.getElementById("cartCount").textContent = "Cart: " + total + " item" + (total !== 1 ? "s" : "");
+}
+
+function openCart() {
+  renderCartModal();
+  document.getElementById("cartModal").classList.add("active");
+}
+
+function closeCart() {
+  document.getElementById("cartModal").classList.remove("active");
+}
+
+function renderCartModal() {
+  const container = document.getElementById("cartItemsContainer");
+  if (!cart.length) {
+    container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">Your cart is empty.</p>';
+    return;
+  }
+  container.innerHTML = cart.map(c => {
+    const p = products.find(x => x.id === c.id);
+    return `
+      <div class="cart-item">
+        <span class="name">${p.name}<br><small>₦${p.price.toLocaleString()}</small></span>
+        <div class="qty-controls">
+          <button onclick="changeQty(${p.id}, -1)">−</button>
+          <span>${c.qty}</span>
+          <button onclick="changeQty(${p.id}, 1)">+</button>
+        </div>
+        <button class="remove" onclick="removeFromCart(${p.id})">Remove</button>
+      </div>
+    `;
+  }).join("");
 }
 
 function openCheckout() {
