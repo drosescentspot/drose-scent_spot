@@ -29,7 +29,6 @@
   header h1 { font-size: 17px; letter-spacing: 2px; font-weight: 700; color: #111; }
   header p { font-size: 10px; color: #8a6d3b; letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
 
-  /* NEW YEAR BANNER */
   .newyear-banner {
     background: linear-gradient(90deg, #1a1a1a 0%, #3a2410 50%, #1a1a1a 100%);
     color: #ffd97a;
@@ -49,26 +48,11 @@
     pointer-events: none;
   }
   .newyear-inner { position: relative; z-index: 1; }
-  .newyear-title {
-    font-size: 16px; letter-spacing: 2px; font-weight: 800;
-    color: #ffd97a; text-shadow: 0 0 12px rgba(212,160,23,0.75);
-    margin-bottom: 4px;
-  }
-  .newyear-sub {
-    font-size: 11.5px; color: #f0d9b5; line-height: 1.5;
-  }
+  .newyear-title { font-size: 16px; letter-spacing: 2px; font-weight: 800; color: #ffd97a; text-shadow: 0 0 12px rgba(212,160,23,0.75); margin-bottom: 4px; }
+  .newyear-sub { font-size: 11.5px; color: #f0d9b5; line-height: 1.5; }
   .newyear-sub strong { color: #fff; }
-  .newyear-countdown {
-    display: inline-block; margin-top: 6px;
-    background: rgba(0,0,0,0.45); border: 1px solid #c5a059;
-    border-radius: 20px; padding: 3px 12px;
-    font-size: 10.5px; color: #ffd97a; font-weight: 600; letter-spacing: 0.5px;
-  }
-  .newyear-close {
-    position: absolute; top: 6px; right: 10px; z-index: 2;
-    background: transparent; border: none; color: #ffd97a;
-    font-size: 16px; cursor: pointer; opacity: 0.8;
-  }
+  .newyear-countdown { display: inline-block; margin-top: 6px; background: rgba(0,0,0,0.45); border: 1px solid #c5a059; border-radius: 20px; padding: 3px 12px; font-size: 10.5px; color: #ffd97a; font-weight: 600; letter-spacing: 0.5px; }
+  .newyear-close { position: absolute; top: 6px; right: 10px; z-index: 2; background: transparent; border: none; color: #ffd97a; font-size: 16px; cursor: pointer; opacity: 0.8; }
   .newyear-close:hover { opacity: 1; }
 
   .notice-bar { background: #1a1a1a; color: #e6cfa9; text-align: center; font-size: 11px; padding: 7px 10px; letter-spacing: 0.5px; }
@@ -92,10 +76,9 @@
   .card button.add-btn.added { background: #2e7d32; color: #fff; }
   .card .remove-link { text-align: center; font-size: 11px; color: #d9534f; cursor: pointer; margin-top: 3px; text-decoration: underline; }
 
-  /* FIXED BOTTOM CART BAR */
   .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-top: 2px solid #c5a059; z-index: 10; gap: 6px; }
   .cart-bar .left-btns { display: flex; gap: 6px; }
-  .cart-btn, .wish-bar-btn { background: #e6cfa9; color: #1a1a1a; border: none; padding: 9px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .cart-btn, .wish-bar-btn, .track-btn { background: #e6cfa9; color: #1a1a1a; border: none; padding: 9px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
   .cart-bar .whatsapp-order-btn { background: #25d366; border: none; color: #fff; padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
 
   .about-box { max-width: 900px; margin: 20px auto 10px; padding: 16px; text-align: center; background: rgba(255, 255, 255, 0.7); border-top: 2px solid #c5a059; border-bottom: 2px solid #c5a059; border-radius: 10px; }
@@ -126,7 +109,6 @@
   }
   #backTop:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 16px rgba(197,160,89,0.65); }
 
-  /* FLOATING CHALLENGE ICON */
   #challengeFloat {
     position: fixed; bottom: 76px; left: 16px; width: 56px; height: 56px;
     border-radius: 50%; border: 2px solid #ffd97a;
@@ -167,7 +149,8 @@
 
   .modal .items-list { background: #fdf8f2; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12px; color: #333; max-height: 85px; overflow-y: auto; text-transform: capitalize; }
   .modal .items-list div { display: flex; justify-content: space-between; margin-bottom: 3px; gap: 8px; }
-  .modal .total { font-size: 18px; font-weight: 700; color: #6b1f2a; text-align: center; margin-bottom: 8px; }
+  .modal .total { font-size: 18px; font-weight: 700; color: #6b1f2a; text-align: center; margin-bottom: 4px; }
+  .modal .order-ref { font-size: 11px; color: #8a6d3b; text-align: center; margin-bottom: 8px; font-weight: 600; letter-spacing: 0.5px; }
   .modal .method-box { margin-bottom: 8px; }
   .modal .method-box label { display: block; font-weight: 600; font-size: 12px; margin-bottom: 4px; color: #1a1a1a; }
   .modal .method-options { display: flex; gap: 8px; }
@@ -186,58 +169,28 @@
   .filter-row { display: flex; gap: 8px; padding: 0 12px 4px; max-width: 1100px; margin: 0 auto; }
   .filter-row select { flex: 1; padding: 10px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 13px; background: #fff; }
 
-  /* CHALLENGE MODAL */
   #challengeModal .modal {
     background: linear-gradient(160deg, #1a1a1a 0%, #2c1a1a 60%, #3a2410 100%);
     color: #f7e6c4;
     border: 2px solid #c5a059;
     max-width: 460px;
   }
-  #challengeModal h2 {
-    color: #ffd97a; letter-spacing: 1.5px; font-size: 20px;
-    text-shadow: 0 2px 10px rgba(212,160,23,0.55);
-  }
-  #challengeModal .challenge-sub {
-    text-align: center; font-size: 12px; color: #f0d9b5; font-style: italic; margin-bottom: 10px;
-  }
-  #challengeModal .c-panel {
-    background: rgba(0,0,0,0.35); border: 1px solid rgba(197,160,89,0.55);
-    border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; text-align: left;
-  }
-  #challengeModal .c-panel h4 {
-    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
-    color: #1a1a1a; background: linear-gradient(90deg, #ffd97a, #c5a059);
-    display: inline-block; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px;
-  }
+  #challengeModal h2 { color: #ffd97a; letter-spacing: 1.5px; font-size: 20px; text-shadow: 0 2px 10px rgba(212,160,23,0.55); }
+  #challengeModal .challenge-sub { text-align: center; font-size: 12px; color: #f0d9b5; font-style: italic; margin-bottom: 10px; }
+  #challengeModal .c-panel { background: rgba(0,0,0,0.35); border: 1px solid rgba(197,160,89,0.55); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; text-align: left; }
+  #challengeModal .c-panel h4 { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #1a1a1a; background: linear-gradient(90deg, #ffd97a, #c5a059); display: inline-block; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; }
   #challengeModal .c-steps { list-style: none; counter-reset: cstep; }
-  #challengeModal .c-steps li {
-    font-size: 11.5px; line-height: 1.5; color: #f7e6c4;
-    display: flex; gap: 8px; margin-bottom: 6px;
-  }
-  #challengeModal .c-steps li::before {
-    counter-increment: cstep; content: counter(cstep);
-    flex: 0 0 18px; height: 18px; border-radius: 50%;
-    background: #c5a059; color: #1a1a1a; font-weight: 700; font-size: 11px;
-    display: flex; align-items: center; justify-content: center;
-  }
+  #challengeModal .c-steps li { font-size: 11.5px; line-height: 1.5; color: #f7e6c4; display: flex; gap: 8px; margin-bottom: 6px; }
+  #challengeModal .c-steps li::before { counter-increment: cstep; content: counter(cstep); flex: 0 0 18px; height: 18px; border-radius: 50%; background: #c5a059; color: #1a1a1a; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; }
   #challengeModal .c-steps strong { color: #ffd97a; }
   #challengeModal .prize-row { display: flex; gap: 8px; margin-top: 4px; }
-  #challengeModal .prize-box {
-    flex: 1; background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(197,160,89,0.5); border-radius: 8px;
-    padding: 8px 4px; text-align: center;
-  }
+  #challengeModal .prize-box { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(197,160,89,0.5); border-radius: 8px; padding: 8px 4px; text-align: center; }
   #challengeModal .prize-box .emoji { font-size: 18px; }
   #challengeModal .prize-box .rank { font-size: 9px; letter-spacing: 1px; color: #d4a017; font-weight: 700; margin: 2px 0; }
   #challengeModal .prize-box .what { font-size: 10px; color: #f7e6c4; line-height: 1.3; }
-  #challengeModal .c-duration {
-    margin-top: 8px; font-size: 11px; color: #f7e6c4; text-align: center;
-    background: rgba(0,0,0,0.3); border-radius: 8px; padding: 8px;
-  }
+  #challengeModal .c-duration { margin-top: 8px; font-size: 11px; color: #f7e6c4; text-align: center; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 8px; }
   #challengeModal .c-duration strong { color: #ffd97a; }
-  #challengeModal .c-note {
-    font-size: 10.5px; color: #f0d9b5; line-height: 1.5; text-align: center; margin: 6px 0 10px;
-  }
+  #challengeModal .c-note { font-size: 10.5px; color: #f0d9b5; line-height: 1.5; text-align: center; margin: 6px 0 10px; }
   #challengeModal .c-note a { color: #ffd97a; }
 </style>
 </head>
@@ -248,14 +201,11 @@
   <p>SCENTS AND OPTIQUES • SEE THE AURA</p>
 </header>
 
-<!-- NEW YEAR BANNER (auto hides after 3rd January 2027) -->
 <div class="newyear-banner" id="newYearBanner">
   <button class="newyear-close" onclick="hideNewYearBanner()" aria-label="Close banner">✕</button>
   <div class="newyear-inner">
     <div class="newyear-title">🎉 HAPPY NEW YEAR 2027 🎆</div>
-    <div class="newyear-sub">
-      Thank you for being part of the <strong>D'ROSE AURA</strong> family. Wishing you a year of elegance, success and sweet-smelling moments! 🌹✨
-    </div>
+    <div class="newyear-sub">Thank you for being part of the <strong>D'ROSE AURA</strong> family. Wishing you a year of elegance, success and sweet-smelling moments! 🌹✨</div>
     <div class="newyear-countdown" id="newYearCountdown">⏳ Ends in: --d --h --m</div>
   </div>
 </div>
@@ -357,23 +307,21 @@
   <div style="margin-top:8px;">© D'ROSE AURA SCENTS AND OPTIQUES</div>
 </div>
 
-<!-- FIXED BOTTOM CART BAR -->
 <div class="cart-bar" id="cartBar">
   <div class="left-btns">
     <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
     <button class="wish-bar-btn" onclick="openWishlist()">❤️ Wishlist (<span id="wishCount">0</span>)</button>
+    <button class="track-btn" onclick="openTrack()">🔍 Track</button>
   </div>
   <button class="whatsapp-order-btn" onclick="openCustomerDetails()">💬 Order on WhatsApp</button>
 </div>
 
-<!-- FLOATING CHALLENGE ICON -->
 <button id="challengeFloat" onclick="openChallenge()" title="Add & Win Challenge" aria-label="Add and Win Challenge">
   🎁<span class="badge">WIN</span>
 </button>
 
 <button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 
-<!-- CUSTOMER MODAL -->
 <div class="modal-overlay" id="customerModal">
   <div class="modal">
     <h2>Customer Details</h2>
@@ -389,7 +337,6 @@
   </div>
 </div>
 
-<!-- CART MODAL -->
 <div class="modal-overlay" id="cartModal">
   <div class="modal">
     <h2>🛒 Your Cart</h2>
@@ -399,7 +346,6 @@
   </div>
 </div>
 
-<!-- WISHLIST MODAL -->
 <div class="modal-overlay" id="wishlistModal">
   <div class="modal">
     <h2>❤️ Your Wishlist</h2>
@@ -408,7 +354,6 @@
   </div>
 </div>
 
-<!-- DETAIL MODAL -->
 <div class="modal-overlay" id="detailModal">
   <div class="modal">
     <h2 id="detailName">Product</h2>
@@ -424,13 +369,12 @@
   </div>
 </div>
 
-<!-- CHECKOUT MODAL -->
 <div class="modal-overlay" id="checkoutModal">
   <div class="modal">
     <h2>Checkout & Payment</h2>
     <div class="items-list" id="modalItems"></div>
     <div class="total" id="modalTotal">Total: ₦0</div>
-
+    <div class="order-ref" id="modalOrderRef"></div>
     <div class="method-box">
       <label>Choose Delivery Method:</label>
       <div class="method-options">
@@ -438,34 +382,24 @@
         <label><input type="radio" name="deliveryMethod" value="Delivery" onchange="updateMethod()"> <span>🛵 Delivery</span></label>
       </div>
     </div>
-
-    <div class="delivery-note" id="deliveryNote">
-      🛵 <strong>Delivery:</strong> Delivery fee will be discussed on WhatsApp.
-    </div>
-
+    <div class="delivery-note" id="deliveryNote">🛵 <strong>Delivery:</strong> Delivery fee will be discussed on WhatsApp.</div>
     <div class="bank-box">
       <p>Bank Name: <span>Palmpay</span></p>
       <p>Account Name: <span>Adesina Grace Oluwaferanmi</span></p>
       <p>Account Number: <span>8074602821</span></p>
     </div>
-
-    <div class="exact-warning">
-      ⚠️ Please send the EXACT amount — not more, not less.
-    </div>
-
+    <div class="exact-warning">⚠️ Please send the EXACT amount — not more, not less.</div>
     <p class="instruction">
       1. Transfer the <strong>exact total amount</strong> above to the Palmpay account.<br><br>
       2. After payment, tap the green button below to open WhatsApp.<br><br>
       3. Send your <strong>receipt</strong> and the <strong>items you bought</strong> to confirm your order.<br><br>
       📦 <strong>You'll receive delivery updates on WhatsApp.</strong>
     </p>
-
     <button class="whatsapp-btn" onclick="orderWhatsApp()">Send Receipt & Order via WhatsApp</button>
     <button class="close-btn" onclick="closeCheckout()">Cancel</button>
   </div>
 </div>
 
-<!-- CAMERA MODAL -->
 <div class="modal-overlay" id="cameraModal">
   <div class="modal">
     <h2>📷 Send us a photo</h2>
@@ -480,7 +414,6 @@
   </div>
 </div>
 
-<!-- CHALLENGE MODAL -->
 <div class="modal-overlay" id="challengeModal">
   <div class="modal">
     <h2>🏆 ADD &amp; WIN CHALLENGE</h2>
@@ -488,7 +421,6 @@
     <p style="font-size:12px; text-align:center; color:#f0d9b5; margin-bottom:10px; line-height:1.5;">
       We are giving out <strong style="color:#ffd97a;">FREE GIFTS</strong> and all you have to do is help us grow our beautiful community!
     </p>
-
     <div class="c-panel">
       <h4>How to Participate?</h4>
       <ol class="c-steps">
@@ -499,41 +431,37 @@
         <li>At the end, I'll count the number of people each participant has added.</li>
       </ol>
     </div>
-
     <div class="c-panel">
       <h4>The Prizes 🎁</h4>
       <div class="prize-row">
-        <div class="prize-box">
-          <div class="emoji">🏆</div>
-          <div class="rank">1ST PLACE</div>
-          <div class="what">A perfume + a pair of glasses.</div>
-        </div>
-        <div class="prize-box">
-          <div class="emoji">🥈</div>
-          <div class="rank">2ND PLACE</div>
-          <div class="what">A perfume.</div>
-        </div>
-        <div class="prize-box">
-          <div class="emoji">🥉</div>
-          <div class="rank">3RD PLACE</div>
-          <div class="what">A pair of glasses.</div>
-        </div>
+        <div class="prize-box"><div class="emoji">🏆</div><div class="rank">1ST PLACE</div><div class="what">A perfume + a pair of glasses.</div></div>
+        <div class="prize-box"><div class="emoji">🥈</div><div class="rank">2ND PLACE</div><div class="what">A perfume.</div></div>
+        <div class="prize-box"><div class="emoji">🥉</div><div class="rank">3RD PLACE</div><div class="what">A pair of glasses.</div></div>
       </div>
       <div class="c-duration">
         ⏱ <strong>24-HOUR CHALLENGE!</strong><br>
         Starts: <strong>3rd January 2027</strong> • Ends: <strong>4th January 2027</strong> (after 24 hours)
       </div>
     </div>
-
     <p class="c-note">
       📢 <strong>You MUST be a member</strong> of the official D'ROSE AURA WhatsApp community to participate!<br>
       <a href="https://chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT" target="_blank">chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT</a><br>
       Only registered participants will qualify. Are you readyyyyy? Because somebody is going home with <strong>D'ROSE godies!</strong> 🌹✨
     </p>
-
     <button class="whatsapp-btn" onclick="registerChallenge()">💬 Register via WhatsApp</button>
     <a href="https://chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT" target="_blank" style="display:block; text-align:center; background:#e6cfa9; color:#1a1a1a; padding:10px; border-radius:8px; font-weight:700; font-size:13px; text-decoration:none; margin-bottom:8px;">👥 Join Community First</a>
     <button class="close-btn" onclick="closeChallenge()">Close</button>
+  </div>
+</div>
+
+<!-- TRACK ORDER MODAL -->
+<div class="modal-overlay" id="trackModal">
+  <div class="modal">
+    <h2>🔍 Track Your Order</h2>
+    <input type="text" id="trackInput" placeholder="Enter Order Ref (e.g. DRA-2027-4821)">
+    <button class="primary-btn" onclick="trackOrder()">Track Order</button>
+    <div id="trackResult" style="font-size:12px; color:#333; margin-top:6px; line-height:1.5;"></div>
+    <button class="close-btn" style="margin-top:10px;" onclick="closeTrack()">Close</button>
   </div>
 </div>
 
@@ -641,37 +569,29 @@ let wishlist = JSON.parse(localStorage.getItem("droseWishlist") || "[]");
 let customer = JSON.parse(localStorage.getItem("droseCustomer") || "null");
 let currentDetailId = null;
 let cameraFile = null;
+let currentOrderRef = "";
 
-/* ===== NEW YEAR BANNER LOGIC ===== */
 const NEW_YEAR_END = new Date("2027-01-03T23:59:59");
 
 function checkNewYearBanner() {
   const now = new Date();
   const banner = document.getElementById("newYearBanner");
   if (now <= NEW_YEAR_END) {
-    if (sessionStorage.getItem("nyBannerClosed") !== "1") {
-      banner.classList.add("show");
-    }
+    if (sessionStorage.getItem("nyBannerClosed") !== "1") banner.classList.add("show");
   } else {
     banner.classList.remove("show");
   }
 }
-
 function hideNewYearBanner() {
   sessionStorage.setItem("nyBannerClosed", "1");
   document.getElementById("newYearBanner").classList.remove("show");
 }
-
 function updateNewYearCountdown() {
   const now = new Date();
   const diff = NEW_YEAR_END - now;
   const el = document.getElementById("newYearCountdown");
   if (!el) return;
-  if (diff <= 0) {
-    el.textContent = "⏳ Banner ended";
-    document.getElementById("newYearBanner").classList.remove("show");
-    return;
-  }
+  if (diff <= 0) { el.textContent = "⏳ Banner ended"; document.getElementById("newYearBanner").classList.remove("show"); return; }
   const d = Math.floor(diff / (1000 * 60 * 60 * 24));
   const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
   const m = Math.floor((diff / (1000 * 60)) % 60);
@@ -681,7 +601,6 @@ checkNewYearBanner();
 updateNewYearCountdown();
 setInterval(updateNewYearCountdown, 60000);
 
-/* ===== PRODUCT RENDERING ===== */
 function render() {
   const q = document.getElementById("search").value.toLowerCase();
   const cat = document.getElementById("category").value;
@@ -765,19 +684,8 @@ function openDetail(id) {
   else wishBtn.textContent = "🤍 Add to Wishlist";
   document.getElementById("detailModal").classList.add("active");
 }
-
-function closeDetail() {
-  document.getElementById("detailModal").classList.remove("active");
-  currentDetailId = null;
-}
-
-function detailAddToCart() {
-  if (currentDetailId) {
-    addToCart(currentDetailId);
-    closeDetail();
-  }
-}
-
+function closeDetail() { document.getElementById("detailModal").classList.remove("active"); currentDetailId = null; }
+function detailAddToCart() { if (currentDetailId) { addToCart(currentDetailId); closeDetail(); } }
 function detailToggleWishlist() {
   if (currentDetailId) {
     toggleWishlist(currentDetailId);
@@ -801,32 +709,16 @@ function addToCart(id) {
   localStorage.setItem("droseCart", JSON.stringify(cart));
   render();
 }
-
-function removeFromCart(id) {
-  cart = cart.filter(c => c.id !== id);
-  localStorage.setItem("droseCart", JSON.stringify(cart));
-  render();
-  renderCartModal();
-}
-
+function removeFromCart(id) { cart = cart.filter(c => c.id !== id); localStorage.setItem("droseCart", JSON.stringify(cart)); render(); renderCartModal(); }
 function changeQty(id, delta) {
   const item = cart.find(c => c.id === id);
   if (!item) return;
   item.qty += delta;
   if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
   localStorage.setItem("droseCart", JSON.stringify(cart));
-  render();
-  renderCartModal();
+  render(); renderCartModal();
 }
-
-function clearCart() {
-  if (confirm("Clear all items from your cart?")) {
-    cart = [];
-    localStorage.setItem("droseCart", JSON.stringify(cart));
-    render();
-    renderCartModal();
-  }
-}
+function clearCart() { if (confirm("Clear all items from your cart?")) { cart = []; localStorage.setItem("droseCart", JSON.stringify(cart)); render(); renderCartModal(); } }
 
 function updateBars() {
   document.getElementById("cartCount").textContent = cart.reduce((s, c) => s + c.qty, 0);
@@ -835,59 +727,28 @@ function updateBars() {
 
 function openCart() { renderCartModal(); document.getElementById("cartModal").classList.add("active"); }
 function closeCart() { document.getElementById("cartModal").classList.remove("active"); }
-
 function renderCartModal() {
   const container = document.getElementById("cartItemsContainer");
-  if (!cart.length) {
-    container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">Your cart is empty.</p>';
-    return;
-  }
+  if (!cart.length) { container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">Your cart is empty.</p>'; return; }
   container.innerHTML = cart.map(c => {
     const p = products.find(x => x.id === c.id);
     if (!p) return "";
-    return `
-      <div class="cart-item">
-        <span class="name">${p.name}<br><small>₦${p.price.toLocaleString()}</small></span>
-        <div class="qty-controls">
-          <button onclick="changeQty(${p.id}, -1)">−</button>
-          <span>${c.qty}</span>
-          <button onclick="changeQty(${p.id}, 1)">+</button>
-        </div>
-        <button class="remove" onclick="removeFromCart(${p.id})">Remove</button>
-      </div>
-    `;
+    return `<div class="cart-item"><span class="name">${p.name}<br><small>₦${p.price.toLocaleString()}</small></span><div class="qty-controls"><button onclick="changeQty(${p.id}, -1)">−</button><span>${c.qty}</span><button onclick="changeQty(${p.id}, 1)">+</button></div><button class="remove" onclick="removeFromCart(${p.id})">Remove</button></div>`;
   }).join("");
 }
 
 function openWishlist() { renderWishlistModal(); document.getElementById("wishlistModal").classList.add("active"); }
 function closeWishlist() { document.getElementById("wishlistModal").classList.remove("active"); }
-
 function renderWishlistModal() {
   const container = document.getElementById("wishItemsContainer");
-  if (!wishlist.length) {
-    container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">Your wishlist is empty.</p>';
-    return;
-  }
+  if (!wishlist.length) { container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">Your wishlist is empty.</p>'; return; }
   container.innerHTML = wishlist.map(id => {
     const p = products.find(x => x.id === id);
     if (!p) return "";
-    return `
-      <div class="cart-item">
-        <span class="name">${p.name}<br><small>₦${p.price.toLocaleString()}</small></span>
-        <button class="move-to-cart" onclick="moveWishToCart(${p.id})">Add to Cart</button>
-        <button class="remove" onclick="toggleWishlist(${p.id}); renderWishlistModal();">Remove</button>
-      </div>
-    `;
+    return `<div class="cart-item"><span class="name">${p.name}<br><small>₦${p.price.toLocaleString()}</small></span><button class="move-to-cart" onclick="moveWishToCart(${p.id})">Add to Cart</button><button class="remove" onclick="toggleWishlist(${p.id}); renderWishlistModal();">Remove</button></div>`;
   }).join("");
 }
-
-function moveWishToCart(id) {
-  addToCart(id);
-  wishlist = wishlist.filter(x => x !== id);
-  localStorage.setItem("droseWishlist", JSON.stringify(wishlist));
-  render();
-  renderWishlistModal();
-}
+function moveWishToCart(id) { addToCart(id); wishlist = wishlist.filter(x => x !== id); localStorage.setItem("droseWishlist", JSON.stringify(wishlist)); render(); renderWishlistModal(); }
 
 function openCustomerDetails() {
   if (!cart.length) { alert("Your cart is empty. Add a product first."); return; }
@@ -902,9 +763,7 @@ function openCustomerDetails() {
   }
   document.getElementById("customerModal").classList.add("active");
 }
-
 function closeCustomerDetails() { document.getElementById("customerModal").classList.remove("active"); }
-
 function saveCustomerDetails() {
   const name = document.getElementById("custName").value.trim();
   const phone = document.getElementById("custPhone").value.trim();
@@ -913,12 +772,7 @@ function saveCustomerDetails() {
   const address = document.getElementById("custAddress").value.trim();
   const state = document.getElementById("custState").value.trim();
   const region = document.getElementById("custRegion").value.trim();
-
-  if (!name || !phone || !email || !whatsapp || !address || !state || !region) {
-    alert("Please fill in all customer details.");
-    return;
-  }
-
+  if (!name || !phone || !email || !whatsapp || !address || !state || !region) { alert("Please fill in all customer details."); return; }
   customer = { name, phone, email, whatsapp, address, state, region };
   localStorage.setItem("droseCustomer", JSON.stringify(customer));
   closeCustomerDetails();
@@ -927,8 +781,7 @@ function saveCustomerDetails() {
 
 function openCheckout() {
   if (!cart.length) { alert("Your cart is empty. Add a product first."); return; }
-  let total = 0;
-  let itemsHtml = "";
+  let total = 0, itemsHtml = "";
   cart.forEach(c => {
     const p = products.find(x => x.id === c.id);
     if (!p) return;
@@ -936,28 +789,38 @@ function openCheckout() {
     total += lineTotal;
     itemsHtml += `<div><span>${p.name} x${c.qty}</span><span>₦${lineTotal.toLocaleString()}</span></div>`;
   });
+  currentOrderRef = "DRA-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
   document.getElementById("modalItems").innerHTML = itemsHtml;
   document.getElementById("modalTotal").textContent = "Total: ₦" + total.toLocaleString();
+  document.getElementById("modalOrderRef").textContent = "Order Ref: " + currentOrderRef;
   document.getElementById("checkoutModal").classList.add("active");
   updateMethod();
 }
-
 function updateMethod() {
   const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
   const note = document.getElementById("deliveryNote");
   if (method === "Delivery") note.classList.add("show");
   else note.classList.remove("show");
 }
-
 function closeCheckout() { document.getElementById("checkoutModal").classList.remove("active"); }
 
 function orderWhatsApp() {
   if (!cart.length) { alert("Your cart is empty. Add a product first."); return; }
   const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
+  const orderRef = currentOrderRef || ("DRA-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000));
+
+  // Save order locally for Track Order
+  let orders = JSON.parse(localStorage.getItem("droseOrders") || "[]");
+  const orderItems = cart.map(c => {
+    const p = products.find(x => x.id === c.id);
+    return p ? { name: p.name, qty: c.qty, price: p.price } : null;
+  }).filter(Boolean);
+  orders.push({ ref: orderRef, date: new Date().toISOString(), items: orderItems, status: "Pending" });
+  localStorage.setItem("droseOrders", JSON.stringify(orders));
+
   let msg = "Hello D'ROSE AURA SCENTS AND OPTIQUES, I'd like to order:%0A";
-  if (customer) {
-    msg += `Name: ${customer.name}%0APhone: ${customer.phone}%0AEmail: ${customer.email}%0AWhatsApp: ${customer.whatsapp}%0AAddress: ${customer.address}%0AState: ${customer.state}%0ARegion: ${customer.region}%0A%0A`;
-  }
+  msg += `Order Ref: ${orderRef}%0A%0A`;
+  if (customer) msg += `Name: ${customer.name}%0APhone: ${customer.phone}%0AEmail: ${customer.email}%0AWhatsApp: ${customer.whatsapp}%0AAddress: ${customer.address}%0AState: ${customer.state}%0ARegion: ${customer.region}%0A%0A`;
   let total = 0;
   cart.forEach(c => {
     const p = products.find(x => x.id === c.id);
@@ -973,16 +836,42 @@ function orderWhatsApp() {
   window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
 }
 
-function shareStore() {
-  const url = window.location.href;
-  if (navigator.share) {
-    navigator.share({ title: "D'ROSE AURA SCENTS AND OPTIQUES", text: "Shop luxury perfumes, body sprays, body mists, deodorants & eyewear!", url });
-  } else {
-    navigator.clipboard.writeText(url).then(() => alert("Store link copied!")).catch(() => alert(url));
+function openTrack() {
+  document.getElementById("trackResult").innerHTML = "";
+  document.getElementById("trackInput").value = "";
+  document.getElementById("trackModal").classList.add("active");
+}
+function closeTrack() { document.getElementById("trackModal").classList.remove("active"); }
+
+function trackOrder() {
+  const code = document.getElementById("trackInput").value.trim().toUpperCase();
+  const result = document.getElementById("trackResult");
+  if (!code) { result.innerHTML = '<span style="color:#d9534f;">Please enter your Order Ref.</span>'; return; }
+  const orders = JSON.parse(localStorage.getItem("droseOrders") || "[]");
+  const found = orders.find(o => o.ref === code);
+  if (!found) {
+    result.innerHTML = `<span style="color:#d9534f;">No order found with ref <strong>${code}</strong> on this device.</span><br><br>
+      <a href="https://wa.me/2348074602821?text=${encodeURIComponent('Hello D\'ROSE AURA, please check delivery status for my Order Ref: ' + code)}" target="_blank" style="display:inline-block; background:#25d366; color:#fff; padding:8px 14px; border-radius:8px; font-weight:700; text-decoration:none;">💬 Ask Status on WhatsApp</a>`;
+    return;
   }
+  const itemsHtml = found.items.map(i => `<div>${i.name} x${i.qty} — ₦${(i.price * i.qty).toLocaleString()}</div>`).join("");
+  result.innerHTML = `
+    <div style="background:#fdf8f2; border:1px solid #e6cfa9; border-radius:8px; padding:10px; margin-bottom:8px;">
+      <div style="font-size:12px; font-weight:700; color:#6b1f2a;">Order Ref: ${found.ref}</div>
+      <div style="font-size:11px; color:#8a6d3b;">Status: <strong>${found.status}</strong></div>
+      <div style="font-size:11px; color:#8a6d3b;">Date: ${new Date(found.date).toLocaleString()}</div>
+      <div style="margin-top:6px; font-size:12px; color:#333;">${itemsHtml}</div>
+    </div>
+    <a href="https://wa.me/2348074602821?text=${encodeURIComponent('Hello D\'ROSE AURA, please check delivery status for my Order Ref: ' + found.ref)}" target="_blank" style="display:inline-block; background:#25d366; color:#fff; padding:8px 14px; border-radius:8px; font-weight:700; text-decoration:none;">💬 Ask Delivery Status on WhatsApp</a>
+  `;
 }
 
-// 📷 Camera icon — open camera/gallery, preview, then WhatsApp
+function shareStore() {
+  const url = window.location.href;
+  if (navigator.share) navigator.share({ title: "D'ROSE AURA SCENTS AND OPTIQUES", text: "Shop luxury perfumes, body sprays, body mists, deodorants & eyewear!", url });
+  else navigator.clipboard.writeText(url).then(() => alert("Store link copied!")).catch(() => alert(url));
+}
+
 function askIfWeSell() {
   cameraFile = null;
   const preview = document.getElementById("cameraPreview");
@@ -993,7 +882,6 @@ function askIfWeSell() {
   input.value = "";
   input.click();
 }
-
 function handleCameraImage(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -1003,12 +891,7 @@ function handleCameraImage(event) {
   preview.style.display = "block";
   document.getElementById("cameraModal").classList.add("active");
 }
-
-function closeCamera() {
-  document.getElementById("cameraModal").classList.remove("active");
-  cameraFile = null;
-}
-
+function closeCamera() { document.getElementById("cameraModal").classList.remove("active"); cameraFile = null; }
 function sendCameraToWhatsApp() {
   const query = document.getElementById("search").value.trim();
   const phone = "2348074602821";
@@ -1019,13 +902,8 @@ function sendCameraToWhatsApp() {
   closeCamera();
 }
 
-// 🎁 Challenge floating icon
-function openChallenge() {
-  document.getElementById("challengeModal").classList.add("active");
-}
-function closeChallenge() {
-  document.getElementById("challengeModal").classList.remove("active");
-}
+function openChallenge() { document.getElementById("challengeModal").classList.add("active"); }
+function closeChallenge() { document.getElementById("challengeModal").classList.remove("active"); }
 function registerChallenge() {
   const phone = "2348074602821";
   const msg = "I WANT TO PARTICIPATE! (D'ROSE AURA ADD & WIN CHALLENGE)";
