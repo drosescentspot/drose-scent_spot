@@ -72,28 +72,15 @@
   .hours-text { font-size: 11px; margin-top: 6px; }
 
   #backTop {
-    position: fixed;
-    bottom: 76px;
-    right: 16px;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 1.5px solid #c5a059;
-    background: linear-gradient(135deg, #1a1a1a, #3a2a1a);
-    color: #e6cfa9;
-    font-size: 20px;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 20;
+    position: fixed; bottom: 76px; right: 16px; width: 46px; height: 46px;
+    border-radius: 50%; border: 1.5px solid #c5a059;
+    background: linear-gradient(135deg, #1a1a1a, #3a2a1a); color: #e6cfa9;
+    font-size: 20px; display: none; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 20;
     box-shadow: 0 4px 14px rgba(0,0,0,0.35), 0 0 10px rgba(197,160,89,0.4);
     transition: transform .2s ease, box-shadow .2s ease;
   }
-  #backTop:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 16px rgba(197,160,89,0.65);
-  }
+  #backTop:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 16px rgba(197,160,89,0.65); }
 
   .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 100; padding: 10px; }
   .modal-overlay.active { display: flex; }
@@ -296,7 +283,12 @@ const products = [
   { id: 27, name: "Hug Perfume (50ml)", category: "Perfume", price: 5000, image: "Hug.jpg" },
   { id: 28, name: "GK Men Eau De Parfum (50ml)", category: "Perfume", price: 4000, image: "Gkmen.jpg" },
   { id: 29, name: "Imperio Privé (Oud Stallion / Club Infrarouge / Tubéreuse Astrale / Cosmic / Sandia) 50ml", category: "Perfume", price: 4500, image: "Imperioprive.jpg" },
-  { id: 30, name: "Baraket Genie Collection (25ml)", category: "Perfume", price: 2900, image: "Baraket.jpg" }
+  { id: 30, name: "Baraket Genie Collection (25ml)", category: "Perfume", price: 2900, image: "Baraket.jpg" },
+  { id: 31, name: "Story Of Love Body Mist (Assorted Variants)", category: "Body Mist", price: 3800, image: "bodymist.jpg" },
+  { id: 32, name: "Sens Eau De Parfum (50ml — Black / Carbon / Classic / Fresh / Floral)", category: "Perfume", price: 2500, image: "sens.jpg" },
+  { id: 33, name: "Lasgidi Body Mist (100ml — Pinky Crush / Juicy Crush / Pistachio Crush / Candy Crush / Gelato Crush / Vanilla Crush)", category: "Body Mist", price: 2700, image: "lasgidi.jpg" },
+  { id: 34, name: "Love Romantic Love Fragrance Mist (250ml — Dancing Flower / Inferno)", category: "Body Mist", price: 2200, image: "love.jpg" },
+  { id: 35, name: "Prestige Suger Eau De Parfum (120ml)", category: "Perfume", price: 3000, image: "sugarbody.jpg" }
 ];
 
 let cart = JSON.parse(localStorage.getItem("droseCart") || "[]");
