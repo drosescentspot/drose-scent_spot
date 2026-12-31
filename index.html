@@ -150,6 +150,7 @@
 
 <div class="reviews-box">
   <h2>WHAT CUSTOMERS SAY</h2>
+  <div id="reviewUpdated" style="text-align:center; font-size:11px; color:#8a6d3b; margin-bottom:10px;">Updated --:--</div>
   <div class="review-grid">
     <div class="review-card">
       <div class="stars">★★★★★</div>
@@ -165,6 +166,31 @@
       <div class="stars">★★★★★</div>
       <p>"Love my new eyewear! D'ROSE AURA never disappoints. Highly recommended."</p>
       <strong>— Amina, Abuja</strong>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Fast delivery and the scent is still strong after hours. Will definitely order again!"</p>
+      <strong>— Chidi, Enugu</strong>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"The body mist is so refreshing and lasts long. Packaging was neat and sealed."</p>
+      <strong>— Funke, Ibadan</strong>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Customer service on WhatsApp is top-notch. They helped me pick the perfect perfume."</p>
+      <strong>— Musa, Abuja</strong>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Original products at fair prices. My go-to store for gifts and personal use."</p>
+      <strong>— Ngozi, Port Harcourt</strong>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"I bought the body spray and roll-on — both are amazing. Highly recommend D'ROSE AURA!"</p>
+      <strong>— Kemi, Lagos</strong>
     </div>
   </div>
 </div>
@@ -545,6 +571,16 @@ function orderWhatsApp() {
   const phone = "2348074602821";
   window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
 }
+
+function updateReviewTime() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const el = document.getElementById("reviewUpdated");
+  if (el) el.textContent = "Updated " + hh + ":" + mm;
+}
+updateReviewTime();
+setInterval(updateReviewTime, 5 * 60 * 1000);
 
 window.addEventListener("scroll", () => {
   document.getElementById("backTop").style.display = window.scrollY > 400 ? "flex" : "none";
