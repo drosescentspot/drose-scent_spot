@@ -92,6 +92,7 @@
   .card button.add-btn.added { background: #2e7d32; color: #fff; }
   .card .remove-link { text-align: center; font-size: 11px; color: #d9534f; cursor: pointer; margin-top: 3px; text-decoration: underline; }
 
+  /* FIXED BOTTOM CART BAR */
   .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-top: 2px solid #c5a059; z-index: 10; gap: 6px; }
   .cart-bar .left-btns { display: flex; gap: 6px; }
   .cart-btn, .wish-bar-btn { background: #e6cfa9; color: #1a1a1a; border: none; padding: 9px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
@@ -354,6 +355,15 @@
   </div>
   <div class="hours-text">🕒 Orders processed daily: 8:00am – 8:00pm</div>
   <div style="margin-top:8px;">© D'ROSE AURA SCENTS AND OPTIQUES</div>
+</div>
+
+<!-- FIXED BOTTOM CART BAR -->
+<div class="cart-bar" id="cartBar">
+  <div class="left-btns">
+    <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+    <button class="wish-bar-btn" onclick="openWishlist()">❤️ Wishlist (<span id="wishCount">0</span>)</button>
+  </div>
+  <button class="whatsapp-order-btn" onclick="openCustomerDetails()">💬 Order on WhatsApp</button>
 </div>
 
 <!-- FLOATING CHALLENGE ICON -->
@@ -639,7 +649,6 @@ function checkNewYearBanner() {
   const now = new Date();
   const banner = document.getElementById("newYearBanner");
   if (now <= NEW_YEAR_END) {
-    // Show unless user closed it for this session
     if (sessionStorage.getItem("nyBannerClosed") !== "1") {
       banner.classList.add("show");
     }
