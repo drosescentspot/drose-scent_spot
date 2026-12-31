@@ -29,6 +29,48 @@
   header h1 { font-size: 17px; letter-spacing: 2px; font-weight: 700; color: #111; }
   header p { font-size: 10px; color: #8a6d3b; letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
 
+  /* NEW YEAR BANNER */
+  .newyear-banner {
+    background: linear-gradient(90deg, #1a1a1a 0%, #3a2410 50%, #1a1a1a 100%);
+    color: #ffd97a;
+    text-align: center;
+    padding: 12px 14px;
+    border-bottom: 2px solid #c5a059;
+    position: relative;
+    overflow: hidden;
+    display: none;
+  }
+  .newyear-banner.show { display: block; }
+  .newyear-banner::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(212,160,23,0.35), transparent 55%),
+                radial-gradient(circle at 80% 50%, rgba(180,30,50,0.3), transparent 55%);
+    pointer-events: none;
+  }
+  .newyear-inner { position: relative; z-index: 1; }
+  .newyear-title {
+    font-size: 16px; letter-spacing: 2px; font-weight: 800;
+    color: #ffd97a; text-shadow: 0 0 12px rgba(212,160,23,0.75);
+    margin-bottom: 4px;
+  }
+  .newyear-sub {
+    font-size: 11.5px; color: #f0d9b5; line-height: 1.5;
+  }
+  .newyear-sub strong { color: #fff; }
+  .newyear-countdown {
+    display: inline-block; margin-top: 6px;
+    background: rgba(0,0,0,0.45); border: 1px solid #c5a059;
+    border-radius: 20px; padding: 3px 12px;
+    font-size: 10.5px; color: #ffd97a; font-weight: 600; letter-spacing: 0.5px;
+  }
+  .newyear-close {
+    position: absolute; top: 6px; right: 10px; z-index: 2;
+    background: transparent; border: none; color: #ffd97a;
+    font-size: 16px; cursor: pointer; opacity: 0.8;
+  }
+  .newyear-close:hover { opacity: 1; }
+
   .notice-bar { background: #1a1a1a; color: #e6cfa9; text-align: center; font-size: 11px; padding: 7px 10px; letter-spacing: 0.5px; }
 
   .controls { padding: 12px; display: flex; flex-direction: column; gap: 8px; max-width: 1100px; margin: 0 auto; }
@@ -204,6 +246,18 @@
   <h1>D'ROSE AURA</h1>
   <p>SCENTS AND OPTIQUES • SEE THE AURA</p>
 </header>
+
+<!-- NEW YEAR BANNER (auto hides after 3rd January 2027) -->
+<div class="newyear-banner" id="newYearBanner">
+  <button class="newyear-close" onclick="hideNewYearBanner()" aria-label="Close banner">✕</button>
+  <div class="newyear-inner">
+    <div class="newyear-title">🎉 HAPPY NEW YEAR 2027 🎆</div>
+    <div class="newyear-sub">
+      Thank you for being part of the <strong>D'ROSE AURA</strong> family. Wishing you a year of elegance, success and sweet-smelling moments! 🌹✨
+    </div>
+    <div class="newyear-countdown" id="newYearCountdown">⏳ Ends in: --d --h --m</div>
+  </div>
+</div>
 
 <div class="notice-bar">🚚 Nationwide Delivery • 🏪 Pickup Available • 💳 Pay via Transfer</div>
 
@@ -578,6 +632,47 @@ let customer = JSON.parse(localStorage.getItem("droseCustomer") || "null");
 let currentDetailId = null;
 let cameraFile = null;
 
+/* ===== NEW YEAR BANNER LOGIC ===== */
+const NEW_YEAR_END = new Date("2027-01-03T23:59:59");
+
+function checkNewYearBanner() {
+  const now = new Date();
+  const banner = document.getElementById("newYearBanner");
+  if (now <= NEW_YEAR_END) {
+    // Show unless user closed it for this session
+    if (sessionStorage.getItem("nyBannerClosed") !== "1") {
+      banner.classList.add("show");
+    }
+  } else {
+    banner.classList.remove("show");
+  }
+}
+
+function hideNewYearBanner() {
+  sessionStorage.setItem("nyBannerClosed", "1");
+  document.getElementById("newYearBanner").classList.remove("show");
+}
+
+function updateNewYearCountdown() {
+  const now = new Date();
+  const diff = NEW_YEAR_END - now;
+  const el = document.getElementById("newYearCountdown");
+  if (!el) return;
+  if (diff <= 0) {
+    el.textContent = "⏳ Banner ended";
+    document.getElementById("newYearBanner").classList.remove("show");
+    return;
+  }
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  el.textContent = `⏳ Ends in: ${d}d ${h}h ${m}m`;
+}
+checkNewYearBanner();
+updateNewYearCountdown();
+setInterval(updateNewYearCountdown, 60000);
+
+/* ===== PRODUCT RENDERING ===== */
 function render() {
   const q = document.getElementById("search").value.toLowerCase();
   const cat = document.getElementById("category").value;
