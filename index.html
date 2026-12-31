@@ -669,6 +669,16 @@ function shareStore() {
   }
 }
 
+// 📷 Camera icon — ask if we sell a product
+function askIfWeSell() {
+  const query = document.getElementById("search").value.trim();
+  const phone = "2348074602821";
+  let msg = "Hello D'ROSE AURA SCENTS AND OPTIQUES, do you sell this item?";
+  if (query) msg += `%0A%0AI'm looking for: ${encodeURIComponent(query)}`;
+  msg += "%0A%0A(Please see the picture I'm about to send.)";
+  window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
+}
+
 function updateReviewTime() {
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, "0");
