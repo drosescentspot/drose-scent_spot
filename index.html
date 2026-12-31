@@ -353,6 +353,7 @@
     </div>
     <div id="detailCat" style="text-align:center; font-size:11px; letter-spacing:1px; color:#a68b5b; text-transform:uppercase; margin-bottom:4px;"></div>
     <div id="detailPrice" style="text-align:center; font-size:20px; font-weight:700; color:#6b1f2a; margin-bottom:10px;"></div>
+    <p id="detailDesc" style="font-size:12.5px; color:#444; line-height:1.55; text-align:center; margin:0 4px 14px; background:#fdf8f2; padding:10px; border-radius:8px; border:1px solid #efe4d6;"></p>
     <button class="primary-btn" id="detailAddBtn" onclick="detailAddToCart()">Add to Cart</button>
     <button class="primary-btn" id="detailWishBtn" onclick="detailToggleWishlist()" style="background:#f3e6d0; color:#1a1a1a;">🤍 Add to Wishlist</button>
     <button class="close-btn" onclick="closeDetail()">Close</button>
@@ -477,52 +478,98 @@
 <script>
 const categories = ["Perfume","Body Spray","Body Mist","Deodorant","Eyewear"];
 const products = [
-  { id: 1, name: "Mousuf", category: "Body Spray", price: 3700, image: "mousuf.jpg", isNew: false },
-  { id: 2, name: "9PM (Kerebi / Black / Elixir)", category: "Body Spray", price: 3700, image: "9pm.jpg", isNew: false },
-  { id: 3, name: "Body Spray Assorted", category: "Body Spray", price: 3500, image: "bodyspray.jpg", isNew: false },
-  { id: 4, name: "Riggs (Icon / Hero / X / Dynamo / Echo)", category: "Body Spray", price: 4500, image: "riggs.jpg", isNew: false },
-  { id: 5, name: "Storm Elixir", category: "Body Spray", price: 3700, image: "storm.jpg", isNew: false },
-  { id: 6, name: "Karis (Storm For Men)", category: "Body Spray", price: 4500, image: "karis-allday.jpg", isNew: false },
-  { id: 7, name: "Karis Allday Fresh", category: "Body Spray", price: 4200, image: "karis.jpg", isNew: false },
-  { id: 8, name: "Confetti London", category: "Body Spray", price: 4000, image: "confetti.jpg", isNew: false },
-  { id: 9, name: "Oud Touch (Franck Olivier)", category: "Perfume", price: 3500, image: "Oudtouch.jpg", isNew: false },
-  { id: 10, name: "Kaly (Assorted Variants)", category: "Perfume", price: 9500, image: "Kaly.jpg", isNew: false },
-  { id: 11, name: "Rave Now (Ravenous / Blanc / Intense / Rouge)", category: "Perfume", price: 11000, image: "Ravenow.jpg", isNew: false },
-  { id: 12, name: "Temptation", category: "Perfume", price: 4500, image: "Temptation.jpg", isNew: false },
-  { id: 13, name: "Yum Yum (Armaf)", category: "Perfume", price: 10500, image: "Yumyum.jpg", isNew: false },
-  { id: 14, name: "24K Eau De Parfum (100ml Big)", category: "Perfume", price: 6500, image: "24kx.jpg", isNew: false },
-  { id: 15, name: "24K Small (Mini)", category: "Perfume", price: 3500, image: "24kx.jpg", isNew: false },
-  { id: 16, name: "9PM Amazon", category: "Perfume", price: 11000, image: "9pmamazon.jpg", isNew: false },
-  { id: 17, name: "Lamsat Harir (Ruby / Gold) 50ml", category: "Perfume", price: 10000, image: "Lamsatharir.jpg", isNew: false },
-  { id: 18, name: "Cocktail Intense", category: "Perfume", price: 7000, image: "Cocktailintense.jpg", isNew: false },
-  { id: 19, name: "Imperio My Way (25ml)", category: "Perfume", price: 5000, image: "Myway.jpg", isNew: false },
-  { id: 20, name: "My Her (Fragrance Avenue) 25ml", category: "Perfume", price: 5000, image: "Myher.jpg", isNew: false },
-  { id: 21, name: "Mousuf X (100ml)", category: "Perfume", price: 7000, image: "XMousuf.jpg", isNew: false },
-  { id: 22, name: "Mousuf X (50ml)", category: "Perfume", price: 4000, image: "XMousuf.jpg", isNew: false },
-  { id: 23, name: "Deal Eau De Parfum", category: "Perfume", price: 6500, image: "Deal.jpg", isNew: false },
-  { id: 24, name: "Rave Now Women (50ml)", category: "Perfume", price: 10000, image: "Nowwoman.jpg", isNew: false },
-  { id: 25, name: "Khamrah (Dukhan / Qahwa / Original) 50ml", category: "Perfume", price: 9500, image: "Khamrah.jpg", fallbacks: ["khamrah.jpg","Kharhmah.jpg","Kharmah.jpg"], isNew: false },
-  { id: 26, name: "Asantee Far Away (100ml)", category: "Perfume", price: 5500, image: "Asantee.jpg", isNew: false },
-  { id: 27, name: "Hug Perfume (50ml)", category: "Perfume", price: 5000, image: "Hug.jpg", isNew: false },
-  { id: 28, name: "GK Men Eau De Parfum (50ml)", category: "Perfume", price: 4000, image: "Gkmen.jpg", isNew: false },
-  { id: 29, name: "Imperio Privé (Oud Stallion / Club Infrarouge / Tubéreuse Astrale / Cosmic / Sandia) 50ml", category: "Perfume", price: 4500, image: "Imperioprive.jpg", isNew: false },
-  { id: 30, name: "Baraket Genie Collection (25ml)", category: "Perfume", price: 2900, image: "Baraket.jpg", isNew: false },
-  { id: 31, name: "Story Of Love Body Mist (Assorted Variants)", category: "Body Mist", price: 3800, image: "bodymist.jpg", isNew: false },
-  { id: 32, name: "Sens Eau De Parfum (50ml)", category: "Perfume", price: 2500, image: "sens.jpg", isNew: false },
-  { id: 33, name: "Lasgidi Body Mist (100ml)", category: "Body Mist", price: 2700, image: "lasgidi.jpg", isNew: false },
-  { id: 34, name: "Love Romantic Love Fragrance Mist (250ml)", category: "Body Mist", price: 2200, image: "love.jpg", isNew: false },
-  { id: 35, name: "Prestige Suger Eau De Parfum (120ml)", category: "Perfume", price: 3000, image: "sugarbody.jpg", isNew: false },
-  { id: 36, name: "Nivea Roll-On Deodorant", category: "Deodorant", price: 2500, image: "nivearollon.jpg", isNew: false },
-  { id: 37, name: "TAG Ultra Dry Roll-On Deodorant", category: "Deodorant", price: 1300, image: "tagrollon.jpg", isNew: false },
-  { id: 38, name: "Aer Power Pocket Perfume", category: "Deodorant", price: 1500, image: "aer.jpg", isNew: false },
-  { id: 39, name: "Pencil Perfume Set", category: "Perfume", price: 1200, image: "pencilperfume.jpg", isNew: false },
-  { id: 40, name: "Benny's Weekend Pink Edition Perfumed Spray (200ml)", category: "Body Spray", price: 3700, image: "berriesweekend.jpg", isNew: true },
-  { id: 41, name: "Khamrah Lattafa Perfumed Spray (150ml)", category: "Body Spray", price: 3900, image: "kkharmahh.jpg", isNew: true },
-  { id: 42, name: "Prestige Suger Candy Perfumed Body Spray (200ml)", category: "Body Spray", price: 4500, image: "sugar.jpg", isNew: true },
-  { id: 43, name: "Yara Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3700, image: "yarayara.jpg", isNew: true },
-  { id: 44, name: "Dear Body Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3700, image: "dearbody.jpg", isNew: true },
-  { id: 45, name: "Explore Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3800, image: "explore.jpg", isNew: true },
-  { id: 46, name: "Ibiza Perfume in a Can Body Spray (200ml)", category: "Body Spray", price: 4000, image: "ibiza.jpg", isNew: true }
+  { id: 1, name: "Mousuf", category: "Body Spray", price: 3700, image: "mousuf.jpg", isNew: false,
+    description: "A rich, warm and long-lasting body spray with sweet oriental notes. Perfect for daily confidence and all-day freshness." },
+  { id: 2, name: "9PM (Kerebi / Black / Elixir)", category: "Body Spray", price: 3700, image: "9pm.jpg", isNew: false,
+    description: "Bold evening body spray inspired by the iconic 9PM fragrance. Available in Kerebi, Black, and Elixir variants — spicy, sweet and irresistible." },
+  { id: 3, name: "Body Spray Assorted", category: "Body Spray", price: 3500, image: "bodyspray.jpg", isNew: false,
+    description: "A selection of quality assorted body sprays. Great value, long-lasting scent, and perfect for everyday use." },
+  { id: 4, name: "Riggs (Icon / Hero / X / Dynamo / Echo)", category: "Body Spray", price: 4500, image: "riggs.jpg", isNew: false,
+    description: "Riggs body spray collection featuring Icon, Hero, X, Dynamo and Echo — strong masculine scents designed for bold, lasting freshness." },
+  { id: 5, name: "Storm Elixir", category: "Body Spray", price: 3700, image: "storm.jpg", isNew: false,
+    description: "A powerful, fresh and spicy body spray with an energizing aura. Ideal for men who want a strong, lasting scent." },
+  { id: 6, name: "Karis (Storm For Men)", category: "Body Spray", price: 4500, image: "karis-allday.jpg", isNew: false,
+    description: "Karis Storm For Men — a confident, masculine body spray with a fresh and woody finish that keeps you smelling great all day." },
+  { id: 7, name: "Karis Allday Fresh", category: "Body Spray", price: 4200, image: "karis.jpg", isNew: false,
+    description: "Karis Allday Fresh body spray — light, clean and refreshing. Designed to keep you fresh from morning till night." },
+  { id: 8, name: "Confetti London", category: "Body Spray", price: 4000, image: "confetti.jpg", isNew: false,
+    description: "Confetti London body spray — a stylish, sweet and modern fragrance with a smooth, long-lasting finish." },
+  { id: 9, name: "Oud Touch (Franck Olivier)", category: "Perfume", price: 3500, image: "Oudtouch.jpg", isNew: false,
+    description: "Franck Olivier Oud Touch — a luxurious oud-based perfume with warm woody and spicy notes. Elegant and long-lasting." },
+  { id: 10, name: "Kaly (Assorted Variants)", category: "Perfume", price: 9500, image: "Kaly.jpg", isNew: false,
+    description: "Kaly perfume in assorted variants — rich, sophisticated and long-lasting. A premium fragrance for special occasions." },
+  { id: 11, name: "Rave Now (Ravenous / Blanc / Intense / Rouge)", category: "Perfume", price: 11000, image: "Ravenow.jpg", isNew: false,
+    description: "Rave Now collection — Ravenous, Blanc, Intense and Rouge. A bold, modern perfume range with sweet, spicy and fresh options." },
+  { id: 12, name: "Temptation", category: "Perfume", price: 4500, image: "Temptation.jpg", isNew: false,
+    description: "Temptation perfume — a sweet, seductive and long-lasting fragrance that leaves a memorable impression." },
+  { id: 13, name: "Yum Yum (Armaf)", category: "Perfume", price: 10500, image: "Yumyum.jpg", isNew: false,
+    description: "Armaf Yum Yum — a deliciously sweet and fruity perfume with a creamy, gourmand finish. Perfect for sweet-scent lovers." },
+  { id: 14, name: "24K Eau De Parfum (100ml Big)", category: "Perfume", price: 6500, image: "24kx.jpg", isNew: false,
+    description: "24K Eau De Parfum 100ml — a bold, luxurious fragrance with warm amber and woody notes. Long-lasting and statement-making." },
+  { id: 15, name: "24K Small (Mini)", category: "Perfume", price: 3500, image: "24kx.jpg", isNew: false,
+    description: "24K Mini perfume — the same luxurious 24K scent in a convenient small size. Perfect for your bag or travel." },
+  { id: 16, name: "9PM Amazon", category: "Perfume", price: 11000, image: "9pmamazon.jpg", isNew: false,
+    description: "9PM Amazon — a bold, spicy and sweet perfume with strong projection and impressive longevity. A crowd favourite." },
+  { id: 17, name: "Lamsat Harir (Ruby / Gold) 50ml", category: "Perfume", price: 10000, image: "Lamsatharir.jpg", isNew: false,
+    description: "Lamsat Harir 50ml in Ruby and Gold — an elegant Arabian perfume with rich floral, woody and sweet accords." },
+  { id: 18, name: "Cocktail Intense", category: "Perfume", price: 7000, image: "Cocktailintense.jpg", isNew: false,
+    description: "Cocktail Intense — a vibrant, fruity and sweet perfume with a warm finish. Fun, bold and long-lasting." },
+  { id: 19, name: "Imperio My Way (25ml)", category: "Perfume", price: 5000, image: "Myway.jpg", isNew: false,
+    description: "Imperio My Way 25ml — a fresh, floral and modern perfume. Light enough for daily wear, elegant enough for occasions." },
+  { id: 20, name: "My Her (Fragrance Avenue) 25ml", category: "Perfume", price: 5000, image: "Myher.jpg", isNew: false,
+    description: "My Her by Fragrance Avenue 25ml — a soft, feminine and sweet fragrance with a smooth, comforting finish." },
+  { id: 21, name: "Mousuf X (100ml)", category: "Perfume", price: 7000, image: "XMousuf.jpg", isNew: false,
+    description: "Mousuf X 100ml — an intense, rich and long-lasting perfume with warm oriental notes. A bold upgrade to the classic Mousuf." },
+  { id: 22, name: "Mousuf X (50ml)", category: "Perfume", price: 4000, image: "XMousuf.jpg", isNew: false,
+    description: "Mousuf X 50ml — the same bold, rich Mousuf X scent in a convenient travel-friendly size." },
+  { id: 23, name: "Deal Eau De Parfum", category: "Perfume", price: 6500, image: "Deal.jpg", isNew: false,
+    description: "Deal Eau De Parfum — a sophisticated, woody and slightly spicy fragrance for confident everyday wear." },
+  { id: 24, name: "Rave Now Women (50ml)", category: "Perfume", price: 10000, image: "Nowwoman.jpg", isNew: false,
+    description: "Rave Now Women 50ml — a feminine, sweet and modern perfume with fruity and floral notes. Charming and long-lasting." },
+  { id: 25, name: "Khamrah (Dukhan / Qahwa / Original) 50ml", category: "Perfume", price: 9500, image: "Khamrah.jpg", fallbacks: ["khamrah.jpg","Kharhmah.jpg","Kharmah.jpg"], isNew: false,
+    description: "Khamrah 50ml in Dukhan, Qahwa and Original variants — a luxurious sweet, spicy and warm perfume. Rich, addictive and long-lasting." },
+  { id: 26, name: "Asantee Far Away (100ml)", category: "Perfume", price: 5500, image: "Asantee.jpg", isNew: false,
+    description: "Asantee Far Away 100ml — a light, fresh and feminine perfume with floral and fruity notes. Perfect for everyday elegance." },
+  { id: 27, name: "Hug Perfume (50ml)", category: "Perfume", price: 5000, image: "Hug.jpg", isNew: false,
+    description: "Hug Perfume 50ml — a warm, sweet and cosy fragrance that feels like a comforting embrace. Soft yet noticeable." },
+  { id: 28, name: "GK Men Eau De Parfum (50ml)", category: "Perfume", price: 4000, image: "Gkmen.jpg", isNew: false,
+    description: "GK Men Eau De Parfum 50ml — a fresh, masculine and confident scent. Great for daily wear and office use." },
+  { id: 29, name: "Imperio Privé (Oud Stallion / Club Infrarouge / Tubéreuse Astrale / Cosmic / Sandia) 50ml", category: "Perfume", price: 4500, image: "Imperioprive.jpg", isNew: false,
+    description: "Imperio Privé 50ml in five variants — Oud Stallion, Club Infrarouge, Tubéreuse Astrale, Cosmic and Sandia. A premium collection with something for every mood." },
+  { id: 30, name: "Baraket Genie Collection (25ml)", category: "Perfume", price: 2900, image: "Baraket.jpg", isNew: false,
+    description: "Baraket Genie Collection 25ml — a compact, sweet and oriental perfume set. Great value and perfect for gifting." },
+  { id: 31, name: "Story Of Love Body Mist (Assorted Variants)", category: "Body Mist", price: 3800, image: "bodymist.jpg", isNew: false,
+    description: "Story Of Love Body Mist in assorted variants — light, refreshing and romantic. Perfect for a quick fragrance refresh anytime." },
+  { id: 32, name: "Sens Eau De Parfum (50ml)", category: "Perfume", price: 2500, image: "sens.jpg", isNew: false,
+    description: "Sens Eau De Parfum 50ml — a gentle, elegant and affordable perfume with a soft floral finish." },
+  { id: 33, name: "Lasgidi Body Mist (100ml)", category: "Body Mist", price: 2700, image: "lasgidi.jpg", isNew: false,
+    description: "Lasgidi Body Mist 100ml — a fresh, vibrant body mist inspired by the Lagos vibe. Light and easy to wear all day." },
+  { id: 34, name: "Love Romantic Love Fragrance Mist (250ml)", category: "Body Mist", price: 2200, image: "love.jpg", isNew: false,
+    description: "Love Romantic Love Fragrance Mist 250ml — a sweet, floral and romantic mist in a generous size. Perfect for daily freshness." },
+  { id: 35, name: "Prestige Suger Eau De Parfum (120ml)", category: "Perfume", price: 3000, image: "sugarbody.jpg", isNew: false,
+    description: "Prestige Suger Eau De Parfum 120ml — a sweet, sugary and feminine fragrance in a large bottle. Great value for everyday sweetness." },
+  { id: 36, name: "Nivea Roll-On Deodorant", category: "Deodorant", price: 2500, image: "nivearollon.jpg", isNew: false,
+    description: "Nivea Roll-On Deodorant — trusted 48-hour protection with a fresh, clean scent. Gentle on skin and reliable all day." },
+  { id: 37, name: "TAG Ultra Dry Roll-On Deodorant", category: "Deodorant", price: 1300, image: "tagrollon.jpg", isNew: false,
+    description: "TAG Ultra Dry Roll-On Deodorant — strong, long-lasting dryness protection with a fresh masculine scent." },
+  { id: 38, name: "Aer Power Pocket Perfume", category: "Deodorant", price: 1500, image: "aer.jpg", isNew: false,
+    description: "Aer Power Pocket Perfume — a compact, pocket-sized perfume for quick freshness on the go. Ideal for bags and pockets." },
+  { id: 39, name: "Pencil Perfume Set", category: "Perfume", price: 1200, image: "pencilperfume.jpg", isNew: false,
+    description: "Pencil Perfume Set — a cute, portable set of mini pencil perfumes. Perfect for travel, gifting or trying different scents." },
+  { id: 40, name: "Benny's Weekend Pink Edition Perfumed Spray (200ml)", category: "Body Spray", price: 3700, image: "berriesweekend.jpg", isNew: true,
+    description: "Benny's Weekend Pink Edition 200ml — a sweet, fruity and playful perfumed spray. New arrival, perfect for a fun everyday scent." },
+  { id: 41, name: "Khamrah Lattafa Perfumed Spray (150ml)", category: "Body Spray", price: 3900, image: "kkharmahh.jpg", isNew: true,
+    description: "Khamrah Lattafa Perfumed Spray 150ml — the famous Khamrah scent in a refreshing body spray. Sweet, spicy and long-lasting." },
+  { id: 42, name: "Prestige Suger Candy Perfumed Body Spray (200ml)", category: "Body Spray", price: 4500, image: "sugar.jpg", isNew: true,
+    description: "Prestige Suger Candy 200ml — a sweet, candy-like perfumed body spray. Fun, feminine and long-lasting." },
+  { id: 43, name: "Yara Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3700, image: "yarayara.jpg", isNew: true,
+    description: "Yara Perfumed Deodorant Body Spray 200ml — a soft, creamy and feminine scent with reliable deodorant protection." },
+  { id: 44, name: "Dear Body Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3700, image: "dearbody.jpg", isNew: true,
+    description: "Dear Body Perfumed Deodorant Body Spray 200ml — a gentle, fresh and sweet scent with all-day deodorant freshness." },
+  { id: 45, name: "Explore Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3800, image: "explore.jpg", isNew: true,
+    description: "Explore Perfumed Deodorant Body Spray 200ml — a fresh, adventurous scent with long-lasting deodorant protection. Great for active days." },
+  { id: 46, name: "Ibiza Perfume in a Can Body Spray (200ml)", category: "Body Spray", price: 4000, image: "ibiza.jpg", isNew: true,
+    description: "Ibiza Perfume in a Can 200ml — a breezy, vibrant and refreshing body spray inspired by summer. Fun and long-lasting." }
 ];
 
 let cart = JSON.parse(localStorage.getItem("droseCart") || "[]");
@@ -539,7 +586,7 @@ function render() {
 
   let filtered = products.filter(p => {
     if (cat !== "all" && p.category !== cat) return false;
-    if (!p.name.toLowerCase().includes(q)) return false;
+    if (!p.name.toLowerCase().includes(q) && !(p.description || "").toLowerCase().includes(q)) return false;
     if (price === "under3000" && p.price >= 3000) return false;
     if (price === "3000to7000" && (p.price < 3000 || p.price > 7000)) return false;
     if (price === "above7000" && p.price <= 7000) return false;
@@ -605,6 +652,7 @@ function openDetail(id) {
   document.getElementById("detailName").textContent = p.name;
   document.getElementById("detailCat").textContent = p.category;
   document.getElementById("detailPrice").textContent = "₦" + p.price.toLocaleString();
+  document.getElementById("detailDesc").textContent = p.description || "";
   const img = document.getElementById("detailImg");
   img.src = p.image || "";
   img.alt = p.name;
