@@ -314,6 +314,22 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="cameraModal">
+  <div class="modal">
+    <h2>📷 Send us a photo</h2>
+    <div id="cameraPreviewWrap" style="width:100%; height:200px; border-radius:10px; overflow:hidden; background:#f7ead7; margin-bottom:10px; display:flex; align-items:center; justify-content:center;">
+      <img id="cameraPreview" src="" alt="" style="width:100%; height:100%; object-fit:cover; display:none;">
+    </div>
+    <p style="font-size:12px; color:#555; text-align:center; margin-bottom:10px; line-height:1.5;">
+      We'll open WhatsApp with your question. <strong>Attach this photo in WhatsApp</strong> to send it to us.
+    </p>
+    <button class="whatsapp-btn" onclick="sendCameraToWhatsApp()">Continue to WhatsApp</button>
+    <button class="close-btn" onclick="closeCamera()">Cancel</button>
+  </div>
+</div>
+
+<input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleCameraImage(event)">
+
 <script>
 const categories = ["Perfume","Body Spray","Body Mist","Deodorant","Eyewear"];
 const products = [
@@ -369,6 +385,7 @@ let cart = JSON.parse(localStorage.getItem("droseCart") || "[]");
 let wishlist = JSON.parse(localStorage.getItem("droseWishlist") || "[]");
 let customer = JSON.parse(localStorage.getItem("droseCustomer") || "null");
 let currentDetailId = null;
+let cameraFile = null;
 
 function render() {
   const q = document.getElementById("search").value.toLowerCase();
@@ -669,14 +686,41 @@ function shareStore() {
   }
 }
 
-// 📷 Camera icon — ask if we sell a product
+// 📷 Camera icon — open camera/gallery, preview, then WhatsApp
 function askIfWeSell() {
+  cameraFile = null;
+  const preview = document.getElementById("cameraPreview");
+  preview.style.display = "none";
+  preview.src = "";
+  document.getElementById("cameraModal").classList.remove("active");
+  const input = document.getElementById("cameraInput");
+  input.value = "";
+  input.click();
+}
+
+function handleCameraImage(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  cameraFile = file;
+  const preview = document.getElementById("cameraPreview");
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+  document.getElementById("cameraModal").classList.add("active");
+}
+
+function closeCamera() {
+  document.getElementById("cameraModal").classList.remove("active");
+  cameraFile = null;
+}
+
+function sendCameraToWhatsApp() {
   const query = document.getElementById("search").value.trim();
   const phone = "2348074602821";
   let msg = "Hello D'ROSE AURA SCENTS AND OPTIQUES, do you sell this item?";
   if (query) msg += `%0A%0AI'm looking for: ${encodeURIComponent(query)}`;
-  msg += "%0A%0A(Please see the picture I'm about to send.)";
+  msg += "%0A%0A(I'm sending a photo of the product now.)";
   window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
+  closeCamera();
 }
 
 function updateReviewTime() {
