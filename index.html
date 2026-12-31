@@ -83,6 +83,28 @@
   }
   #backTop:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 16px rgba(197,160,89,0.65); }
 
+  /* FLOATING CHALLENGE ICON */
+  #challengeFloat {
+    position: fixed; bottom: 76px; left: 16px; width: 56px; height: 56px;
+    border-radius: 50%; border: 2px solid #ffd97a;
+    background: linear-gradient(135deg, #1a1a1a, #3a2410);
+    color: #ffd97a; font-size: 26px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 25;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 18px rgba(212,160,23,0.65);
+    animation: floatPulse 2s infinite ease-in-out;
+  }
+  @keyframes floatPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 16px rgba(212,160,23,0.55); }
+    50% { transform: scale(1.08); box-shadow: 0 8px 22px rgba(0,0,0,0.55), 0 0 26px rgba(212,160,23,0.9); }
+  }
+  #challengeFloat .badge {
+    position: absolute; top: -4px; right: -4px;
+    background: #d9534f; color: #fff; font-size: 9px; font-weight: 800;
+    padding: 2px 5px; border-radius: 10px; letter-spacing: 0.5px;
+    border: 1.5px solid #fff;
+  }
+
   .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 100; padding: 10px; }
   .modal-overlay.active { display: flex; }
   .modal { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; padding: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.35); max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; }
@@ -120,6 +142,60 @@
 
   .filter-row { display: flex; gap: 8px; padding: 0 12px 4px; max-width: 1100px; margin: 0 auto; }
   .filter-row select { flex: 1; padding: 10px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 13px; background: #fff; }
+
+  /* CHALLENGE MODAL */
+  #challengeModal .modal {
+    background: linear-gradient(160deg, #1a1a1a 0%, #2c1a1a 60%, #3a2410 100%);
+    color: #f7e6c4;
+    border: 2px solid #c5a059;
+    max-width: 460px;
+  }
+  #challengeModal h2 {
+    color: #ffd97a; letter-spacing: 1.5px; font-size: 20px;
+    text-shadow: 0 2px 10px rgba(212,160,23,0.55);
+  }
+  #challengeModal .challenge-sub {
+    text-align: center; font-size: 12px; color: #f0d9b5; font-style: italic; margin-bottom: 10px;
+  }
+  #challengeModal .c-panel {
+    background: rgba(0,0,0,0.35); border: 1px solid rgba(197,160,89,0.55);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; text-align: left;
+  }
+  #challengeModal .c-panel h4 {
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: #1a1a1a; background: linear-gradient(90deg, #ffd97a, #c5a059);
+    display: inline-block; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px;
+  }
+  #challengeModal .c-steps { list-style: none; counter-reset: cstep; }
+  #challengeModal .c-steps li {
+    font-size: 11.5px; line-height: 1.5; color: #f7e6c4;
+    display: flex; gap: 8px; margin-bottom: 6px;
+  }
+  #challengeModal .c-steps li::before {
+    counter-increment: cstep; content: counter(cstep);
+    flex: 0 0 18px; height: 18px; border-radius: 50%;
+    background: #c5a059; color: #1a1a1a; font-weight: 700; font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #challengeModal .c-steps strong { color: #ffd97a; }
+  #challengeModal .prize-row { display: flex; gap: 8px; margin-top: 4px; }
+  #challengeModal .prize-box {
+    flex: 1; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(197,160,89,0.5); border-radius: 8px;
+    padding: 8px 4px; text-align: center;
+  }
+  #challengeModal .prize-box .emoji { font-size: 18px; }
+  #challengeModal .prize-box .rank { font-size: 9px; letter-spacing: 1px; color: #d4a017; font-weight: 700; margin: 2px 0; }
+  #challengeModal .prize-box .what { font-size: 10px; color: #f7e6c4; line-height: 1.3; }
+  #challengeModal .c-duration {
+    margin-top: 8px; font-size: 11px; color: #f7e6c4; text-align: center;
+    background: rgba(0,0,0,0.3); border-radius: 8px; padding: 8px;
+  }
+  #challengeModal .c-duration strong { color: #ffd97a; }
+  #challengeModal .c-note {
+    font-size: 10.5px; color: #f0d9b5; line-height: 1.5; text-align: center; margin: 6px 0 10px;
+  }
+  #challengeModal .c-note a { color: #ffd97a; }
 </style>
 </head>
 <body>
@@ -133,9 +209,9 @@
 
 <div class="controls">
   <div style="display:flex; gap:8px; align-items:center;">
-  <input type="text" id="search" placeholder="Search products..." style="flex:1;">
-  <button onclick="askIfWeSell()" title="Ask if we sell this" style="padding:11px 14px; border:1.5px solid #c5a059; border-radius:8px; background:#1a1a1a; color:#e6cfa9; font-size:16px; cursor:pointer;">📷</button>
-</div>
+    <input type="text" id="search" placeholder="Search products..." style="flex:1;">
+    <button onclick="askIfWeSell()" title="Ask if we sell this" style="padding:11px 14px; border:1.5px solid #c5a059; border-radius:8px; background:#1a1a1a; color:#e6cfa9; font-size:16px; cursor:pointer;">📷</button>
+  </div>
   <div class="filter-row">
     <select id="category">
       <option value="all">All Categories</option>
@@ -226,8 +302,14 @@
   <div style="margin-top:8px;">© D'ROSE AURA SCENTS AND OPTIQUES</div>
 </div>
 
+<!-- FLOATING CHALLENGE ICON -->
+<button id="challengeFloat" onclick="openChallenge()" title="Add & Win Challenge" aria-label="Add and Win Challenge">
+  🎁<span class="badge">WIN</span>
+</button>
+
 <button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 
+<!-- CUSTOMER MODAL -->
 <div class="modal-overlay" id="customerModal">
   <div class="modal">
     <h2>Customer Details</h2>
@@ -243,6 +325,7 @@
   </div>
 </div>
 
+<!-- CART MODAL -->
 <div class="modal-overlay" id="cartModal">
   <div class="modal">
     <h2>🛒 Your Cart</h2>
@@ -252,6 +335,7 @@
   </div>
 </div>
 
+<!-- WISHLIST MODAL -->
 <div class="modal-overlay" id="wishlistModal">
   <div class="modal">
     <h2>❤️ Your Wishlist</h2>
@@ -260,6 +344,7 @@
   </div>
 </div>
 
+<!-- DETAIL MODAL -->
 <div class="modal-overlay" id="detailModal">
   <div class="modal">
     <h2 id="detailName">Product</h2>
@@ -274,6 +359,7 @@
   </div>
 </div>
 
+<!-- CHECKOUT MODAL -->
 <div class="modal-overlay" id="checkoutModal">
   <div class="modal">
     <h2>Checkout & Payment</h2>
@@ -314,6 +400,7 @@
   </div>
 </div>
 
+<!-- CAMERA MODAL -->
 <div class="modal-overlay" id="cameraModal">
   <div class="modal">
     <h2>📷 Send us a photo</h2>
@@ -325,6 +412,63 @@
     </p>
     <button class="whatsapp-btn" onclick="sendCameraToWhatsApp()">Continue to WhatsApp</button>
     <button class="close-btn" onclick="closeCamera()">Cancel</button>
+  </div>
+</div>
+
+<!-- CHALLENGE MODAL -->
+<div class="modal-overlay" id="challengeModal">
+  <div class="modal">
+    <h2>🏆 ADD &amp; WIN CHALLENGE</h2>
+    <p class="challenge-sub">Let's have some fun! 😎❤️</p>
+    <p style="font-size:12px; text-align:center; color:#f0d9b5; margin-bottom:10px; line-height:1.5;">
+      We are giving out <strong style="color:#ffd97a;">FREE GIFTS</strong> and all you have to do is help us grow our beautiful community!
+    </p>
+
+    <div class="c-panel">
+      <h4>How to Participate?</h4>
+      <ol class="c-steps">
+        <li>Send me a private DM stating <strong>"I WANT TO PARTICIPATE!"</strong></li>
+        <li>Registration is open from now till <strong>2nd JANUARY 2027</strong>.</li>
+        <li>I'll explain the dos and don'ts of the challenge to all registered participants.</li>
+        <li>Once the challenge begins, start adding people directly to our official <strong>D'ROSE AURA</strong> WhatsApp community using the Add Members feature.</li>
+        <li>At the end, I'll count the number of people each participant has added.</li>
+      </ol>
+    </div>
+
+    <div class="c-panel">
+      <h4>The Prizes 🎁</h4>
+      <div class="prize-row">
+        <div class="prize-box">
+          <div class="emoji">🏆</div>
+          <div class="rank">1ST PLACE</div>
+          <div class="what">A perfume + a pair of glasses.</div>
+        </div>
+        <div class="prize-box">
+          <div class="emoji">🥈</div>
+          <div class="rank">2ND PLACE</div>
+          <div class="what">A perfume.</div>
+        </div>
+        <div class="prize-box">
+          <div class="emoji">🥉</div>
+          <div class="rank">3RD PLACE</div>
+          <div class="what">A pair of glasses.</div>
+        </div>
+      </div>
+      <div class="c-duration">
+        ⏱ <strong>24-HOUR CHALLENGE!</strong><br>
+        Starts: <strong>3rd January 2027</strong> • Ends: <strong>4th January 2027</strong> (after 24 hours)
+      </div>
+    </div>
+
+    <p class="c-note">
+      📢 <strong>You MUST be a member</strong> of the official D'ROSE AURA WhatsApp community to participate!<br>
+      <a href="https://chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT" target="_blank">chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT</a><br>
+      Only registered participants will qualify. Are you readyyyyy? Because somebody is going home with <strong>D'ROSE godies!</strong> 🌹✨
+    </p>
+
+    <button class="whatsapp-btn" onclick="registerChallenge()">💬 Register via WhatsApp</button>
+    <a href="https://chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT" target="_blank" style="display:block; text-align:center; background:#e6cfa9; color:#1a1a1a; padding:10px; border-radius:8px; font-weight:700; font-size:13px; text-decoration:none; margin-bottom:8px;">👥 Join Community First</a>
+    <button class="close-btn" onclick="closeChallenge()">Close</button>
   </div>
 </div>
 
@@ -721,6 +865,19 @@ function sendCameraToWhatsApp() {
   msg += "%0A%0A(I'm sending a photo of the product now.)";
   window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
   closeCamera();
+}
+
+// 🎁 Challenge floating icon
+function openChallenge() {
+  document.getElementById("challengeModal").classList.add("active");
+}
+function closeChallenge() {
+  document.getElementById("challengeModal").classList.remove("active");
+}
+function registerChallenge() {
+  const phone = "2348074602821";
+  const msg = "I WANT TO PARTICIPATE! (D'ROSE AURA ADD & WIN CHALLENGE)";
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 function updateReviewTime() {
