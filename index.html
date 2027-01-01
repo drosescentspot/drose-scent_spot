@@ -17,181 +17,227 @@
     background-attachment: fixed;
     background-repeat: no-repeat;
   }
-  header { 
-    background: rgba(253, 248, 242, 0.92); 
-    color: #1a1a1a; 
-    padding: 16px 12px 12px; 
-    text-align: center; 
-    border-bottom: 2px solid #c5a059;
-    backdrop-filter: blur(4px);
-  }
-  header img { max-width: 220px; width: 70%; height: auto; border-radius: 10px; margin-bottom: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
-  header h1 { font-size: 17px; letter-spacing: 2px; font-weight: 700; color: #111; }
-  header p { font-size: 10px; color: #8a6d3b; letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
+  header { background: rgba(253,248,242,.92); color:#1a1a1a; padding:16px 12px 12px; text-align:center; border-bottom:2px solid #c5a059; backdrop-filter:blur(4px); }
+  header img { max-width:220px; width:70%; height:auto; border-radius:10px; margin-bottom:6px; box-shadow:0 4px 14px rgba(0,0,0,.12); }
+  header h1 { font-size:17px; letter-spacing:2px; font-weight:700; color:#111; }
+  header p { font-size:10px; color:#8a6d3b; letter-spacing:2px; text-transform:uppercase; margin-top:3px; }
 
-  .newyear-banner {
-    background: linear-gradient(90deg, #1a1a1a 0%, #3a2410 50%, #1a1a1a 100%);
-    color: #ffd97a;
-    text-align: center;
-    padding: 12px 14px;
-    border-bottom: 2px solid #c5a059;
-    position: relative;
+  /* ===== NEW YEAR POPUP ===== */
+  #nyPopup {
+    position: fixed; inset: 0; z-index: 9999;
+    display: none; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 40%, rgba(40,20,0,0.92), rgba(0,0,0,0.97));
+    padding: 16px;
     overflow: hidden;
-    display: none;
   }
-  .newyear-banner.show { display: block; }
-  .newyear-banner::before {
-    content: "";
+  #nyPopup.show { display: flex; animation: nyFadeIn .6s ease; }
+  @keyframes nyFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Flash / lightning */
+  #nyPopup .flash {
     position: absolute; inset: 0;
-    background: radial-gradient(circle at 20% 50%, rgba(212,160,23,0.35), transparent 55%),
-                radial-gradient(circle at 80% 50%, rgba(180,30,50,0.3), transparent 55%);
+    background: radial-gradient(circle at 30% 30%, rgba(255,217,122,0.55), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(212,160,23,0.45), transparent 60%);
+    opacity: 0; pointer-events: none;
+    animation: flashAnim 2.8s infinite;
+  }
+  @keyframes flashAnim {
+    0%, 88%, 100% { opacity: 0; }
+    90% { opacity: .9; }
+    92% { opacity: 0; }
+    94% { opacity: .6; }
+    96% { opacity: 0; }
+  }
+
+  .ny-card {
+    position: relative; z-index: 3;
+    background: linear-gradient(160deg, #1a1a1a 0%, #2c1a1a 55%, #3a2410 100%);
+    border: 2px solid #c5a059;
+    border-radius: 18px;
+    padding: 24px 18px 18px;
+    max-width: 420px; width: 100%;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(212,160,23,0.55), 0 20px 60px rgba(0,0,0,0.8);
+    animation: nyCardIn .7s cubic-bezier(.2,1.3,.4,1);
+  }
+  @keyframes nyCardIn { from { transform: scale(.7) translateY(30px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+
+  .ny-title {
+    font-size: 26px; font-weight: 900; letter-spacing: 2px;
+    color: #ffd97a;
+    text-shadow: 0 0 12px #ffd97a, 0 0 26px #d4a017, 0 0 40px #b8860b;
+    margin-bottom: 6px;
+    animation: glowPulse 1.6s infinite alternate;
+  }
+  @keyframes glowPulse {
+    from { text-shadow: 0 0 10px #ffd97a, 0 0 22px #d4a017; }
+    to { text-shadow: 0 0 18px #fff2b0, 0 0 34px #ffd97a, 0 0 55px #d4a017; }
+  }
+  .ny-year {
+    font-size: 48px; font-weight: 900; letter-spacing: 4px;
+    background: linear-gradient(90deg, #ffd97a, #fff2b0, #d4a017, #ffd97a);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 2.4s linear infinite;
+    margin-bottom: 6px;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  .ny-msg {
+    font-size: 13px; color: #f0d9b5; line-height: 1.6;
+    margin: 8px 6px 14px;
+  }
+  .ny-msg strong { color: #fff; }
+
+  .ny-btn {
+    background: linear-gradient(135deg, #ffd97a, #d4a017);
+    color: #1a1a1a; font-weight: 800; font-size: 15px;
+    padding: 13px 20px; border-radius: 10px; border: none;
+    width: 100%; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(212,160,23,0.55);
+    animation: btnPulse 1.5s infinite;
+  }
+  @keyframes btnPulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  .ny-close {
+    position: absolute; top: 8px; right: 12px;
+    background: transparent; border: none; color: #ffd97a;
+    font-size: 22px; cursor: pointer; z-index: 5;
+  }
+
+  /* Floating emojis / fireworks */
+  .ny-float {
+    position: absolute; bottom: -40px; z-index: 2;
+    font-size: 22px; opacity: 0;
+    animation: floatUp linear infinite;
     pointer-events: none;
   }
-  .newyear-inner { position: relative; z-index: 1; }
-  .newyear-title { font-size: 16px; letter-spacing: 2px; font-weight: 800; color: #ffd97a; text-shadow: 0 0 12px rgba(212,160,23,0.75); margin-bottom: 4px; }
-  .newyear-sub { font-size: 11.5px; color: #f0d9b5; line-height: 1.5; }
-  .newyear-sub strong { color: #fff; }
-  .newyear-countdown { display: inline-block; margin-top: 6px; background: rgba(0,0,0,0.45); border: 1px solid #c5a059; border-radius: 20px; padding: 3px 12px; font-size: 10.5px; color: #ffd97a; font-weight: 600; letter-spacing: 0.5px; }
-  .newyear-close { position: absolute; top: 6px; right: 10px; z-index: 2; background: transparent; border: none; color: #ffd97a; font-size: 16px; cursor: pointer; opacity: 0.8; }
-  .newyear-close:hover { opacity: 1; }
-
-  .notice-bar { background: #1a1a1a; color: #e6cfa9; text-align: center; font-size: 11px; padding: 7px 10px; letter-spacing: 0.5px; }
-
-  .controls { padding: 12px; display: flex; flex-direction: column; gap: 8px; max-width: 1100px; margin: 0 auto; }
-  .controls input, .controls select { padding: 11px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 14px; background: rgba(255, 255, 255, 0.95); width: 100%; }
-  .count-text { font-size: 12px; color: #6b1f2a; font-weight: 600; padding: 0 12px; max-width: 1100px; margin: 0 auto; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 12px; max-width: 1100px; margin: 0 auto; }
-  .card { position: relative; background: rgba(255, 255, 255, 0.96); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); display: flex; flex-direction: column; border: 1px solid #efe4d6; }
-  .card .img { height: 120px; background: linear-gradient(135deg, #f7ead7, #e6cfa9); display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden; cursor: pointer; }
-  .card .img img { width: 100%; height: 100%; object-fit: cover; }
-  .card .wish-btn { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); z-index: 2; }
-  .card .wish-btn.active { background: #ffe0e6; }
-  .card .new-badge { position: absolute; top: 8px; left: 8px; background: #d4a017; color: #111; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; z-index: 2; letter-spacing: 0.5px; }
-  .card .body { padding: 8px; flex: 1; display: flex; flex-direction: column; gap: 3px; }
-  .card h3 { font-size: 13px; color: #1a1a1a; text-transform: capitalize; line-height: 1.25; cursor: pointer; }
-  .card .cat { font-size: 10px; color: #a68b5b; text-transform: uppercase; letter-spacing: 1px; }
-  .card .price { font-weight: 700; color: #8a6d3b; margin-top: 2px; font-size: 14px; }
-  .card button.add-btn { margin-top: 6px; padding: 8px; border: none; border-radius: 8px; background: #1a1a1a; color: #e6cfa9; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .card button.add-btn:active { transform: scale(.97); }
-  .card button.add-btn.added { background: #2e7d32; color: #fff; }
-  .card .remove-link { text-align: center; font-size: 11px; color: #d9534f; cursor: pointer; margin-top: 3px; text-decoration: underline; }
-
-  .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-top: 2px solid #c5a059; z-index: 10; gap: 6px; }
-  .cart-bar .left-btns { display: flex; gap: 6px; }
-  .cart-btn, .wish-bar-btn, .track-btn { background: #e6cfa9; color: #1a1a1a; border: none; padding: 9px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
-  .cart-bar .whatsapp-order-btn { background: #25d366; border: none; color: #fff; padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
-
-  .about-box { max-width: 900px; margin: 20px auto 10px; padding: 16px; text-align: center; background: rgba(255, 255, 255, 0.7); border-top: 2px solid #c5a059; border-bottom: 2px solid #c5a059; border-radius: 10px; }
-  .about-box h2 { font-size: 15px; letter-spacing: 2px; color: #6b1f2a; margin-bottom: 8px; }
-  .about-box p { font-size: 12px; color: #4a3f2f; line-height: 1.6; }
-  .reviews-box { max-width: 1000px; margin: 10px auto; padding: 16px; }
-  .reviews-box h2 { font-size: 15px; letter-spacing: 1.5px; color: #6b1f2a; text-align: center; margin-bottom: 12px; }
-  .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-  .review-card { background: #fff; border-radius: 10px; padding: 12px; border: 1px solid #efe4d6; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
-  .review-card .stars { color: #d4a017; font-size: 14px; margin-bottom: 4px; }
-  .review-card p { font-size: 12px; color: #333; line-height: 1.5; margin-bottom: 6px; }
-  .review-card strong { font-size: 11px; color: #8a6d3b; }
-
-  .social-footer { text-align: center; padding: 14px 12px 80px; font-size: 12px; color: #8a6d3b; }
-  .social-links { display: flex; justify-content: center; gap: 14px; margin: 10px 0; flex-wrap: wrap; }
-  .social-links a, .share-btn { text-decoration: none; color: #fff; background: #1a1a1a; padding: 9px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; }
-  .social-links a:hover, .share-btn:hover { background: #6b1f2a; }
-  .hours-text { font-size: 11px; margin-top: 6px; }
-
-  #backTop {
-    position: fixed; bottom: 76px; right: 16px; width: 46px; height: 46px;
-    border-radius: 50%; border: 1.5px solid #c5a059;
-    background: linear-gradient(135deg, #1a1a1a, #3a2a1a); color: #e6cfa9;
-    font-size: 20px; display: none; align-items: center; justify-content: center;
-    cursor: pointer; z-index: 20;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.35), 0 0 10px rgba(197,160,89,0.4);
-    transition: transform .2s ease, box-shadow .2s ease;
-  }
-  #backTop:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 16px rgba(197,160,89,0.65); }
-
-  #challengeFloat {
-    position: fixed; bottom: 76px; left: 16px; width: 56px; height: 56px;
-    border-radius: 50%; border: 2px solid #ffd97a;
-    background: linear-gradient(135deg, #1a1a1a, #3a2410);
-    color: #ffd97a; font-size: 26px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; z-index: 25;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 18px rgba(212,160,23,0.65);
-    animation: floatPulse 2s infinite ease-in-out;
-  }
-  @keyframes floatPulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 16px rgba(212,160,23,0.55); }
-    50% { transform: scale(1.08); box-shadow: 0 8px 22px rgba(0,0,0,0.55), 0 0 26px rgba(212,160,23,0.9); }
-  }
-  #challengeFloat .badge {
-    position: absolute; top: -4px; right: -4px;
-    background: #d9534f; color: #fff; font-size: 9px; font-weight: 800;
-    padding: 2px 5px; border-radius: 10px; letter-spacing: 0.5px;
-    border: 1.5px solid #fff;
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg) scale(.7); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg) scale(1.3); opacity: 0; }
   }
 
-  .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 100; padding: 10px; }
-  .modal-overlay.active { display: flex; }
-  .modal { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; padding: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.35); max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; }
-  .modal h2 { font-size: 17px; color: #1a1a1a; margin-bottom: 8px; text-align: center; }
-  .modal input, .modal textarea { width: 100%; padding: 10px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 13px; margin-bottom: 8px; font-family: inherit; }
-  .modal textarea { resize: vertical; min-height: 55px; }
-  .modal .primary-btn { background: #1a1a1a; color: #e6cfa9; border: none; padding: 11px; border-radius: 8px; font-weight: 700; font-size: 14px; width: 100%; cursor: pointer; margin-bottom: 8px; }
-
-  .modal .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; gap: 6px; }
-  .modal .cart-item .name { font-size: 12px; flex: 1; text-transform: capitalize; line-height: 1.3; }
-  .modal .cart-item .qty-controls { display: flex; align-items: center; gap: 4px; }
-  .modal .cart-item .qty-controls button { width: 24px; height: 24px; border-radius: 5px; border: none; background: #1a1a1a; color: #fff; font-size: 14px; cursor: pointer; }
-  .modal .cart-item .qty-controls span { font-weight: 600; font-size: 13px; min-width: 16px; text-align: center; }
-  .modal .cart-item .remove { background: #d9534f; color: #fff; border: none; border-radius: 5px; padding: 5px 8px; font-size: 11px; cursor: pointer; }
-  .modal .cart-item .move-to-cart { background: #2e7d32; color: #fff; border: none; border-radius: 5px; padding: 5px 8px; font-size: 11px; cursor: pointer; }
-  .modal .clear-cart-btn { background: #f0f0f0; color: #d9534f; border: none; padding: 9px; border-radius: 8px; width: 100%; margin-top: 10px; font-weight: 600; font-size: 13px; cursor: pointer; }
-
-  .modal .items-list { background: #fdf8f2; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12px; color: #333; max-height: 85px; overflow-y: auto; text-transform: capitalize; }
-  .modal .items-list div { display: flex; justify-content: space-between; margin-bottom: 3px; gap: 8px; }
-  .modal .total { font-size: 18px; font-weight: 700; color: #6b1f2a; text-align: center; margin-bottom: 4px; }
-  .modal .order-ref { font-size: 11px; color: #8a6d3b; text-align: center; margin-bottom: 8px; font-weight: 600; letter-spacing: 0.5px; }
-  .modal .method-box { margin-bottom: 8px; }
-  .modal .method-box label { display: block; font-weight: 600; font-size: 12px; margin-bottom: 4px; color: #1a1a1a; }
-  .modal .method-options { display: flex; gap: 8px; }
-  .modal .method-options label { flex: 1; display: flex; align-items: center; gap: 4px; padding: 8px; border: 1px solid #d9c7b2; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 12px; background: #fff; margin: 0; }
-  .modal .delivery-note { font-size: 11px; color: #555; margin-bottom: 8px; line-height: 1.4; background: #f9f9f9; padding: 8px; border-radius: 6px; display: none; }
-  .modal .delivery-note.show { display: block; }
-  .modal .bank-box { background: #fdf8f2; border: 1px solid #e6cfa9; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
-  .modal .bank-box p { font-size: 12px; margin-bottom: 4px; color: #1a1a1a; }
-  .modal .bank-box span { font-weight: 700; color: #6b1f2a; }
-  .modal .exact-warning { background: #fff3cd; border: 1px solid #ffc107; border-radius: 6px; padding: 8px; font-size: 11px; font-weight: 600; color: #856404; margin-bottom: 8px; text-align: center; }
-  .modal .instruction { font-size: 11px; color: #555; margin-bottom: 10px; line-height: 1.4; }
-  .modal .instruction strong { color: #1a1a1a; }
-  .modal .whatsapp-btn { background: #25d366; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14px; width: 100%; cursor: pointer; margin-bottom: 6px; }
-  .modal .close-btn { background: #e0e0e0; color: #333; border: none; padding: 9px; border-radius: 8px; font-weight: 600; font-size: 13px; width: 100%; cursor: pointer; }
-
-  .filter-row { display: flex; gap: 8px; padding: 0 12px 4px; max-width: 1100px; margin: 0 auto; }
-  .filter-row select { flex: 1; padding: 10px; border: 1px solid #d9c7b2; border-radius: 8px; font-size: 13px; background: #fff; }
-
-  #challengeModal .modal {
-    background: linear-gradient(160deg, #1a1a1a 0%, #2c1a1a 60%, #3a2410 100%);
-    color: #f7e6c4;
-    border: 2px solid #c5a059;
-    max-width: 460px;
+  /* Confetti */
+  .ny-confetti {
+    position: absolute; top: -10px; z-index: 1;
+    width: 8px; height: 14px; opacity: .9;
+    animation: confettiFall linear infinite;
   }
-  #challengeModal h2 { color: #ffd97a; letter-spacing: 1.5px; font-size: 20px; text-shadow: 0 2px 10px rgba(212,160,23,0.55); }
-  #challengeModal .challenge-sub { text-align: center; font-size: 12px; color: #f0d9b5; font-style: italic; margin-bottom: 10px; }
-  #challengeModal .c-panel { background: rgba(0,0,0,0.35); border: 1px solid rgba(197,160,89,0.55); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; text-align: left; }
-  #challengeModal .c-panel h4 { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #1a1a1a; background: linear-gradient(90deg, #ffd97a, #c5a059); display: inline-block; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; }
-  #challengeModal .c-steps { list-style: none; counter-reset: cstep; }
-  #challengeModal .c-steps li { font-size: 11.5px; line-height: 1.5; color: #f7e6c4; display: flex; gap: 8px; margin-bottom: 6px; }
-  #challengeModal .c-steps li::before { counter-increment: cstep; content: counter(cstep); flex: 0 0 18px; height: 18px; border-radius: 50%; background: #c5a059; color: #1a1a1a; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; }
-  #challengeModal .c-steps strong { color: #ffd97a; }
-  #challengeModal .prize-row { display: flex; gap: 8px; margin-top: 4px; }
-  #challengeModal .prize-box { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(197,160,89,0.5); border-radius: 8px; padding: 8px 4px; text-align: center; }
-  #challengeModal .prize-box .emoji { font-size: 18px; }
-  #challengeModal .prize-box .rank { font-size: 9px; letter-spacing: 1px; color: #d4a017; font-weight: 700; margin: 2px 0; }
-  #challengeModal .prize-box .what { font-size: 10px; color: #f7e6c4; line-height: 1.3; }
-  #challengeModal .c-duration { margin-top: 8px; font-size: 11px; color: #f7e6c4; text-align: center; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 8px; }
-  #challengeModal .c-duration strong { color: #ffd97a; }
-  #challengeModal .c-note { font-size: 10.5px; color: #f0d9b5; line-height: 1.5; text-align: center; margin: 6px 0 10px; }
-  #challengeModal .c-note a { color: #ffd97a; }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: .8; }
+  }
+
+  /* Stars twinkle */
+  .ny-star {
+    position: absolute; z-index: 1; color: #fff2b0;
+    font-size: 12px; opacity: .2;
+    animation: twinkle 1.5s infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: .15; transform: scale(.8); } to { opacity: 1; transform: scale(1.2); } }
+
+  .notice-bar { background:#1a1a1a; color:#e6cfa9; text-align:center; font-size:11px; padding:7px 10px; letter-spacing:.5px; }
+  .controls { padding:12px; display:flex; flex-direction:column; gap:8px; max-width:1100px; margin:0 auto; }
+  .controls input, .controls select { padding:11px; border:1px solid #d9c7b2; border-radius:8px; font-size:14px; background:rgba(255,255,255,.95); width:100%; }
+  .count-text { font-size:12px; color:#6b1f2a; font-weight:600; padding:0 12px; max-width:1100px; margin:0 auto; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; padding:12px; max-width:1100px; margin:0 auto; }
+  .card { position:relative; background:rgba(255,255,255,.96); border-radius:12px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.08); display:flex; flex-direction:column; border:1px solid #efe4d6; }
+  .card .img { height:120px; background:linear-gradient(135deg,#f7ead7,#e6cfa9); display:flex; align-items:center; justify-content:center; font-size:30px; overflow:hidden; cursor:pointer; }
+  .card .img img { width:100%; height:100%; object-fit:cover; }
+  .card .wish-btn { position:absolute; top:8px; right:8px; width:32px; height:32px; border-radius:50%; border:none; background:rgba(255,255,255,.92); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.15); z-index:2; }
+  .card .wish-btn.active { background:#ffe0e6; }
+  .card .new-badge { position:absolute; top:8px; left:8px; background:#d4a017; color:#111; font-size:10px; font-weight:700; padding:3px 7px; border-radius:6px; z-index:2; }
+  .card .body { padding:8px; flex:1; display:flex; flex-direction:column; gap:3px; }
+  .card h3 { font-size:13px; color:#1a1a1a; text-transform:capitalize; line-height:1.25; cursor:pointer; }
+  .card .cat { font-size:10px; color:#a68b5b; text-transform:uppercase; letter-spacing:1px; }
+  .card .price { font-weight:700; color:#8a6d3b; margin-top:2px; font-size:14px; }
+  .card button.add-btn { margin-top:6px; padding:8px; border:none; border-radius:8px; background:#1a1a1a; color:#e6cfa9; font-size:12px; font-weight:600; cursor:pointer; }
+  .card button.add-btn.added { background:#2e7d32; color:#fff; }
+  .card .remove-link { text-align:center; font-size:11px; color:#d9534f; cursor:pointer; margin-top:3px; text-decoration:underline; }
+
+  .cart-bar { position:fixed; bottom:0; left:0; right:0; background:#1a1a1a; color:#fff; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; font-size:13px; border-top:2px solid #c5a059; z-index:10; gap:6px; }
+  .cart-bar .left-btns { display:flex; gap:6px; }
+  .cart-btn, .wish-bar-btn, .track-btn { background:#e6cfa9; color:#1a1a1a; border:none; padding:9px 10px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer; }
+  .cart-bar .whatsapp-order-btn { background:#25d366; border:none; color:#fff; padding:10px 12px; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer; }
+
+  .about-box { max-width:900px; margin:20px auto 10px; padding:16px; text-align:center; background:rgba(255,255,255,.7); border-top:2px solid #c5a059; border-bottom:2px solid #c5a059; border-radius:10px; }
+  .about-box h2 { font-size:15px; letter-spacing:2px; color:#6b1f2a; margin-bottom:8px; }
+  .about-box p { font-size:12px; color:#4a3f2f; line-height:1.6; }
+  .reviews-box { max-width:1000px; margin:10px auto; padding:16px; }
+  .reviews-box h2 { font-size:15px; letter-spacing:1.5px; color:#6b1f2a; text-align:center; margin-bottom:12px; }
+  .review-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .review-card { background:#fff; border-radius:10px; padding:12px; border:1px solid #efe4d6; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+  .review-card .stars { color:#d4a017; font-size:14px; margin-bottom:4px; }
+  .review-card p { font-size:12px; color:#333; line-height:1.5; margin-bottom:6px; }
+  .review-card strong { font-size:11px; color:#8a6d3b; }
+
+  .social-footer { text-align:center; padding:14px 12px 80px; font-size:12px; color:#8a6d3b; }
+  .social-links { display:flex; justify-content:center; gap:14px; margin:10px 0; flex-wrap:wrap; }
+  .social-links a, .share-btn { text-decoration:none; color:#fff; background:#1a1a1a; padding:9px 14px; border-radius:8px; font-size:12px; font-weight:600; border:none; cursor:pointer; }
+  .hours-text { font-size:11px; margin-top:6px; }
+
+  #backTop { position:fixed; bottom:76px; right:16px; width:46px; height:46px; border-radius:50%; border:1.5px solid #c5a059; background:linear-gradient(135deg,#1a1a1a,#3a2a1a); color:#e6cfa9; font-size:20px; display:none; align-items:center; justify-content:center; cursor:pointer; z-index:20; box-shadow:0 4px 14px rgba(0,0,0,.35), 0 0 10px rgba(197,160,89,.4); }
+  #challengeFloat { position:fixed; bottom:76px; left:16px; width:56px; height:56px; border-radius:50%; border:2px solid #ffd97a; background:linear-gradient(135deg,#1a1a1a,#3a2410); color:#ffd97a; font-size:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:25; box-shadow:0 6px 18px rgba(0,0,0,.45), 0 0 18px rgba(212,160,23,.65); animation:floatPulse 2s infinite ease-in-out; }
+  @keyframes floatPulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.08); } }
+  #challengeFloat .badge { position:absolute; top:-4px; right:-4px; background:#d9534f; color:#fff; font-size:9px; font-weight:800; padding:2px 5px; border-radius:10px; border:1.5px solid #fff; }
+
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.65); display:none; align-items:center; justify-content:center; z-index:100; padding:10px; }
+  .modal-overlay.active { display:flex; }
+  .modal { background:#fff; border-radius:14px; max-width:420px; width:100%; padding:16px; max-height:92vh; overflow-y:auto; display:flex; flex-direction:column; }
+  .modal h2 { font-size:17px; margin-bottom:8px; text-align:center; }
+  .modal input, .modal textarea { width:100%; padding:10px; border:1px solid #d9c7b2; border-radius:8px; font-size:13px; margin-bottom:8px; font-family:inherit; }
+  .modal textarea { min-height:55px; }
+  .modal .primary-btn { background:#1a1a1a; color:#e6cfa9; border:none; padding:11px; border-radius:8px; font-weight:700; font-size:14px; width:100%; cursor:pointer; margin-bottom:8px; }
+
+  .modal .cart-item { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #eee; gap:6px; }
+  .modal .cart-item .name { font-size:12px; flex:1; text-transform:capitalize; line-height:1.3; }
+  .modal .cart-item .qty-controls { display:flex; align-items:center; gap:4px; }
+  .modal .cart-item .qty-controls button { width:24px; height:24px; border-radius:5px; border:none; background:#1a1a1a; color:#fff; font-size:14px; cursor:pointer; }
+  .modal .cart-item .qty-controls span { font-weight:600; font-size:13px; min-width:16px; text-align:center; }
+  .modal .cart-item .remove { background:#d9534f; color:#fff; border:none; border-radius:5px; padding:5px 8px; font-size:11px; cursor:pointer; }
+  .modal .cart-item .move-to-cart { background:#2e7d32; color:#fff; border:none; border-radius:5px; padding:5px 8px; font-size:11px; cursor:pointer; }
+  .modal .clear-cart-btn { background:#f0f0f0; color:#d9534f; border:none; padding:9px; border-radius:8px; width:100%; margin-top:10px; font-weight:600; font-size:13px; cursor:pointer; }
+
+  .modal .items-list { background:#fdf8f2; border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:12px; color:#333; max-height:85px; overflow-y:auto; text-transform:capitalize; }
+  .modal .items-list div { display:flex; justify-content:space-between; margin-bottom:3px; gap:8px; }
+  .modal .total { font-size:18px; font-weight:700; color:#6b1f2a; text-align:center; margin-bottom:4px; }
+  .modal .order-ref { font-size:11px; color:#8a6d3b; text-align:center; margin-bottom:8px; font-weight:600; }
+  .modal .method-box { margin-bottom:8px; }
+  .modal .method-box label { display:block; font-weight:600; font-size:12px; margin-bottom:4px; }
+  .modal .method-options { display:flex; gap:8px; }
+  .modal .method-options label { flex:1; display:flex; align-items:center; gap:4px; padding:8px; border:1px solid #d9c7b2; border-radius:8px; cursor:pointer; font-weight:500; font-size:12px; background:#fff; margin:0; }
+  .modal .delivery-note { font-size:11px; color:#555; margin-bottom:8px; line-height:1.4; background:#f9f9f9; padding:8px; border-radius:6px; display:none; }
+  .modal .delivery-note.show { display:block; }
+  .modal .bank-box { background:#fdf8f2; border:1px solid #e6cfa9; border-radius:8px; padding:10px; margin-bottom:8px; }
+  .modal .bank-box p { font-size:12px; margin-bottom:4px; }
+  .modal .bank-box span { font-weight:700; color:#6b1f2a; }
+  .modal .exact-warning { background:#fff3cd; border:1px solid #ffc107; border-radius:6px; padding:8px; font-size:11px; font-weight:600; color:#856404; margin-bottom:8px; text-align:center; }
+  .modal .instruction { font-size:11px; color:#555; margin-bottom:10px; line-height:1.4; }
+  .modal .whatsapp-btn { background:#25d366; color:#fff; border:none; padding:12px; border-radius:8px; font-weight:700; font-size:14px; width:100%; cursor:pointer; margin-bottom:6px; }
+  .modal .close-btn { background:#e0e0e0; color:#333; border:none; padding:9px; border-radius:8px; font-weight:600; font-size:13px; width:100%; cursor:pointer; }
+
+  .filter-row { display:flex; gap:8px; padding:0 12px 4px; max-width:1100px; margin:0 auto; }
+  .filter-row select { flex:1; padding:10px; border:1px solid #d9c7b2; border-radius:8px; font-size:13px; background:#fff; }
+
+  #challengeModal .modal { background:linear-gradient(160deg,#1a1a1a 0%,#2c1a1a 60%,#3a2410 100%); color:#f7e6c4; border:2px solid #c5a059; max-width:460px; }
+  #challengeModal h2 { color:#ffd97a; font-size:20px; }
+  #challengeModal .c-panel { background:rgba(0,0,0,.35); border:1px solid rgba(197,160,89,.55); border-radius:10px; padding:10px 12px; margin-bottom:10px; text-align:left; }
+  #challengeModal .c-panel h4 { font-size:11px; color:#1a1a1a; background:linear-gradient(90deg,#ffd97a,#c5a059); display:inline-block; padding:4px 10px; border-radius:20px; margin-bottom:8px; }
+  #challengeModal .c-steps { list-style:none; counter-reset:cstep; }
+  #challengeModal .c-steps li { font-size:11.5px; line-height:1.5; color:#f7e6c4; display:flex; gap:8px; margin-bottom:6px; }
+  #challengeModal .c-steps li::before { counter-increment:cstep; content:counter(cstep); flex:0 0 18px; height:18px; border-radius:50%; background:#c5a059; color:#1a1a1a; font-weight:700; font-size:11px; display:flex; align-items:center; justify-content:center; }
+  #challengeModal .prize-row { display:flex; gap:8px; }
+  #challengeModal .prize-box { flex:1; background:rgba(255,255,255,.06); border:1px solid rgba(197,160,89,.5); border-radius:8px; padding:8px 4px; text-align:center; }
+  #challengeModal .prize-box .emoji { font-size:18px; }
+  #challengeModal .prize-box .rank { font-size:9px; color:#d4a017; font-weight:700; }
+  #challengeModal .prize-box .what { font-size:10px; color:#f7e6c4; }
+  #challengeModal .c-duration { margin-top:8px; font-size:11px; text-align:center; background:rgba(0,0,0,.3); border-radius:8px; padding:8px; }
+  #challengeModal .c-duration strong { color:#ffd97a; }
+  #challengeModal .c-note { font-size:10.5px; color:#f0d9b5; text-align:center; margin:6px 0 10px; }
 </style>
 </head>
 <body>
@@ -201,12 +247,18 @@
   <p>SCENTS AND OPTIQUES • SEE THE AURA</p>
 </header>
 
-<div class="newyear-banner" id="newYearBanner">
-  <button class="newyear-close" onclick="hideNewYearBanner()" aria-label="Close banner">✕</button>
-  <div class="newyear-inner">
-    <div class="newyear-title">🎉 HAPPY NEW YEAR 2027 🎆</div>
-    <div class="newyear-sub">Thank you for being part of the <strong>D'ROSE AURA</strong> family. Wishing you a year of elegance, success and sweet-smelling moments! 🌹✨</div>
-    <div class="newyear-countdown" id="newYearCountdown">⏳ Ends in: --d --h --m</div>
+<!-- NEW YEAR POPUP -->
+<div id="nyPopup">
+  <div class="flash"></div>
+  <div class="ny-card">
+    <button class="ny-close" onclick="closeNY()" aria-label="Close">✕</button>
+    <div class="ny-title">HAPPY NEW YEAR</div>
+    <div class="ny-year">2027</div>
+    <div class="ny-msg">
+      🎉 Thank you for being part of the <strong>D'ROSE AURA</strong> family.<br>
+      Wishing you a year of elegance, success and sweet-smelling moments! 🌹✨
+    </div>
+    <button class="ny-btn" onclick="closeNY()">🎁 Shop Now</button>
   </div>
 </div>
 
@@ -242,7 +294,6 @@
 </div>
 
 <div class="count-text" id="productCount"></div>
-
 <div class="grid" id="grid"></div>
 
 <div class="about-box">
@@ -254,46 +305,14 @@
   <h2>WHAT CUSTOMERS SAY</h2>
   <div id="reviewUpdated" style="text-align:center; font-size:11px; color:#8a6d3b; margin-bottom:10px;">Updated --:--</div>
   <div class="review-grid">
-    <div class="review-card">
-      <div class="stars">★★★★★</div>
-      <p>"The perfume smells so good and lasted all day. Delivery was fast too!"</p>
-      <strong>— Blessing, Lagos</strong>
-    </div>
-    <div class="review-card">
-      <div class="stars">★★★★★</div>
-      <p>"Ordered body spray and deodorant. Original products and great customer service on WhatsApp."</p>
-      <strong>— Tunde, Ibadan</strong>
-    </div>
-    <div class="review-card">
-      <div class="stars">★★★★★</div>
-      <p>"Love my new eyewear! D'ROSE AURA never disappoints. Highly recommended."</p>
-      <strong>— Amina, Abuja</strong>
-    </div>
-    <div class="review-card">
-      <div class="stars">★★★★★</div>
-      <p>"Fast delivery and the scent is still strong after hours. Will definitely order again!"</p>
-      <strong>— Chidi, Enugu</strong>
-    </div>
-    <div class="review-card">
-      <div class="stars">★★★★★</div>
-      <p>"The body mist is so refreshing and lasts long. Packaging was neat and sealed."</p>
-      <strong>— Funke, Ibadan</strong>
-    </div>
-    <div class="review-card">
-      <div class="stars">★★★★★</div>
-      <p>"Customer service on WhatsApp is top-notch. They helped me pick the perfect perfume."</p>
-      <strong>— Musa, Abuja</strong>
-    </div>
-    <div class="review-card">
-      <div class="stars">★★★★★</div>
-      <p>"Original products at fair prices. My go-to store for gifts and personal use."</p>
-      <strong>— Ngozi, Port Harcourt</strong>
-    </div>
-    <div class="review-card">
-      <div class="stars">★★★★★</div>
-      <p>"I bought the body spray and roll-on — both are amazing. Highly recommend D'ROSE AURA!"</p>
-      <strong>— Kemi, Lagos</strong>
-    </div>
+    <div class="review-card"><div class="stars">★★★★★</div><p>"The perfume smells so good and lasted all day. Delivery was fast too!"</p><strong>— Blessing, Lagos</strong></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p>"Ordered body spray and deodorant. Original products and great customer service on WhatsApp."</p><strong>— Tunde, Ibadan</strong></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p>"Love my new eyewear! D'ROSE AURA never disappoints. Highly recommended."</p><strong>— Amina, Abuja</strong></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p>"Fast delivery and the scent is still strong after hours. Will definitely order again!"</p><strong>— Chidi, Enugu</strong></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p>"The body mist is so refreshing and lasts long. Packaging was neat and sealed."</p><strong>— Funke, Ibadan</strong></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p>"Customer service on WhatsApp is top-notch. They helped me pick the perfect perfume."</p><strong>— Musa, Abuja</strong></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p>"Original products at fair prices. My go-to store for gifts and personal use."</p><strong>— Ngozi, Port Harcourt</strong></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p>"I bought the body spray and roll-on — both are amazing. Highly recommend D'ROSE AURA!"</p><strong>— Kemi, Lagos</strong></div>
   </div>
 </div>
 
@@ -316,252 +335,181 @@
   <button class="whatsapp-order-btn" onclick="openCustomerDetails()">💬 Order on WhatsApp</button>
 </div>
 
-<button id="challengeFloat" onclick="openChallenge()" title="Add & Win Challenge" aria-label="Add and Win Challenge">
-  🎁<span class="badge">WIN</span>
-</button>
+<button id="challengeFloat" onclick="openChallenge()">🎁<span class="badge">WIN</span></button>
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div class="modal-overlay" id="customerModal"><div class="modal">
+  <h2>Customer Details</h2>
+  <input type="text" id="custName" placeholder="Full Name">
+  <input type="tel" id="custPhone" placeholder="Phone Number">
+  <input type="email" id="custEmail" placeholder="Email Address">
+  <input type="tel" id="custWhatsapp" placeholder="WhatsApp Number">
+  <textarea id="custAddress" placeholder="Delivery Address"></textarea>
+  <input type="text" id="custState" placeholder="State">
+  <input type="text" id="custRegion" placeholder="Region / Area / City">
+  <button class="primary-btn" onclick="saveCustomerDetails()">Continue to Payment</button>
+  <button class="close-btn" onclick="closeCustomerDetails()">Cancel</button>
+</div></div>
 
-<div class="modal-overlay" id="customerModal">
-  <div class="modal">
-    <h2>Customer Details</h2>
-    <input type="text" id="custName" placeholder="Full Name">
-    <input type="tel" id="custPhone" placeholder="Phone Number">
-    <input type="email" id="custEmail" placeholder="Email Address">
-    <input type="tel" id="custWhatsapp" placeholder="WhatsApp Number">
-    <textarea id="custAddress" placeholder="Delivery Address"></textarea>
-    <input type="text" id="custState" placeholder="State">
-    <input type="text" id="custRegion" placeholder="Region / Area / City">
-    <button class="primary-btn" onclick="saveCustomerDetails()">Continue to Payment</button>
-    <button class="close-btn" onclick="closeCustomerDetails()">Cancel</button>
+<div class="modal-overlay" id="cartModal"><div class="modal">
+  <h2>🛒 Your Cart</h2>
+  <div id="cartItemsContainer"></div>
+  <button class="clear-cart-btn" onclick="clearCart()">Clear Entire Cart</button>
+  <button class="close-btn" style="margin-top:8px;" onclick="closeCart()">Close</button>
+</div></div>
+
+<div class="modal-overlay" id="wishlistModal"><div class="modal">
+  <h2>❤️ Your Wishlist</h2>
+  <div id="wishItemsContainer"></div>
+  <button class="close-btn" style="margin-top:10px;" onclick="closeWishlist()">Close</button>
+</div></div>
+
+<div class="modal-overlay" id="detailModal"><div class="modal">
+  <h2 id="detailName">Product</h2>
+  <div id="detailImgWrap" style="width:100%; height:220px; border-radius:10px; overflow:hidden; background:#f7ead7; margin-bottom:10px; display:flex; align-items:center; justify-content:center;">
+    <img id="detailImg" src="" alt="" style="width:100%; height:100%; object-fit:cover;">
   </div>
-</div>
+  <div id="detailCat" style="text-align:center; font-size:11px; letter-spacing:1px; color:#a68b5b; text-transform:uppercase; margin-bottom:4px;"></div>
+  <div id="detailPrice" style="text-align:center; font-size:20px; font-weight:700; color:#6b1f2a; margin-bottom:10px;"></div>
+  <p id="detailDesc" style="font-size:12.5px; color:#444; line-height:1.55; text-align:center; margin:0 4px 14px; background:#fdf8f2; padding:10px; border-radius:8px; border:1px solid #efe4d6;"></p>
+  <button class="primary-btn" id="detailAddBtn" onclick="detailAddToCart()">Add to Cart</button>
+  <button class="primary-btn" id="detailWishBtn" onclick="detailToggleWishlist()" style="background:#f3e6d0; color:#1a1a1a;">🤍 Add to Wishlist</button>
+  <button class="close-btn" onclick="closeDetail()">Close</button>
+</div></div>
 
-<div class="modal-overlay" id="cartModal">
-  <div class="modal">
-    <h2>🛒 Your Cart</h2>
-    <div id="cartItemsContainer"></div>
-    <button class="clear-cart-btn" onclick="clearCart()">Clear Entire Cart</button>
-    <button class="close-btn" style="margin-top:8px;" onclick="closeCart()">Close</button>
-  </div>
-</div>
-
-<div class="modal-overlay" id="wishlistModal">
-  <div class="modal">
-    <h2>❤️ Your Wishlist</h2>
-    <div id="wishItemsContainer"></div>
-    <button class="close-btn" style="margin-top:10px;" onclick="closeWishlist()">Close</button>
-  </div>
-</div>
-
-<div class="modal-overlay" id="detailModal">
-  <div class="modal">
-    <h2 id="detailName">Product</h2>
-    <div id="detailImgWrap" style="width:100%; height:220px; border-radius:10px; overflow:hidden; background:#f7ead7; margin-bottom:10px; display:flex; align-items:center; justify-content:center;">
-      <img id="detailImg" src="" alt="" style="width:100%; height:100%; object-fit:cover;">
+<div class="modal-overlay" id="checkoutModal"><div class="modal">
+  <h2>Checkout & Payment</h2>
+  <div class="items-list" id="modalItems"></div>
+  <div class="total" id="modalTotal">Total: ₦0</div>
+  <div class="order-ref" id="modalOrderRef"></div>
+  <div class="method-box">
+    <label>Choose Delivery Method:</label>
+    <div class="method-options">
+      <label><input type="radio" name="deliveryMethod" value="Pickup" checked onchange="updateMethod()"> <span>🏪 Pickup</span></label>
+      <label><input type="radio" name="deliveryMethod" value="Delivery" onchange="updateMethod()"> <span>🛵 Delivery</span></label>
     </div>
-    <div id="detailCat" style="text-align:center; font-size:11px; letter-spacing:1px; color:#a68b5b; text-transform:uppercase; margin-bottom:4px;"></div>
-    <div id="detailPrice" style="text-align:center; font-size:20px; font-weight:700; color:#6b1f2a; margin-bottom:10px;"></div>
-    <p id="detailDesc" style="font-size:12.5px; color:#444; line-height:1.55; text-align:center; margin:0 4px 14px; background:#fdf8f2; padding:10px; border-radius:8px; border:1px solid #efe4d6;"></p>
-    <button class="primary-btn" id="detailAddBtn" onclick="detailAddToCart()">Add to Cart</button>
-    <button class="primary-btn" id="detailWishBtn" onclick="detailToggleWishlist()" style="background:#f3e6d0; color:#1a1a1a;">🤍 Add to Wishlist</button>
-    <button class="close-btn" onclick="closeDetail()">Close</button>
   </div>
-</div>
+  <div class="delivery-note" id="deliveryNote">🛵 <strong>Delivery:</strong> Delivery fee will be discussed on WhatsApp.</div>
+  <div class="bank-box">
+    <p>Bank Name: <span>Palmpay</span></p>
+    <p>Account Name: <span>Adesina Grace Oluwaferanmi</span></p>
+    <p>Account Number: <span>8074602821</span></p>
+  </div>
+  <div class="exact-warning">⚠️ Please send the EXACT amount — not more, not less.</div>
+  <p class="instruction">
+    1. Transfer the <strong>exact total amount</strong> above to the Palmpay account.<br><br>
+    2. After payment, tap the green button below to open WhatsApp.<br><br>
+    3. Send your <strong>receipt</strong> and the <strong>items you bought</strong> to confirm your order.<br><br>
+    📦 <strong>You'll receive delivery updates on WhatsApp.</strong>
+  </p>
+  <button class="whatsapp-btn" onclick="orderWhatsApp()">Send Receipt & Order via WhatsApp</button>
+  <button class="close-btn" onclick="closeCheckout()">Cancel</button>
+</div></div>
 
-<div class="modal-overlay" id="checkoutModal">
-  <div class="modal">
-    <h2>Checkout & Payment</h2>
-    <div class="items-list" id="modalItems"></div>
-    <div class="total" id="modalTotal">Total: ₦0</div>
-    <div class="order-ref" id="modalOrderRef"></div>
-    <div class="method-box">
-      <label>Choose Delivery Method:</label>
-      <div class="method-options">
-        <label><input type="radio" name="deliveryMethod" value="Pickup" checked onchange="updateMethod()"> <span>🏪 Pickup</span></label>
-        <label><input type="radio" name="deliveryMethod" value="Delivery" onchange="updateMethod()"> <span>🛵 Delivery</span></label>
-      </div>
-    </div>
-    <div class="delivery-note" id="deliveryNote">🛵 <strong>Delivery:</strong> Delivery fee will be discussed on WhatsApp.</div>
-    <div class="bank-box">
-      <p>Bank Name: <span>Palmpay</span></p>
-      <p>Account Name: <span>Adesina Grace Oluwaferanmi</span></p>
-      <p>Account Number: <span>8074602821</span></p>
-    </div>
-    <div class="exact-warning">⚠️ Please send the EXACT amount — not more, not less.</div>
-    <p class="instruction">
-      1. Transfer the <strong>exact total amount</strong> above to the Palmpay account.<br><br>
-      2. After payment, tap the green button below to open WhatsApp.<br><br>
-      3. Send your <strong>receipt</strong> and the <strong>items you bought</strong> to confirm your order.<br><br>
-      📦 <strong>You'll receive delivery updates on WhatsApp.</strong>
-    </p>
-    <button class="whatsapp-btn" onclick="orderWhatsApp()">Send Receipt & Order via WhatsApp</button>
-    <button class="close-btn" onclick="closeCheckout()">Cancel</button>
+<div class="modal-overlay" id="cameraModal"><div class="modal">
+  <h2>📷 Send us a photo</h2>
+  <div style="width:100%; height:200px; border-radius:10px; overflow:hidden; background:#f7ead7; margin-bottom:10px; display:flex; align-items:center; justify-content:center;">
+    <img id="cameraPreview" src="" alt="" style="width:100%; height:100%; object-fit:cover; display:none;">
   </div>
-</div>
+  <p style="font-size:12px; color:#555; text-align:center; margin-bottom:10px; line-height:1.5;">
+    We'll open WhatsApp with your question. <strong>Attach this photo in WhatsApp</strong> to send it to us.
+  </p>
+  <button class="whatsapp-btn" onclick="sendCameraToWhatsApp()">Continue to WhatsApp</button>
+  <button class="close-btn" onclick="closeCamera()">Cancel</button>
+</div></div>
 
-<div class="modal-overlay" id="cameraModal">
-  <div class="modal">
-    <h2>📷 Send us a photo</h2>
-    <div id="cameraPreviewWrap" style="width:100%; height:200px; border-radius:10px; overflow:hidden; background:#f7ead7; margin-bottom:10px; display:flex; align-items:center; justify-content:center;">
-      <img id="cameraPreview" src="" alt="" style="width:100%; height:100%; object-fit:cover; display:none;">
-    </div>
-    <p style="font-size:12px; color:#555; text-align:center; margin-bottom:10px; line-height:1.5;">
-      We'll open WhatsApp with your question. <strong>Attach this photo in WhatsApp</strong> to send it to us.
-    </p>
-    <button class="whatsapp-btn" onclick="sendCameraToWhatsApp()">Continue to WhatsApp</button>
-    <button class="close-btn" onclick="closeCamera()">Cancel</button>
+<div class="modal-overlay" id="challengeModal"><div class="modal">
+  <h2>🏆 ADD &amp; WIN CHALLENGE</h2>
+  <p style="text-align:center; font-size:12px; color:#f0d9b5; font-style:italic; margin-bottom:10px;">Let's have some fun! 😎❤️</p>
+  <p style="font-size:12px; text-align:center; color:#f0d9b5; margin-bottom:10px; line-height:1.5;">
+    We are giving out <strong style="color:#ffd97a;">FREE GIFTS</strong> and all you have to do is help us grow our beautiful community!
+  </p>
+  <div class="c-panel">
+    <h4>How to Participate?</h4>
+    <ol class="c-steps">
+      <li>Send me a private DM stating <strong>"I WANT TO PARTICIPATE!"</strong></li>
+      <li>Registration is open from now till <strong>2nd JANUARY 2027</strong>.</li>
+      <li>I'll explain the dos and don'ts of the challenge to all registered participants.</li>
+      <li>Once the challenge begins, start adding people directly to our official <strong>D'ROSE AURA</strong> WhatsApp community using the Add Members feature.</li>
+      <li>At the end, I'll count the number of people each participant has added.</li>
+    </ol>
   </div>
-</div>
+  <div class="c-panel">
+    <h4>The Prizes 🎁</h4>
+    <div class="prize-row">
+      <div class="prize-box"><div class="emoji">🏆</div><div class="rank">1ST PLACE</div><div class="what">A perfume + a pair of glasses.</div></div>
+      <div class="prize-box"><div class="emoji">🥈</div><div class="rank">2ND PLACE</div><div class="what">A perfume.</div></div>
+      <div class="prize-box"><div class="emoji">🥉</div><div class="rank">3RD PLACE</div><div class="what">A pair of glasses.</div></div>
+    </div>
+    <div class="c-duration">⏱ <strong>24-HOUR CHALLENGE!</strong><br>Starts: <strong>3rd January 2027</strong> • Ends: <strong>4th January 2027</strong></div>
+  </div>
+  <p class="c-note">
+    📢 <strong>You MUST be a member</strong> of the official D'ROSE AURA WhatsApp community to participate!<br>
+    <a href="https://chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT" target="_blank" style="color:#ffd97a;">chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT</a>
+  </p>
+  <button class="whatsapp-btn" onclick="registerChallenge()">💬 Register via WhatsApp</button>
+  <a href="https://chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT" target="_blank" style="display:block; text-align:center; background:#e6cfa9; color:#1a1a1a; padding:10px; border-radius:8px; font-weight:700; font-size:13px; text-decoration:none; margin-bottom:8px;">👥 Join Community First</a>
+  <button class="close-btn" onclick="closeChallenge()">Close</button>
+</div></div>
 
-<div class="modal-overlay" id="challengeModal">
-  <div class="modal">
-    <h2>🏆 ADD &amp; WIN CHALLENGE</h2>
-    <p class="challenge-sub">Let's have some fun! 😎❤️</p>
-    <p style="font-size:12px; text-align:center; color:#f0d9b5; margin-bottom:10px; line-height:1.5;">
-      We are giving out <strong style="color:#ffd97a;">FREE GIFTS</strong> and all you have to do is help us grow our beautiful community!
-    </p>
-    <div class="c-panel">
-      <h4>How to Participate?</h4>
-      <ol class="c-steps">
-        <li>Send me a private DM stating <strong>"I WANT TO PARTICIPATE!"</strong></li>
-        <li>Registration is open from now till <strong>2nd JANUARY 2027</strong>.</li>
-        <li>I'll explain the dos and don'ts of the challenge to all registered participants.</li>
-        <li>Once the challenge begins, start adding people directly to our official <strong>D'ROSE AURA</strong> WhatsApp community using the Add Members feature.</li>
-        <li>At the end, I'll count the number of people each participant has added.</li>
-      </ol>
-    </div>
-    <div class="c-panel">
-      <h4>The Prizes 🎁</h4>
-      <div class="prize-row">
-        <div class="prize-box"><div class="emoji">🏆</div><div class="rank">1ST PLACE</div><div class="what">A perfume + a pair of glasses.</div></div>
-        <div class="prize-box"><div class="emoji">🥈</div><div class="rank">2ND PLACE</div><div class="what">A perfume.</div></div>
-        <div class="prize-box"><div class="emoji">🥉</div><div class="rank">3RD PLACE</div><div class="what">A pair of glasses.</div></div>
-      </div>
-      <div class="c-duration">
-        ⏱ <strong>24-HOUR CHALLENGE!</strong><br>
-        Starts: <strong>3rd January 2027</strong> • Ends: <strong>4th January 2027</strong> (after 24 hours)
-      </div>
-    </div>
-    <p class="c-note">
-      📢 <strong>You MUST be a member</strong> of the official D'ROSE AURA WhatsApp community to participate!<br>
-      <a href="https://chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT" target="_blank">chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT</a><br>
-      Only registered participants will qualify. Are you readyyyyy? Because somebody is going home with <strong>D'ROSE godies!</strong> 🌹✨
-    </p>
-    <button class="whatsapp-btn" onclick="registerChallenge()">💬 Register via WhatsApp</button>
-    <a href="https://chat.whatsapp.com/KnVg4bFHvPN8uWaVffBbLT" target="_blank" style="display:block; text-align:center; background:#e6cfa9; color:#1a1a1a; padding:10px; border-radius:8px; font-weight:700; font-size:13px; text-decoration:none; margin-bottom:8px;">👥 Join Community First</a>
-    <button class="close-btn" onclick="closeChallenge()">Close</button>
-  </div>
-</div>
-
-<!-- TRACK ORDER MODAL -->
-<div class="modal-overlay" id="trackModal">
-  <div class="modal">
-    <h2>🔍 Track Your Order</h2>
-    <input type="text" id="trackInput" placeholder="Enter Order Ref (e.g. DRA-2027-4821)">
-    <button class="primary-btn" onclick="trackOrder()">Track Order</button>
-    <div id="trackResult" style="font-size:12px; color:#333; margin-top:6px; line-height:1.5;"></div>
-    <button class="close-btn" style="margin-top:10px;" onclick="closeTrack()">Close</button>
-  </div>
-</div>
+<div class="modal-overlay" id="trackModal"><div class="modal">
+  <h2>🔍 Track Your Order</h2>
+  <input type="text" id="trackInput" placeholder="Enter Order Ref (e.g. DRA-2027-4821)">
+  <button class="primary-btn" onclick="trackOrder()">Track Order</button>
+  <div id="trackResult" style="font-size:12px; color:#333; margin-top:6px; line-height:1.5;"></div>
+  <button class="close-btn" style="margin-top:10px;" onclick="closeTrack()">Close</button>
+</div></div>
 
 <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleCameraImage(event)">
 
 <script>
-const categories = ["Perfume","Body Spray","Body Mist","Deodorant","Eyewear"];
 const products = [
-  { id: 1, name: "Mousuf", category: "Body Spray", price: 3700, image: "mousuf.jpg", isNew: false,
-    description: "A rich, warm and long-lasting body spray with sweet oriental notes. Perfect for daily confidence and all-day freshness." },
-  { id: 2, name: "9PM (Kerebi / Black / Elixir)", category: "Body Spray", price: 3700, image: "9pm.jpg", isNew: false,
-    description: "Bold evening body spray inspired by the iconic 9PM fragrance. Available in Kerebi, Black, and Elixir variants — spicy, sweet and irresistible." },
-  { id: 3, name: "Body Spray Assorted", category: "Body Spray", price: 3500, image: "bodyspray.jpg", isNew: false,
-    description: "A selection of quality assorted body sprays. Great value, long-lasting scent, and perfect for everyday use." },
-  { id: 4, name: "Riggs (Icon / Hero / X / Dynamo / Echo)", category: "Body Spray", price: 4500, image: "riggs.jpg", isNew: false,
-    description: "Riggs body spray collection featuring Icon, Hero, X, Dynamo and Echo — strong masculine scents designed for bold, lasting freshness." },
-  { id: 5, name: "Storm Elixir", category: "Body Spray", price: 3700, image: "storm.jpg", isNew: false,
-    description: "A powerful, fresh and spicy body spray with an energizing aura. Ideal for men who want a strong, lasting scent." },
-  { id: 6, name: "Karis (Storm For Men)", category: "Body Spray", price: 4500, image: "karis-allday.jpg", isNew: false,
-    description: "Karis Storm For Men — a confident, masculine body spray with a fresh and woody finish that keeps you smelling great all day." },
-  { id: 7, name: "Karis Allday Fresh", category: "Body Spray", price: 4200, image: "karis.jpg", isNew: false,
-    description: "Karis Allday Fresh body spray — light, clean and refreshing. Designed to keep you fresh from morning till night." },
-  { id: 8, name: "Confetti London", category: "Body Spray", price: 4000, image: "confetti.jpg", isNew: false,
-    description: "Confetti London body spray — a stylish, sweet and modern fragrance with a smooth, long-lasting finish." },
-  { id: 9, name: "Oud Touch (Franck Olivier)", category: "Perfume", price: 3500, image: "Oudtouch.jpg", isNew: false,
-    description: "Franck Olivier Oud Touch — a luxurious oud-based perfume with warm woody and spicy notes. Elegant and long-lasting." },
-  { id: 10, name: "Kaly (Assorted Variants)", category: "Perfume", price: 9500, image: "Kaly.jpg", isNew: false,
-    description: "Kaly perfume in assorted variants — rich, sophisticated and long-lasting. A premium fragrance for special occasions." },
-  { id: 11, name: "Rave Now (Ravenous / Blanc / Intense / Rouge)", category: "Perfume", price: 11000, image: "Ravenow.jpg", isNew: false,
-    description: "Rave Now collection — Ravenous, Blanc, Intense and Rouge. A bold, modern perfume range with sweet, spicy and fresh options." },
-  { id: 12, name: "Temptation", category: "Perfume", price: 4500, image: "Temptation.jpg", isNew: false,
-    description: "Temptation perfume — a sweet, seductive and long-lasting fragrance that leaves a memorable impression." },
-  { id: 13, name: "Yum Yum (Armaf)", category: "Perfume", price: 10500, image: "Yumyum.jpg", isNew: false,
-    description: "Armaf Yum Yum — a deliciously sweet and fruity perfume with a creamy, gourmand finish. Perfect for sweet-scent lovers." },
-  { id: 14, name: "24K Eau De Parfum (100ml Big)", category: "Perfume", price: 6500, image: "24kx.jpg", isNew: false,
-    description: "24K Eau De Parfum 100ml — a bold, luxurious fragrance with warm amber and woody notes. Long-lasting and statement-making." },
-  { id: 15, name: "24K Small (Mini)", category: "Perfume", price: 3500, image: "24kx.jpg", isNew: false,
-    description: "24K Mini perfume — the same luxurious 24K scent in a convenient small size. Perfect for your bag or travel." },
-  { id: 16, name: "9PM Amazon", category: "Perfume", price: 11000, image: "9pmamazon.jpg", isNew: false,
-    description: "9PM Amazon — a bold, spicy and sweet perfume with strong projection and impressive longevity. A crowd favourite." },
-  { id: 17, name: "Lamsat Harir (Ruby / Gold) 50ml", category: "Perfume", price: 10000, image: "Lamsatharir.jpg", isNew: false,
-    description: "Lamsat Harir 50ml in Ruby and Gold — an elegant Arabian perfume with rich floral, woody and sweet accords." },
-  { id: 18, name: "Cocktail Intense", category: "Perfume", price: 7000, image: "Cocktailintense.jpg", isNew: false,
-    description: "Cocktail Intense — a vibrant, fruity and sweet perfume with a warm finish. Fun, bold and long-lasting." },
-  { id: 19, name: "Imperio My Way (25ml)", category: "Perfume", price: 5000, image: "Myway.jpg", isNew: false,
-    description: "Imperio My Way 25ml — a fresh, floral and modern perfume. Light enough for daily wear, elegant enough for occasions." },
-  { id: 20, name: "My Her (Fragrance Avenue) 25ml", category: "Perfume", price: 5000, image: "Myher.jpg", isNew: false,
-    description: "My Her by Fragrance Avenue 25ml — a soft, feminine and sweet fragrance with a smooth, comforting finish." },
-  { id: 21, name: "Mousuf X (100ml)", category: "Perfume", price: 7000, image: "XMousuf.jpg", isNew: false,
-    description: "Mousuf X 100ml — an intense, rich and long-lasting perfume with warm oriental notes. A bold upgrade to the classic Mousuf." },
-  { id: 22, name: "Mousuf X (50ml)", category: "Perfume", price: 4000, image: "XMousuf.jpg", isNew: false,
-    description: "Mousuf X 50ml — the same bold, rich Mousuf X scent in a convenient travel-friendly size." },
-  { id: 23, name: "Deal Eau De Parfum", category: "Perfume", price: 6500, image: "Deal.jpg", isNew: false,
-    description: "Deal Eau De Parfum — a sophisticated, woody and slightly spicy fragrance for confident everyday wear." },
-  { id: 24, name: "Rave Now Women (50ml)", category: "Perfume", price: 10000, image: "Nowwoman.jpg", isNew: false,
-    description: "Rave Now Women 50ml — a feminine, sweet and modern perfume with fruity and floral notes. Charming and long-lasting." },
-  { id: 25, name: "Khamrah (Dukhan / Qahwa / Original) 50ml", category: "Perfume", price: 9500, image: "Khamrah.jpg", fallbacks: ["khamrah.jpg","Kharhmah.jpg","Kharmah.jpg"], isNew: false,
-    description: "Khamrah 50ml in Dukhan, Qahwa and Original variants — a luxurious sweet, spicy and warm perfume. Rich, addictive and long-lasting." },
-  { id: 26, name: "Asantee Far Away (100ml)", category: "Perfume", price: 5500, image: "Asantee.jpg", isNew: false,
-    description: "Asantee Far Away 100ml — a light, fresh and feminine perfume with floral and fruity notes. Perfect for everyday elegance." },
-  { id: 27, name: "Hug Perfume (50ml)", category: "Perfume", price: 5000, image: "Hug.jpg", isNew: false,
-    description: "Hug Perfume 50ml — a warm, sweet and cosy fragrance that feels like a comforting embrace. Soft yet noticeable." },
-  { id: 28, name: "GK Men Eau De Parfum (50ml)", category: "Perfume", price: 4000, image: "Gkmen.jpg", isNew: false,
-    description: "GK Men Eau De Parfum 50ml — a fresh, masculine and confident scent. Great for daily wear and office use." },
-  { id: 29, name: "Imperio Privé (Oud Stallion / Club Infrarouge / Tubéreuse Astrale / Cosmic / Sandia) 50ml", category: "Perfume", price: 4500, image: "Imperioprive.jpg", isNew: false,
-    description: "Imperio Privé 50ml in five variants — Oud Stallion, Club Infrarouge, Tubéreuse Astrale, Cosmic and Sandia. A premium collection with something for every mood." },
-  { id: 30, name: "Baraket Genie Collection (25ml)", category: "Perfume", price: 2900, image: "Baraket.jpg", isNew: false,
-    description: "Baraket Genie Collection 25ml — a compact, sweet and oriental perfume set. Great value and perfect for gifting." },
-  { id: 31, name: "Story Of Love Body Mist (Assorted Variants)", category: "Body Mist", price: 3800, image: "bodymist.jpg", isNew: false,
-    description: "Story Of Love Body Mist in assorted variants — light, refreshing and romantic. Perfect for a quick fragrance refresh anytime." },
-  { id: 32, name: "Sens Eau De Parfum (50ml)", category: "Perfume", price: 2500, image: "sens.jpg", isNew: false,
-    description: "Sens Eau De Parfum 50ml — a gentle, elegant and affordable perfume with a soft floral finish." },
-  { id: 33, name: "Lasgidi Body Mist (100ml)", category: "Body Mist", price: 2700, image: "lasgidi.jpg", isNew: false,
-    description: "Lasgidi Body Mist 100ml — a fresh, vibrant body mist inspired by the Lagos vibe. Light and easy to wear all day." },
-  { id: 34, name: "Love Romantic Love Fragrance Mist (250ml)", category: "Body Mist", price: 2200, image: "love.jpg", isNew: false,
-    description: "Love Romantic Love Fragrance Mist 250ml — a sweet, floral and romantic mist in a generous size. Perfect for daily freshness." },
-  { id: 35, name: "Prestige Suger Eau De Parfum (120ml)", category: "Perfume", price: 3000, image: "sugarbody.jpg", isNew: false,
-    description: "Prestige Suger Eau De Parfum 120ml — a sweet, sugary and feminine fragrance in a large bottle. Great value for everyday sweetness." },
-  { id: 36, name: "Nivea Roll-On Deodorant", category: "Deodorant", price: 2500, image: "nivearollon.jpg", isNew: false,
-    description: "Nivea Roll-On Deodorant — trusted 48-hour protection with a fresh, clean scent. Gentle on skin and reliable all day." },
-  { id: 37, name: "TAG Ultra Dry Roll-On Deodorant", category: "Deodorant", price: 1300, image: "tagrollon.jpg", isNew: false,
-    description: "TAG Ultra Dry Roll-On Deodorant — strong, long-lasting dryness protection with a fresh masculine scent." },
-  { id: 38, name: "Aer Power Pocket Perfume", category: "Deodorant", price: 1500, image: "aer.jpg", isNew: false,
-    description: "Aer Power Pocket Perfume — a compact, pocket-sized perfume for quick freshness on the go. Ideal for bags and pockets." },
-  { id: 39, name: "Pencil Perfume Set", category: "Perfume", price: 1200, image: "pencilperfume.jpg", isNew: false,
-    description: "Pencil Perfume Set — a cute, portable set of mini pencil perfumes. Perfect for travel, gifting or trying different scents." },
-  { id: 40, name: "Benny's Weekend Pink Edition Perfumed Spray (200ml)", category: "Body Spray", price: 3700, image: "berriesweekend.jpg", isNew: true,
-    description: "Benny's Weekend Pink Edition 200ml — a sweet, fruity and playful perfumed spray. New arrival, perfect for a fun everyday scent." },
-  { id: 41, name: "Khamrah Lattafa Perfumed Spray (150ml)", category: "Body Spray", price: 3900, image: "kkharmahh.jpg", isNew: true,
-    description: "Khamrah Lattafa Perfumed Spray 150ml — the famous Khamrah scent in a refreshing body spray. Sweet, spicy and long-lasting." },
-  { id: 42, name: "Prestige Suger Candy Perfumed Body Spray (200ml)", category: "Body Spray", price: 4500, image: "sugar.jpg", isNew: true,
-    description: "Prestige Suger Candy 200ml — a sweet, candy-like perfumed body spray. Fun, feminine and long-lasting." },
-  { id: 43, name: "Yara Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3700, image: "yarayara.jpg", isNew: true,
-    description: "Yara Perfumed Deodorant Body Spray 200ml — a soft, creamy and feminine scent with reliable deodorant protection." },
-  { id: 44, name: "Dear Body Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3700, image: "dearbody.jpg", isNew: true,
-    description: "Dear Body Perfumed Deodorant Body Spray 200ml — a gentle, fresh and sweet scent with all-day deodorant freshness." },
-  { id: 45, name: "Explore Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3800, image: "explore.jpg", isNew: true,
-    description: "Explore Perfumed Deodorant Body Spray 200ml — a fresh, adventurous scent with long-lasting deodorant protection. Great for active days." },
-  { id: 46, name: "Ibiza Perfume in a Can Body Spray (200ml)", category: "Body Spray", price: 4000, image: "ibiza.jpg", isNew: true,
-    description: "Ibiza Perfume in a Can 200ml — a breezy, vibrant and refreshing body spray inspired by summer. Fun and long-lasting." }
+  { id: 1, name: "Mousuf", category: "Body Spray", price: 3700, image: "mousuf.jpg", isNew: false, description: "A rich, warm and long-lasting body spray with sweet oriental notes." },
+  { id: 2, name: "9PM (Kerebi / Black / Elixir)", category: "Body Spray", price: 3700, image: "9pm.jpg", isNew: false, description: "Bold evening body spray inspired by 9PM — Kerebi, Black, Elixir." },
+  { id: 3, name: "Body Spray Assorted", category: "Body Spray", price: 3500, image: "bodyspray.jpg", isNew: false, description: "Assorted quality body sprays — great value and long-lasting." },
+  { id: 4, name: "Riggs (Icon / Hero / X / Dynamo / Echo)", category: "Body Spray", price: 4500, image: "riggs.jpg", isNew: false, description: "Riggs collection: Icon, Hero, X, Dynamo, Echo." },
+  { id: 5, name: "Storm Elixir", category: "Body Spray", price: 3700, image: "storm.jpg", isNew: false, description: "Powerful, fresh and spicy body spray with energizing aura." },
+  { id: 6, name: "Karis (Storm For Men)", category: "Body Spray", price: 4500, image: "karis-allday.jpg", isNew: false, description: "Karis Storm For Men — confident and masculine." },
+  { id: 7, name: "Karis Allday Fresh", category: "Body Spray", price: 4200, image: "karis.jpg", isNew: false, description: "Karis Allday Fresh — light, clean, refreshing." },
+  { id: 8, name: "Confetti London", category: "Body Spray", price: 4000, image: "confetti.jpg", isNew: false, description: "Confetti London — stylish, sweet, modern." },
+  { id: 9, name: "Oud Touch (Franck Olivier)", category: "Perfume", price: 3500, image: "Oudtouch.jpg", isNew: false, description: "Oud Touch by Franck Olivier — luxurious oud perfume." },
+  { id: 10, name: "Kaly (Assorted Variants)", category: "Perfume", price: 9500, image: "Kaly.jpg", isNew: false, description: "Kaly perfume in assorted variants — rich and long-lasting." },
+  { id: 11, name: "Rave Now (Ravenous / Blanc / Intense / Rouge)", category: "Perfume", price: 11000, image: "Ravenow.jpg", isNew: false, description: "Rave Now collection — bold and modern." },
+  { id: 12, name: "Temptation", category: "Perfume", price: 4500, image: "Temptation.jpg", isNew: false, description: "Temptation — sweet, seductive, long-lasting." },
+  { id: 13, name: "Yum Yum (Armaf)", category: "Perfume", price: 10500, image: "Yumyum.jpg", isNew: false, description: "Armaf Yum Yum — sweet, fruity, gourmand." },
+  { id: 14, name: "24K Eau De Parfum (100ml Big)", category: "Perfume", price: 6500, image: "24kx.jpg", isNew: false, description: "24K 100ml — bold, luxurious amber & woody." },
+  { id: 15, name: "24K Small (Mini)", category: "Perfume", price: 3500, image: "24kx.jpg", isNew: false, description: "24K Mini — travel-friendly luxury." },
+  { id: 16, name: "9PM Amazon", category: "Perfume", price: 11000, image: "9pmamazon.jpg", isNew: false, description: "9PM Amazon — bold, spicy, sweet, long-lasting." },
+  { id: 17, name: "Lamsat Harir (Ruby / Gold) 50ml", category: "Perfume", price: 10000, image: "Lamsatharir.jpg", isNew: false, description: "Lamsat Harir 50ml — elegant Arabian perfume." },
+  { id: 18, name: "Cocktail Intense", category: "Perfume", price: 7000, image: "Cocktailintense.jpg", isNew: false, description: "Cocktail Intense — fruity, sweet, warm." },
+  { id: 19, name: "Imperio My Way (25ml)", category: "Perfume", price: 5000, image: "Myway.jpg", isNew: false, description: "Imperio My Way 25ml — fresh and floral." },
+  { id: 20, name: "My Her (Fragrance Avenue) 25ml", category: "Perfume", price: 5000, image: "Myher.jpg", isNew: false, description: "My Her 25ml — soft, feminine, sweet." },
+  { id: 21, name: "Mousuf X (100ml)", category: "Perfume", price: 7000, image: "XMousuf.jpg", isNew: false, description: "Mousuf X 100ml — intense and rich." },
+  { id: 22, name: "Mousuf X (50ml)", category: "Perfume", price: 4000, image: "XMousuf.jpg", isNew: false, description: "Mousuf X 50ml — travel size." },
+  { id: 23, name: "Deal Eau De Parfum", category: "Perfume", price: 6500, image: "Deal.jpg", isNew: false, description: "Deal Eau De Parfum — woody, spicy, confident." },
+  { id: 24, name: "Rave Now Women (50ml)", category: "Perfume", price: 10000, image: "Nowwoman.jpg", isNew: false, description: "Rave Now Women 50ml — feminine and sweet." },
+  { id: 25, name: "Khamrah (Dukhan / Qahwa / Original) 50ml", category: "Perfume", price: 9500, image: "Khamrah.jpg", fallbacks: ["khamrah.jpg","Kharhmah.jpg","Kharmah.jpg"], isNew: false, description: "Khamrah 50ml — luxurious sweet spicy warm." },
+  { id: 26, name: "Asantee Far Away (100ml)", category: "Perfume", price: 5500, image: "Asantee.jpg", isNew: false, description: "Asantee Far Away 100ml — light, fresh, feminine." },
+  { id: 27, name: "Hug Perfume (50ml)", category: "Perfume", price: 5000, image: "Hug.jpg", isNew: false, description: "Hug Perfume 50ml — warm, sweet, cosy." },
+  { id: 28, name: "GK Men Eau De Parfum (50ml)", category: "Perfume", price: 4000, image: "Gkmen.jpg", isNew: false, description: "GK Men 50ml — fresh, masculine, confident." },
+  { id: 29, name: "Imperio Privé (5 Variants) 50ml", category: "Perfume", price: 4500, image: "Imperioprive.jpg", isNew: false, description: "Imperio Privé 50ml — five premium variants." },
+  { id: 30, name: "Baraket Genie Collection (25ml)", category: "Perfume", price: 2900, image: "Baraket.jpg", isNew: false, description: "Baraket Genie 25ml — sweet oriental." },
+  { id: 31, name: "Story Of Love Body Mist (Assorted)", category: "Body Mist", price: 3800, image: "bodymist.jpg", isNew: false, description: "Story Of Love Body Mist — romantic and fresh." },
+  { id: 32, name: "Sens Eau De Parfum (50ml)", category: "Perfume", price: 2500, image: "sens.jpg", isNew: false, description: "Sens 50ml — gentle, elegant, affordable." },
+  { id: 33, name: "Lasgidi Body Mist (100ml)", category: "Body Mist", price: 2700, image: "lasgidi.jpg", isNew: false, description: "Lasgidi Body Mist — vibrant Lagos vibe." },
+  { id: 34, name: "Love Romantic Love Fragrance Mist (250ml)", category: "Body Mist", price: 2200, image: "love.jpg", isNew: false, description: "Love Romantic Love Mist — sweet and floral." },
+  { id: 35, name: "Prestige Suger Eau De Parfum (120ml)", category: "Perfume", price: 3000, image: "sugarbody.jpg", isNew: false, description: "Prestige Suger 120ml — sweet and feminine." },
+  { id: 36, name: "Nivea Roll-On Deodorant", category: "Deodorant", price: 2500, image: "nivearollon.jpg", isNew: false, description: "Nivea Roll-On — 48h protection." },
+  { id: 37, name: "TAG Ultra Dry Roll-On Deodorant", category: "Deodorant", price: 1300, image: "tagrollon.jpg", isNew: false, description: "TAG Ultra Dry — strong protection." },
+  { id: 38, name: "Aer Power Pocket Perfume", category: "Deodorant", price: 1500, image: "aer.jpg", isNew: false, description: "Aer Pocket Perfume — portable freshness." },
+  { id: 39, name: "Pencil Perfume Set", category: "Perfume", price: 1200, image: "pencilperfume.jpg", isNew: false, description: "Pencil Perfume Set — cute mini perfumes." },
+  { id: 40, name: "Benny's Weekend Pink Edition Spray (200ml)", category: "Body Spray", price: 3700, image: "berriesweekend.jpg", isNew: true, description: "Benny's Weekend Pink Edition — sweet & playful." },
+  { id: 41, name: "Khamrah Lattafa Perfumed Spray (150ml)", category: "Body Spray", price: 3900, image: "kkharmahh.jpg", isNew: true, description: "Khamrah Lattafa Spray — sweet, spicy." },
+  { id: 42, name: "Prestige Suger Candy Body Spray (200ml)", category: "Body Spray", price: 4500, image: "sugar.jpg", isNew: true, description: "Prestige Suger Candy — fun & long-lasting." },
+  { id: 43, name: "Yara Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3700, image: "yarayara.jpg", isNew: true, description: "Yara — soft, creamy, feminine." },
+  { id: 44, name: "Dear Body Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3700, image: "dearbody.jpg", isNew: true, description: "Dear Body — gentle, fresh, sweet." },
+  { id: 45, name: "Explore Perfumed Deodorant Body Spray (200ml)", category: "Body Spray", price: 3800, image: "explore.jpg", isNew: true, description: "Explore — fresh and adventurous." },
+  { id: 46, name: "Ibiza Perfume in a Can Body Spray (200ml)", category: "Body Spray", price: 4000, image: "ibiza.jpg", isNew: true, description: "Ibiza Perfume in a Can — breezy summer vibe." }
 ];
 
 let cart = JSON.parse(localStorage.getItem("droseCart") || "[]");
@@ -571,36 +519,66 @@ let currentDetailId = null;
 let cameraFile = null;
 let currentOrderRef = "";
 
+/* ===== NEW YEAR POPUP ===== */
 const NEW_YEAR_END = new Date("2027-01-03T23:59:59");
 
-function checkNewYearBanner() {
-  const now = new Date();
-  const banner = document.getElementById("newYearBanner");
-  if (now <= NEW_YEAR_END) {
-    if (sessionStorage.getItem("nyBannerClosed") !== "1") banner.classList.add("show");
-  } else {
-    banner.classList.remove("show");
+function spawnNYEffects() {
+  const popup = document.getElementById("nyPopup");
+  if (!popup) return;
+  // Floating emojis
+  const emojis = ["🎆","🎇","✨","🌟","💫","🎉","🎊","🌹","⭐","🎈"];
+  for (let i = 0; i < 16; i++) {
+    const el = document.createElement("div");
+    el.className = "ny-float";
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = (Math.random() * 92) + "%";
+    el.style.animationDuration = (5 + Math.random() * 6) + "s";
+    el.style.animationDelay = (Math.random() * 4) + "s";
+    el.style.fontSize = (16 + Math.random() * 20) + "px";
+    popup.appendChild(el);
+  }
+  // Confetti
+  const colors = ["#ffd97a","#d4a017","#c5a059","#ff4d6d","#ffffff","#7cf5ff","#f0d9b5"];
+  for (let i = 0; i < 55; i++) {
+    const c = document.createElement("div");
+    c.className = "ny-confetti";
+    c.style.left = (Math.random() * 100) + "%";
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2.5 + Math.random() * 3.5) + "s";
+    c.style.animationDelay = (Math.random() * 4) + "s";
+    c.style.transform = `rotate(${Math.random() * 360}deg)`;
+    c.style.width = (5 + Math.random() * 6) + "px";
+    c.style.height = (9 + Math.random() * 10) + "px";
+    popup.appendChild(c);
+  }
+  // Stars
+  for (let i = 0; i < 25; i++) {
+    const s = document.createElement("div");
+    s.className = "ny-star";
+    s.textContent = Math.random() > 0.5 ? "✦" : "✧";
+    s.style.left = (Math.random() * 96) + "%";
+    s.style.top = (Math.random() * 90) + "%";
+    s.style.animationDelay = (Math.random() * 2) + "s";
+    s.style.fontSize = (8 + Math.random() * 14) + "px";
+    popup.appendChild(s);
   }
 }
-function hideNewYearBanner() {
-  sessionStorage.setItem("nyBannerClosed", "1");
-  document.getElementById("newYearBanner").classList.remove("show");
-}
-function updateNewYearCountdown() {
-  const now = new Date();
-  const diff = NEW_YEAR_END - now;
-  const el = document.getElementById("newYearCountdown");
-  if (!el) return;
-  if (diff <= 0) { el.textContent = "⏳ Banner ended"; document.getElementById("newYearBanner").classList.remove("show"); return; }
-  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const m = Math.floor((diff / (1000 * 60)) % 60);
-  el.textContent = `⏳ Ends in: ${d}d ${h}h ${m}m`;
-}
-checkNewYearBanner();
-updateNewYearCountdown();
-setInterval(updateNewYearCountdown, 60000);
 
+function showNewYearPopup() {
+  const now = new Date();
+  if (now > NEW_YEAR_END) return;
+  if (sessionStorage.getItem("nyPopupClosed") === "1") return;
+  const popup = document.getElementById("nyPopup");
+  spawnNYEffects();
+  popup.classList.add("show");
+}
+function closeNY() {
+  sessionStorage.setItem("nyPopupClosed", "1");
+  document.getElementById("nyPopup").classList.remove("show");
+}
+showNewYearPopup();
+
+/* ===== PRODUCT RENDER ===== */
 function render() {
   const q = document.getElementById("search").value.toLowerCase();
   const cat = document.getElementById("category").value;
@@ -622,37 +600,26 @@ function render() {
 
   document.getElementById("productCount").textContent = "Showing " + filtered.length + " product" + (filtered.length !== 1 ? "s" : "");
   const grid = document.getElementById("grid");
-  if (!filtered.length) {
-    grid.innerHTML = '<div class="empty">No products found.</div>';
-    return;
-  }
+  if (!filtered.length) { grid.innerHTML = '<div class="empty">No products found.</div>'; return; }
+
   grid.innerHTML = filtered.map(p => {
     const inCart = cart.find(c => c.id === p.id);
     const isWished = wishlist.includes(p.id);
     const allImgs = p.image ? [p.image, ...(p.fallbacks || [])] : [];
-    const fallbackStr = allImgs.join("|");
     return `
       <div class="card">
         ${p.isNew ? '<span class="new-badge">NEW</span>' : ''}
         <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWishlist(${p.id})">${isWished ? '❤️' : '🤍'}</button>
         <div class="img" onclick="openDetail(${p.id})">
-          ${p.image
-            ? `<img src="${p.image}" alt="${p.name}" data-imgs="${fallbackStr}" data-idx="0" onerror="imgFallback(this)">`
-            : (p.category === "Eyewear" ? "🕶️" : "🌸")
-          }
+          ${p.image ? `<img src="${p.image}" alt="${p.name}" data-imgs="${allImgs.join('|')}" data-idx="0" onerror="imgFallback(this)">` : (p.category === "Eyewear" ? "🕶️" : "🌸")}
         </div>
         <div class="body">
           <span class="cat">${p.category}</span>
           <h3 onclick="openDetail(${p.id})">${p.name}</h3>
           <span class="price">₦${p.price.toLocaleString()}</span>
-          ${inCart
-            ? `<button class="add-btn added" onclick="addToCart(${p.id})">In Cart (${inCart.qty}) ✓</button>
-               <span class="remove-link" onclick="removeFromCart(${p.id})">Remove</span>`
-            : `<button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>`
-          }
+          ${inCart ? `<button class="add-btn added" onclick="addToCart(${p.id})">In Cart (${inCart.qty}) ✓</button><span class="remove-link" onclick="removeFromCart(${p.id})">Remove</span>` : `<button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>`}
         </div>
-      </div>
-    `;
+      </div>`;
   }).join("");
   updateBars();
 }
@@ -660,92 +627,67 @@ function render() {
 function imgFallback(img) {
   const list = (img.dataset.imgs || "").split("|").filter(Boolean);
   let idx = parseInt(img.dataset.idx || "0", 10) + 1;
-  if (idx < list.length) {
-    img.dataset.idx = idx;
-    img.src = list[idx];
-  } else {
-    img.onerror = null;
-  }
+  if (idx < list.length) { img.dataset.idx = idx; img.src = list[idx]; } else { img.onerror = null; }
 }
 
 function openDetail(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
+  const p = products.find(x => x.id === id); if (!p) return;
   currentDetailId = id;
   document.getElementById("detailName").textContent = p.name;
   document.getElementById("detailCat").textContent = p.category;
   document.getElementById("detailPrice").textContent = "₦" + p.price.toLocaleString();
   document.getElementById("detailDesc").textContent = p.description || "";
-  const img = document.getElementById("detailImg");
-  img.src = p.image || "";
-  img.alt = p.name;
-  const wishBtn = document.getElementById("detailWishBtn");
-  if (wishlist.includes(id)) wishBtn.textContent = "❤️ In Wishlist";
-  else wishBtn.textContent = "🤍 Add to Wishlist";
+  const img = document.getElementById("detailImg"); img.src = p.image || ""; img.alt = p.name;
+  const wb = document.getElementById("detailWishBtn");
+  wb.textContent = wishlist.includes(id) ? "❤️ In Wishlist" : "🤍 Add to Wishlist";
   document.getElementById("detailModal").classList.add("active");
 }
 function closeDetail() { document.getElementById("detailModal").classList.remove("active"); currentDetailId = null; }
 function detailAddToCart() { if (currentDetailId) { addToCart(currentDetailId); closeDetail(); } }
 function detailToggleWishlist() {
-  if (currentDetailId) {
-    toggleWishlist(currentDetailId);
-    const wishBtn = document.getElementById("detailWishBtn");
-    if (wishlist.includes(currentDetailId)) wishBtn.textContent = "❤️ In Wishlist";
-    else wishBtn.textContent = "🤍 Add to Wishlist";
-  }
+  if (!currentDetailId) return;
+  toggleWishlist(currentDetailId);
+  document.getElementById("detailWishBtn").textContent = wishlist.includes(currentDetailId) ? "❤️ In Wishlist" : "🤍 Add to Wishlist";
 }
 
 function toggleWishlist(id) {
-  if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id);
-  else wishlist.push(id);
-  localStorage.setItem("droseWishlist", JSON.stringify(wishlist));
-  render();
+  if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id); else wishlist.push(id);
+  localStorage.setItem("droseWishlist", JSON.stringify(wishlist)); render();
 }
-
 function addToCart(id) {
   const item = cart.find(c => c.id === id);
-  if (item) item.qty++;
-  else cart.push({ id, qty: 1 });
-  localStorage.setItem("droseCart", JSON.stringify(cart));
-  render();
+  if (item) item.qty++; else cart.push({ id, qty: 1 });
+  localStorage.setItem("droseCart", JSON.stringify(cart)); render();
 }
 function removeFromCart(id) { cart = cart.filter(c => c.id !== id); localStorage.setItem("droseCart", JSON.stringify(cart)); render(); renderCartModal(); }
 function changeQty(id, delta) {
-  const item = cart.find(c => c.id === id);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
-  localStorage.setItem("droseCart", JSON.stringify(cart));
-  render(); renderCartModal();
+  const item = cart.find(c => c.id === id); if (!item) return;
+  item.qty += delta; if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  localStorage.setItem("droseCart", JSON.stringify(cart)); render(); renderCartModal();
 }
 function clearCart() { if (confirm("Clear all items from your cart?")) { cart = []; localStorage.setItem("droseCart", JSON.stringify(cart)); render(); renderCartModal(); } }
-
 function updateBars() {
   document.getElementById("cartCount").textContent = cart.reduce((s, c) => s + c.qty, 0);
   document.getElementById("wishCount").textContent = wishlist.length;
 }
-
 function openCart() { renderCartModal(); document.getElementById("cartModal").classList.add("active"); }
 function closeCart() { document.getElementById("cartModal").classList.remove("active"); }
 function renderCartModal() {
-  const container = document.getElementById("cartItemsContainer");
-  if (!cart.length) { container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">Your cart is empty.</p>'; return; }
-  container.innerHTML = cart.map(c => {
-    const p = products.find(x => x.id === c.id);
-    if (!p) return "";
-    return `<div class="cart-item"><span class="name">${p.name}<br><small>₦${p.price.toLocaleString()}</small></span><div class="qty-controls"><button onclick="changeQty(${p.id}, -1)">−</button><span>${c.qty}</span><button onclick="changeQty(${p.id}, 1)">+</button></div><button class="remove" onclick="removeFromCart(${p.id})">Remove</button></div>`;
+  const c = document.getElementById("cartItemsContainer");
+  if (!cart.length) { c.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">Your cart is empty.</p>'; return; }
+  c.innerHTML = cart.map(x => {
+    const p = products.find(y => y.id === x.id); if (!p) return "";
+    return `<div class="cart-item"><span class="name">${p.name}<br><small>₦${p.price.toLocaleString()}</small></span><div class="qty-controls"><button onclick="changeQty(${p.id}, -1)">−</button><span>${x.qty}</span><button onclick="changeQty(${p.id}, 1)">+</button></div><button class="remove" onclick="removeFromCart(${p.id})">Remove</button></div>`;
   }).join("");
 }
-
 function openWishlist() { renderWishlistModal(); document.getElementById("wishlistModal").classList.add("active"); }
 function closeWishlist() { document.getElementById("wishlistModal").classList.remove("active"); }
 function renderWishlistModal() {
-  const container = document.getElementById("wishItemsContainer");
-  if (!wishlist.length) { container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">Your wishlist is empty.</p>'; return; }
-  container.innerHTML = wishlist.map(id => {
-    const p = products.find(x => x.id === id);
-    if (!p) return "";
-    return `<div class="cart-item"><span class="name">${p.name}<br><small>₦${p.price.toLocaleString()}</small></span><button class="move-to-cart" onclick="moveWishToCart(${p.id})">Add to Cart</button><button class="remove" onclick="toggleWishlist(${p.id}); renderWishlistModal();">Remove</button></div>`;
+  const c = document.getElementById("wishItemsContainer");
+  if (!wishlist.length) { c.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">Your wishlist is empty.</p>'; return; }
+  c.innerHTML = wishlist.map(id => {
+    const p = products.find(y => y.id === id); if (!p) return "";
+    return `<div class="cart-item"><span class="name">${p.name}<br><small>₦${p.price.toLocaleString()}</small></span><button class="move-to-cart" onclick="moveWishToCart(${p.id})">Add to Cart</button><button class="remove" onclick="toggleWishlist(${p.id});renderWishlistModal();">Remove</button></div>`;
   }).join("");
 }
 function moveWishToCart(id) { addToCart(id); wishlist = wishlist.filter(x => x !== id); localStorage.setItem("droseWishlist", JSON.stringify(wishlist)); render(); renderWishlistModal(); }
@@ -775,32 +717,28 @@ function saveCustomerDetails() {
   if (!name || !phone || !email || !whatsapp || !address || !state || !region) { alert("Please fill in all customer details."); return; }
   customer = { name, phone, email, whatsapp, address, state, region };
   localStorage.setItem("droseCustomer", JSON.stringify(customer));
-  closeCustomerDetails();
-  openCheckout();
+  closeCustomerDetails(); openCheckout();
 }
 
 function openCheckout() {
   if (!cart.length) { alert("Your cart is empty. Add a product first."); return; }
-  let total = 0, itemsHtml = "";
+  let total = 0, html = "";
   cart.forEach(c => {
-    const p = products.find(x => x.id === c.id);
-    if (!p) return;
-    const lineTotal = p.price * c.qty;
-    total += lineTotal;
-    itemsHtml += `<div><span>${p.name} x${c.qty}</span><span>₦${lineTotal.toLocaleString()}</span></div>`;
+    const p = products.find(x => x.id === c.id); if (!p) return;
+    const lt = p.price * c.qty; total += lt;
+    html += `<div><span>${p.name} x${c.qty}</span><span>₦${lt.toLocaleString()}</span></div>`;
   });
   currentOrderRef = "DRA-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
-  document.getElementById("modalItems").innerHTML = itemsHtml;
+  document.getElementById("modalItems").innerHTML = html;
   document.getElementById("modalTotal").textContent = "Total: ₦" + total.toLocaleString();
   document.getElementById("modalOrderRef").textContent = "Order Ref: " + currentOrderRef;
   document.getElementById("checkoutModal").classList.add("active");
   updateMethod();
 }
 function updateMethod() {
-  const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
-  const note = document.getElementById("deliveryNote");
-  if (method === "Delivery") note.classList.add("show");
-  else note.classList.remove("show");
+  const m = document.querySelector('input[name="deliveryMethod"]:checked').value;
+  const n = document.getElementById("deliveryNote");
+  if (m === "Delivery") n.classList.add("show"); else n.classList.remove("show");
 }
 function closeCheckout() { document.getElementById("checkoutModal").classList.remove("active"); }
 
@@ -809,12 +747,8 @@ function orderWhatsApp() {
   const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
   const orderRef = currentOrderRef || ("DRA-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000));
 
-  // Save order locally for Track Order
   let orders = JSON.parse(localStorage.getItem("droseOrders") || "[]");
-  const orderItems = cart.map(c => {
-    const p = products.find(x => x.id === c.id);
-    return p ? { name: p.name, qty: c.qty, price: p.price } : null;
-  }).filter(Boolean);
+  const orderItems = cart.map(c => { const p = products.find(x => x.id === c.id); return p ? { name: p.name, qty: c.qty, price: p.price } : null; }).filter(Boolean);
   orders.push({ ref: orderRef, date: new Date().toISOString(), items: orderItems, status: "Pending" });
   localStorage.setItem("droseOrders", JSON.stringify(orders));
 
@@ -823,8 +757,7 @@ function orderWhatsApp() {
   if (customer) msg += `Name: ${customer.name}%0APhone: ${customer.phone}%0AEmail: ${customer.email}%0AWhatsApp: ${customer.whatsapp}%0AAddress: ${customer.address}%0AState: ${customer.state}%0ARegion: ${customer.region}%0A%0A`;
   let total = 0;
   cart.forEach(c => {
-    const p = products.find(x => x.id === c.id);
-    if (!p) return;
+    const p = products.find(x => x.id === c.id); if (!p) return;
     msg += `- ${p.name} (${p.category}) x${c.qty} - ₦${(p.price * c.qty).toLocaleString()}%0A`;
     total += p.price * c.qty;
   });
@@ -832,8 +765,7 @@ function orderWhatsApp() {
   msg += `Delivery Method: ${method}%0A`;
   if (method === "Delivery") msg += `(Delivery fee to be discussed.)%0A`;
   msg += `%0AI have made the transfer of the EXACT amount and will send my receipt here.`;
-  const phone = "2348074602821";
-  window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
+  window.open(`https://wa.me/2348074602821?text=${msg}`, "_blank");
 }
 
 function openTrack() {
@@ -842,7 +774,6 @@ function openTrack() {
   document.getElementById("trackModal").classList.add("active");
 }
 function closeTrack() { document.getElementById("trackModal").classList.remove("active"); }
-
 function trackOrder() {
   const code = document.getElementById("trackInput").value.trim().toUpperCase();
   const result = document.getElementById("trackResult");
@@ -862,8 +793,7 @@ function trackOrder() {
       <div style="font-size:11px; color:#8a6d3b;">Date: ${new Date(found.date).toLocaleString()}</div>
       <div style="margin-top:6px; font-size:12px; color:#333;">${itemsHtml}</div>
     </div>
-    <a href="https://wa.me/2348074602821?text=${encodeURIComponent('Hello D\'ROSE AURA, please check delivery status for my Order Ref: ' + found.ref)}" target="_blank" style="display:inline-block; background:#25d366; color:#fff; padding:8px 14px; border-radius:8px; font-weight:700; text-decoration:none;">💬 Ask Delivery Status on WhatsApp</a>
-  `;
+    <a href="https://wa.me/2348074602821?text=${encodeURIComponent('Hello D\'ROSE AURA, please check delivery status for my Order Ref: ' + found.ref)}" target="_blank" style="display:inline-block; background:#25d366; color:#fff; padding:8px 14px; border-radius:8px; font-weight:700; text-decoration:none;">💬 Ask Delivery Status on WhatsApp</a>`;
 }
 
 function shareStore() {
@@ -875,39 +805,33 @@ function shareStore() {
 function askIfWeSell() {
   cameraFile = null;
   const preview = document.getElementById("cameraPreview");
-  preview.style.display = "none";
-  preview.src = "";
+  preview.style.display = "none"; preview.src = "";
   document.getElementById("cameraModal").classList.remove("active");
   const input = document.getElementById("cameraInput");
-  input.value = "";
-  input.click();
+  input.value = ""; input.click();
 }
 function handleCameraImage(event) {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
+  const file = event.target.files && event.target.files[0]; if (!file) return;
   cameraFile = file;
   const preview = document.getElementById("cameraPreview");
-  preview.src = URL.createObjectURL(file);
-  preview.style.display = "block";
+  preview.src = URL.createObjectURL(file); preview.style.display = "block";
   document.getElementById("cameraModal").classList.add("active");
 }
 function closeCamera() { document.getElementById("cameraModal").classList.remove("active"); cameraFile = null; }
 function sendCameraToWhatsApp() {
   const query = document.getElementById("search").value.trim();
-  const phone = "2348074602821";
   let msg = "Hello D'ROSE AURA SCENTS AND OPTIQUES, do you sell this item?";
   if (query) msg += `%0A%0AI'm looking for: ${encodeURIComponent(query)}`;
   msg += "%0A%0A(I'm sending a photo of the product now.)";
-  window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
+  window.open(`https://wa.me/2348074602821?text=${msg}`, "_blank");
   closeCamera();
 }
 
 function openChallenge() { document.getElementById("challengeModal").classList.add("active"); }
 function closeChallenge() { document.getElementById("challengeModal").classList.remove("active"); }
 function registerChallenge() {
-  const phone = "2348074602821";
   const msg = "I WANT TO PARTICIPATE! (D'ROSE AURA ADD & WIN CHALLENGE)";
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+  window.open(`https://wa.me/2348074602821?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 function updateReviewTime() {
@@ -917,8 +841,7 @@ function updateReviewTime() {
   const el = document.getElementById("reviewUpdated");
   if (el) el.textContent = "Updated " + hh + ":" + mm;
 }
-updateReviewTime();
-setInterval(updateReviewTime, 5 * 60 * 1000);
+updateReviewTime(); setInterval(updateReviewTime, 5 * 60 * 1000);
 
 window.addEventListener("scroll", () => {
   document.getElementById("backTop").style.display = window.scrollY > 400 ? "flex" : "none";
